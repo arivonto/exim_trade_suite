@@ -37,6 +37,12 @@ The screenshots below are from the public demo and use fictional data. The demo 
 
 ![Finance Import Resale Margin with stock-traced revenue, cost and contribution](static/description/import_resale_screenshot.png)
 
+## Dependencies
+
+**Bundled EXIM add-ons.** This ZIP contains the Pack and **18 supporting EXIM add-ons**. The Pack declares **12 direct EXIM dependencies**; Odoo resolves the rest through them. Keep the included folders together and install only **EXIM Trade Suite Pack** from Apps.
+
+**Standard Odoo 20 Community modules.** The bundle uses Accounting (`account`), Discuss (`mail`), Purchase–Inventory (`purchase_stock`), CRM–Sales (`sale_crm`), Sales (`sale_management`), Sales–Inventory (`sale_stock`), Landed Costs (`stock_landed_costs`) and the Web client (`web`). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.
+
 ## Technical specifications
 
 | Item | Details |
