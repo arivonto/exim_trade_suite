@@ -53,6 +53,9 @@
 <h3 style="font-weight:700;margin-top:22px;">Data Transfer: validate a file before creating drafts</h3>
 <p>CSV import supports draft buyer inquiries and supplier RFQs. Operational exports follow role and active company. No import approves, posts or sends a transaction.</p>
 <p><img src="data_transfer_screenshot.png" alt="Purchasing Data Transfer workspace with CSV templates and draft import controls" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Dependencies</h2>
+<p><strong>Bundled EXIM add-ons.</strong> This ZIP contains the Pack and <strong>19 supporting EXIM add-ons</strong>. The Pack declares <strong>13 direct EXIM dependencies</strong>; Odoo resolves the rest through them. Keep the included folders together and install only <strong>EXIM Trade Suite Pack</strong> from Apps.</p>
+<p><strong>Standard Odoo 20 Community modules.</strong> The bundle uses Accounting (<code>account</code>), Discuss (<code>mail</code>), Purchase–Inventory (<code>purchase_stock</code>), CRM–Sales (<code>sale_crm</code>), Sales (<code>sale_management</code>), Sales–Inventory (<code>sale_stock</code>), Landed Costs (<code>stock_landed_costs</code>) and the Web client (<code>web</code>). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Technical specifications</h2>
 <table class="table table-bordered" style="width:100%;">
 <thead>
@@ -72,7 +75,7 @@
 </tr>
 <tr>
 <td>Pack version</td>
-<td><code>20.0.0.1.11</code></td>
+<td><code>20.0.0.1.12</code></td>
 </tr>
 <tr>
 <td>Publisher / licence</td>

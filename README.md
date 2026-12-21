@@ -68,13 +68,19 @@ CSV import supports draft buyer inquiries and supplier RFQs. Operational exports
 
 ![Purchasing Data Transfer workspace with CSV templates and draft import controls](static/description/data_transfer_screenshot.png)
 
+## Dependencies
+
+**Bundled EXIM add-ons.** This ZIP contains the Pack and **19 supporting EXIM add-ons**. The Pack declares **13 direct EXIM dependencies**; Odoo resolves the rest through them. Keep the included folders together and install only **EXIM Trade Suite Pack** from Apps.
+
+**Standard Odoo 20 Community modules.** The bundle uses Accounting (`account`), Discuss (`mail`), Purchase–Inventory (`purchase_stock`), CRM–Sales (`sale_crm`), Sales (`sale_management`), Sales–Inventory (`sale_stock`), Landed Costs (`stock_landed_costs`) and the Web client (`web`). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.
+
 ## Technical specifications
 
 | Item | Details |
 | --- | --- |
 | Deployment | Odoo 20 Community, self-hosted |
 | Add-on | `exim_trade_suite_full` |
-| Pack version | `20.0.0.1.11` |
+| Pack version | `20.0.0.1.12` |
 | Publisher / licence | AIRIV / LGPL-3 |
 | Price | Free |
 | Languages | English workspace; Bahasa Indonesia for tax-support output |
@@ -85,7 +91,7 @@ No paid activation or external rate subscription is required. An optional develo
 
 ## Package and repository status
 
-This README describes the **QA candidate `20.0.0.1.11`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
+This README describes the **QA candidate `20.0.0.1.12`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
 
 The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold the supporting Odoo add-ons. Odoo uses the Pack’s own `static/description/index.html`; the root asset folder mirrors it for GitHub. Odoo Apps Store submission is on hold.
 

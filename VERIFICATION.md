@@ -47,3 +47,7 @@ The workspace targeted upgrade test passed. Odoo stored the expected menu image,
 ## Gallery RC9 (20.0.0.1.11)
 
 All six screenshots were recaptured in Chrome with the approved X logo on the actual EXIM workspace. Public demo screens use fictional data; Import Desk and Data Transfer were captured in isolated QA. No transactions were modified. The public 20.0 GitHub branch received refreshed documentation and four screenshots from the public demo; its original tagged release and download were not rebuilt. Data Transfer appears only in QA. The QA ZIP still contains the RC8 runtime; only art, documentation and the Pack version have changed.
+
+## Dependencies RC10 (20.0.0.1.12)
+
+The Dependencies section is based on the manifest graph, not on the runtime installation log or unrelated automatically installed apps. The QA Pack declares 13 direct EXIM dependencies and installs 19 bundled supporting add-ons in total. The current tagged release declares 12 and includes 18 supporting add-ons. Runtime code, dependency declarations and gallery images are unchanged from RC9. RC10 passed static validation; only the README, generated HTML and version field changed.
