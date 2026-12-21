@@ -1,0 +1,25 @@
+<odoo>
+  <record id="transfer_wizard_form" model="ir.ui.view">
+    <field name="name">exim.data.transfer.wizard.form</field>
+    <field name="model">exim.data.transfer.wizard</field>
+    <field name="arch" type="xml">
+      <form string="CSV Data Import">
+        <group>
+          <field name="dataset" readonly="1"/>
+          <field name="company_id" readonly="1"/>
+          <field name="filename" invisible="1"/>
+          <field name="payload" filename="filename" options="{'accepted_file_extensions': '.csv'}"/>
+          <field name="seal" invisible="1"/>
+          <field name="validated_rows" invisible="not seal" readonly="1"/>
+        </group>
+        <div class="alert alert-info">Validation does not create any business records. After validation, Create Drafts is a separate action. A draft does not verify a buyer, confirm a purchase, or send a message.</div>
+        <footer>
+          <button type="object" name="action_validate" class="btn-primary" string="Validate File" invisible="not payload"/>
+          <button type="object" name="action_import" class="btn-primary" string="Create Drafts" invisible="not seal"
+                  confirm="Create the validated rows in the current company as drafts?"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

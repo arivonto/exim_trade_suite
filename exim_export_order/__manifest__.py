@@ -2,7 +2,7 @@
     "name": "Exim Export Orders",
     "summary": "One export order, one next step.",
     "version": "20.0.0.1.1",
-    "category": "Sales/Sales",
+    "category": "Hidden",
     "author": "AIRIV",
     "license": "LGPL-3",
     "depends": ["exim_export_operations"],

@@ -2,7 +2,7 @@
     "name": "Exim Quote Review",
     "summary": "Review export quote costs and request internal Finance review.",
     "version": "20.0.0.3.2",
-    "category": "Sales/Sales",
+    "category": "Hidden",
     "author": "Exim",
     "license": "LGPL-3",
     "depends": ["sale_management", "mail"],

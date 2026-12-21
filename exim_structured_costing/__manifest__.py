@@ -1,7 +1,7 @@
 {
     "name": "Exim Structured Costing",
     "version": "20.0.0.1.1",
-    "category": "Sales/Sales",
+    "category": "Hidden",
     "author": "Exim",
     "license": "LGPL-3",
     "depends": ["exim_quote_review"],

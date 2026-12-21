@@ -267,6 +267,49 @@ class ImportWizard(models.TransientModel):
     cost_on=fields.Date()
     case_currency_id=fields.Many2one(related="case_id.purchase_id.currency_id")
 
+    def _create_draft_rfq(self):
+        self.ensure_one()
+        self.check_access("read")
+        env=self.env
+        if self.mode != "rfq" or not env["exim.workspace.ui"]._import_roles()[0]:
+            raise AccessError(_("Purchasing access is required to create an import RFQ."))
+        vendor=self.supplier_id.exists()
+        product=self.product_id.exists()
+        if not vendor or not product:
+            raise UserError(_("Choose a supplier and a stock-tracked product."))
+        vendor.check_access("read")
+        product.check_access("read")
+        if any(r.company_id and r.company_id!=env.company for r in (vendor,product)):
+            raise AccessError(_("The supplier or product is outside your current company."))
+        if not vendor.active or not product.active or not product.purchase_ok or not product.is_storable:
+            raise UserError(_("Choose an active supplier and a stock-tracked purchasable product."))
+        qty=positive(self.quantity,_("Quantity"),1000000)
+        price=positive(self.price,_("Unit price"))
+        currency=(self.rfq_currency_id or env.company.currency_id).exists()
+        if not currency or not currency.active:
+            raise UserError(_("Choose an active supplier currency."))
+        when=self.expected_on or fields.Date.context_today(self)
+        return env["purchase.order"].with_context(tracking_disable=True).create({
+            "company_id":env.company.id,"partner_id":vendor.id,"user_id":env.uid,"currency_id":currency.id,
+            "order_line":[Command.create({"product_id":product.id,"product_qty":qty,
+                "uom_id":product.uom_id.id,"price_unit":price,"date_planned":fields.Datetime.to_datetime(when)})]})
+
+    def _register_purchase(self, po):
+        self.ensure_one()
+        self.check_access("read")
+        env=self.env
+        if self.mode not in ("rfq","link") or not env["exim.workspace.ui"]._import_roles()[0] or po.company_id != env.company:
+            raise AccessError(_("Purchasing access in the order company is required."))
+        po.check_access("read")
+        po.lock_for_update()
+        po.invalidate_recordset()
+        lines=po.order_line.filtered(lambda l:not l.display_type and not l.is_downpayment)
+        if po.state=="cancel" or not lines or any(not l.product_id.is_storable or l.product_qty<=0 for l in lines):
+            raise UserError(_("Link a non-cancelled PO with positive, stock-tracked goods lines only."))
+        if env["exim.import.case"].search_count([("purchase_id","=",po.id)]):
+            raise UserError(_("This purchase order is already in Import Desk."))
+        return env["exim.import.case"].sudo().create({"purchase_id":po.id,"created_by":env.uid})
+
     def action_apply(self):
         self.ensure_one()
         self.check_access("read")
@@ -277,39 +320,12 @@ class ImportWizard(models.TransientModel):
             if not buy:
                 raise AccessError(_("Purchasing access is required to register an import PO."))
             if self.mode=="rfq":
-                vendor=self.supplier_id.exists()
-                product=self.product_id.exists()
-                if not vendor or not product:
-                    raise UserError(_("Choose a supplier and a stock-tracked product."))
-                vendor.check_access("read")
-                product.check_access("read")
-                if any(r.company_id and r.company_id!=env.company for r in (vendor,product)):
-                    raise AccessError(_("The supplier or product is outside your current company."))
-                if not vendor.active or not product.active or not product.purchase_ok or not product.is_storable:
-                    raise UserError(_("Choose an active supplier and a stock-tracked purchasable product."))
-                qty=positive(self.quantity,_("Quantity"),1000000)
-                price=positive(self.price,_("Unit price"))
-                currency=(self.rfq_currency_id or env.company.currency_id).exists()
-                if not currency or not currency.active:
-                    raise UserError(_("Choose an active supplier currency."))
-                when=self.expected_on or fields.Date.context_today(self)
-                po=env["purchase.order"].with_context(tracking_disable=True).create({
-                    "company_id":env.company.id,"partner_id":vendor.id,"user_id":env.uid,"currency_id":currency.id,
-                    "order_line":[Command.create({"product_id":product.id,"product_qty":qty,
-                        "uom_id":product.uom_id.id,"price_unit":price,"date_planned":fields.Datetime.to_datetime(when)})]})
+                po=self._create_draft_rfq()
             else:
                 po=env["purchase.order"].search([("id","=",self.purchase_id.id),("company_id","=",env.company.id)],limit=1)
                 if not po:
                     raise AccessError(_("Choose a purchase order in your current company."))
-            po.check_access("read")
-            po.lock_for_update()
-            po.invalidate_recordset()
-            lines=po.order_line.filtered(lambda l:not l.display_type and not l.is_downpayment)
-            if po.state=="cancel" or not lines or any(not l.product_id.is_storable or l.product_qty<=0 for l in lines):
-                raise UserError(_("Link a non-cancelled PO with positive, stock-tracked goods lines only."))
-            if env["exim.import.case"].search_count([("purchase_id","=",po.id)]):
-                raise UserError(_("This purchase order is already in Import Desk."))
-            env["exim.import.case"].sudo().create({"purchase_id":po.id,"created_by":env.uid})
+            self._register_purchase(po)
         elif self.mode=="charge":
             if not (buy or billing):
                 raise AccessError(_("Purchasing or Finance must record import charges."))

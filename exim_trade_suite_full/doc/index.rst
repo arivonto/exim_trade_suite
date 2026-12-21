@@ -30,3 +30,9 @@ If an import resale is Pending, confirm the traced receipt lot, posted vendor
 bill, validated landed-cost allocation, delivered quantity and posted customer
 invoice. Merged lots, unmatched allocations, returns and credit notes may be
 flagged for review rather than reported as verified margin.
+
+CSV data handoff
+----------------
+Use Data Transfer for validated draft buyer inquiries and import RFQs, and authorized
+trade order summary exports. Accounting records, approvals, filings and buyer access
+are outside the CSV import scope.
