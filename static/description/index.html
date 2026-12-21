@@ -1,7 +1,7 @@
 <!-- Generated from the Pack README. Edit README.md, then rebuild. -->
 <section class="container py-4" style="max-width:1040px;color:#18283b;line-height:1.6;">
 <h1 style="font-weight:800;letter-spacing:-.02em;margin-bottom:12px;">EXIM Trade Suite Pack</h1>
-<p><strong>From buyer inquiry to payment. From supplier RFQ to landed cost.</strong></p>
+<p><strong>Know your margin before you approve the deal.</strong></p>
 <p>Run Indonesian export and import operations in one role-based workspace on <strong>self-hosted Odoo 20 Community</strong>. By AIRIV.</p>
 <p><img src="banner.png" alt="EXIM Trade Suite cover showing a real Export Margin Report with fictional demo figures" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Why EXIM</h2>
@@ -25,7 +25,55 @@
 </tr>
 </tbody>
 </table>
-<p>EXIM works with native Odoo sales, purchases, inventory and accounting. It uses recorded IDR rates and can prepare Indonesian-language tax-support worksheets. It does not stream rates or file with Coretax or customs. Buyer Portal and document sharing require explicit configuration.</p>
+<p>EXIM works with native Odoo sales, purchases, inventory and accounting. Buyer Portal and document sharing require explicit configuration.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Worked example: who pays the duty?</h2>
+<p>On a fictional USD 25,000 export quote, changing who pays USD 1,250 in duty does not change the shipment's landed cost. It does change how much the seller keeps before other costs.</p>
+<table class="table table-bordered" style="width:100%;">
+<thead>
+<tr>
+<th>On a USD 25,000 quote</th>
+<th style="text-align:right">Buyer pays duty</th>
+<th style="text-align:right">Seller pays duty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total landed cost</td>
+<td style="text-align:right">USD 13,950</td>
+<td style="text-align:right">USD 13,950</td>
+</tr>
+<tr>
+<td>Costs borne by the seller</td>
+<td style="text-align:right">USD 13,325</td>
+<td style="text-align:right">USD 14,575</td>
+</tr>
+<tr>
+<td>Quoted contribution</td>
+<td style="text-align:right">USD 11,675</td>
+<td style="text-align:right">USD 10,425</td>
+</tr>
+<tr>
+<td>Quoted contribution margin</td>
+<td style="text-align:right">46.7%</td>
+<td style="text-align:right">41.7%</td>
+</tr>
+</tbody>
+</table>
+<p>The change cuts quoted contribution by USD 1,250 and sends an already approved quote back for Finance review. The figures come from a fictional QA case. The Finance screenshot below is a separate live product capture showing how EXIM compares quoted and actual contribution.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Five-minute demo walkthrough</h2>
+<p>Use the three demo logins displayed on the demo sign-in screen. Start in <strong>Export Desk</strong> with each role. The shared preview has fictional cases already staged at different points, so you can see each handoff without editing someone else's work.</p>
+<ol>
+<li><strong>Sales:</strong> Open <strong>Buyer Inquiries</strong> and read a fictional buyer request. In <strong>Quotations</strong>, open a draft and check the costing and next action. When Sales requests approval on a configured instance, Finance takes over.</li>
+<li><strong>Finance:</strong> Open <strong>Finance Review</strong> and look for the pending example. Compare seller cost and quoted margin before approval. After approval, Sales confirms the quotation and the shipment becomes Operations work.</li>
+<li><strong>Operations:</strong> Open <strong>Shipments</strong> and inspect the booked example. Check where dispatch and delivery are tracked. Return to Finance and open <strong>Invoice &amp; Payment</strong> to see the final handoff.</li>
+</ol>
+<p>Preview records may have moved since another visitor last used them. If a queue is empty, use the real screenshots below. This preview covers the core workflow; it is not a full copy of the downloadable Pack.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">What is included and what is not</h2>
+<ul>
+<li><strong>Deployment:</strong> Self-hosted Odoo 20 Community. Odoo Online is not supported by this package.</li>
+<li><strong>Pricing:</strong> The add-ons are free, with no paid activation. Installation, migration and custom development are optional paid services.</li>
+<li><strong>Indonesia support:</strong> Use IDR and recorded rates, and prepare Indonesian-language tax-support worksheets. There is no live exchange-rate feed and no automatic submission to Coretax or Indonesian Customs.</li>
+</ul>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Install in three steps</h2>
 <p><strong>Requires self-hosted Odoo 20 Community.</strong> Odoo Online is not supported by this package.</p>
 <ol>

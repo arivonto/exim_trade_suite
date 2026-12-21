@@ -1,6 +1,6 @@
 # EXIM Trade Suite Pack
 
-**From buyer inquiry to payment. From supplier RFQ to landed cost.**
+**Know your margin before you approve the deal.**
 
 Run Indonesian export and import operations in one role-based workspace on **self-hosted Odoo 20 Community**. By AIRIV.
 
@@ -18,7 +18,36 @@ Run Indonesian export and import operations in one role-based workspace on **sel
 | --- | --- |
 | Buyer inquiry → costing and quotation → Finance approval → shipment → invoice and payment | Supplier RFQ → purchase order → receipt → vendor bill → landed-cost and resale-margin review |
 
-EXIM works with native Odoo sales, purchases, inventory and accounting. It uses recorded IDR rates and can prepare Indonesian-language tax-support worksheets. It does not stream rates or file with Coretax or customs. Buyer Portal and document sharing require explicit configuration.
+EXIM works with native Odoo sales, purchases, inventory and accounting. Buyer Portal and document sharing require explicit configuration.
+
+## Worked example: who pays the duty?
+
+On a fictional USD 25,000 export quote, changing who pays USD 1,250 in duty does not change the shipment's landed cost. It does change how much the seller keeps before other costs.
+
+| On a USD 25,000 quote | Buyer pays duty | Seller pays duty |
+| --- | ---: | ---: |
+| Total landed cost | USD 13,950 | USD 13,950 |
+| Costs borne by the seller | USD 13,325 | USD 14,575 |
+| Quoted contribution | USD 11,675 | USD 10,425 |
+| Quoted contribution margin | 46.7% | 41.7% |
+
+The change cuts quoted contribution by USD 1,250 and sends an already approved quote back for Finance review. The figures come from a fictional QA case. The Finance screenshot below is a separate live product capture showing how EXIM compares quoted and actual contribution.
+
+## Five-minute demo walkthrough
+
+Use the three demo logins displayed on the demo sign-in screen. Start in **Export Desk** with each role. The shared preview has fictional cases already staged at different points, so you can see each handoff without editing someone else's work.
+
+1. **Sales:** Open **Buyer Inquiries** and read a fictional buyer request. In **Quotations**, open a draft and check the costing and next action. When Sales requests approval on a configured instance, Finance takes over.
+2. **Finance:** Open **Finance Review** and look for the pending example. Compare seller cost and quoted margin before approval. After approval, Sales confirms the quotation and the shipment becomes Operations work.
+3. **Operations:** Open **Shipments** and inspect the booked example. Check where dispatch and delivery are tracked. Return to Finance and open **Invoice & Payment** to see the final handoff.
+
+Preview records may have moved since another visitor last used them. If a queue is empty, use the real screenshots below. This preview covers the core workflow; it is not a full copy of the downloadable Pack.
+
+## What is included and what is not
+
+- **Deployment:** Self-hosted Odoo 20 Community. Odoo Online is not supported by this package.
+- **Pricing:** The add-ons are free, with no paid activation. Installation, migration and custom development are optional paid services.
+- **Indonesia support:** Use IDR and recorded rates, and prepare Indonesian-language tax-support worksheets. There is no live exchange-rate feed and no automatic submission to Coretax or Indonesian Customs.
 
 ## Install in three steps
 
@@ -94,6 +123,10 @@ No paid activation or external rate subscription is required. An optional develo
 This README describes the **QA candidate `20.0.0.1.12`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
 
 The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold the supporting Odoo add-ons. Odoo uses the Pack’s own `static/description/index.html`; the root asset folder mirrors it for GitHub. Odoo Apps Store submission is on hold.
+
+## Try the browser demo
+
+[Open the EXIM Trade Suite demo](https://exim.airiv.id/web/login) and use the role guide above. The sign-in page lists the demo credentials. Do not enter real business data.
 
 ## Developer contact
 
