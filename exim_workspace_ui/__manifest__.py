@@ -1,7 +1,7 @@
 {
     "name": "Exim Export Workspace",
     "summary": "Role-based export desk and commercial decision workspace.",
-    "version": "20.0.0.1.9",
+    "version": "20.0.0.1.10",
     "category": "Hidden",
     "author": "AIRIV",
     "license": "LGPL-3",

@@ -37,3 +37,9 @@ The root and Pack README match byte-for-byte; the HTML was regenerated and check
 Vendor metadata was checked against the Odoo Apps Vendor Guidelines. The Pack name, publisher, declared dependency set and LGPL-3 license are retained; summary, version, explicit free price and dedicated demo login are updated. The module-local gallery contains seven images. The generated English HTML uses only local images and no scripts or external links. The GitHub-only contact and source artwork are outside the store description.
 
 The 128 px listing icon is rendered from the original SVG. The same mark is used on the cover; its embedded workspace screenshot remains a real Odoo capture. Visual checks verified the mark at 128 and 32 pixels. It is the store listing icon, not a rollout to the public demo or native App drawer. RC7 passed static bundle validation; there was no runtime code or dependency change. Marketplace scanner approval was not requested or verified.
+
+## Branding RC8 (20.0.0.1.10)
+
+The approved X mark is used as the Pack icon, the EXIM menu image and the workspace mark. The workspace sets its favicon while mounted and restores the previous one when leaving EXIM. A separate template sets the public demo's tab favicon before login; that demo-only template is not shipped to customers.
+
+The workspace targeted upgrade test passed. Odoo stored the expected menu image, and Chrome verified the application icon, favicon and restoration when switching to native Purchase. The public EXIM login and Finance workspace were checked without changes to transactions. The refreshed cover uses a new real Finance screenshot from the fictional demo, showing the same approved icon. Static verification passed; relative to the runtime-tested package only the cover and margin image differ. No Odoo Apps submission or release branch change was made.

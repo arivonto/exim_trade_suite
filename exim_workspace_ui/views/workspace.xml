@@ -5,7 +5,7 @@
     <field name="target">current</field>
     <field name="path">exim-export</field>
   </record>
-  <menuitem id="menu_exim_export_root" name="EXIM TRADE SUITE" action="action_exim_workspace" web_icon="exim_workspace_ui,static/description/icon.png"
+  <menuitem id="menu_exim_export_root" name="EXIM TRADE SUITE" action="action_exim_workspace" web_icon="exim_workspace_ui,static/description/workspace_icon.png"
             groups="sales_team.group_sale_salesman,exim_export_operations.group_exim_operations,base.group_system" sequence="27"/>
   <menuitem id="menu_exim_export_home" name="Export Desk" parent="menu_exim_export_root" action="action_exim_workspace" sequence="1"/>
 
