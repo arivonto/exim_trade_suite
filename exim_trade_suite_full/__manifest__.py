@@ -1,7 +1,7 @@
 {
     "name": "EXIM Trade Suite Pack",
     "summary": "Install the complete Indonesian trade workspace add-on set.",
-    "version": "20.0.0.1.7",
+    "version": "20.0.0.1.8",
     "author": "AIRIV",
     "category": "Sales/Sales",
     "license": "LGPL-3",

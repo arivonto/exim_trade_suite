@@ -25,3 +25,9 @@ The gallery contains the EXIM cover and six real captures from a fictional demo 
 ## Listing RC5 (20.0.0.1.7)
 
 The root README and Pack README are identical. The listing renderer uses the shared product documentation and omits the explicitly marked GitHub-only appendix. RC5 differs from RC4 only in the Pack README, generated HTML and manifest version. The ZIP passed static validation; runtime code, dependencies and all seven gallery images are unchanged.
+
+## Listing RC6 (20.0.0.1.8)
+
+Presentation reference: published AIRIV Tax Indonesia listing, checked on Odoo Apps. The EXIM description leads with workflow benefits, support scope and installation. The 1200 × 630 cover is typeset around a crop of an actual Export Margin Report screenshot, not generated imagery. The Import Desk capture shows an unsent fictional supplier RFQ in isolated QA. All six product screens use fictional records. No production customer data or credentials appear in the listing.
+
+The root and Pack README match byte-for-byte; the HTML was regenerated and checked. Desktop and mobile Chrome loaded the cover and six screenshots. RC6 passed static validation, with the same functional code and dependencies as RC5. No Apps Store submission or release branch change was made.
