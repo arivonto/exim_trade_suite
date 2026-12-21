@@ -28,7 +28,7 @@ The workspace organizes the steps and handoffs; it does not replace native Odoo 
 | --- | --- |
 | Deployment | Odoo 20.0 Community, self-hosted |
 | Installable entry point | **EXIM Trade Suite Pack** (`exim_trade_suite_full`) |
-| Pack version in this candidate | `20.0.0.1.4`; 20 EXIM add-ons with declared dependencies |
+| Pack version in this candidate | `20.0.0.1.5`; 20 EXIM add-ons with declared dependencies |
 | License | LGPL-3; see [LICENSE](LICENSE) and [COPYING](COPYING) |
 | Publisher | AIRIV |
 
@@ -57,11 +57,13 @@ exim_trade_suite/
 │   ├── doc/index.rst
 │   └── static/description/
 │       ├── index.html
-│       ├── icon.png
+│       ├── banner.png
+│       ├── icon.png (plus 128 px aliases)
 │       ├── export_margin_screenshot.png
 │       └── import_resale_screenshot.png
 ├── exim_data_transfer/          # example: controllers, models, security, views, tests
 ├── exim_*/                      # remaining add-ons, at repository root
+├── static/description/          # repository mirror, not part of the ZIP
 └── scripts/                     # packaging and static validation; not part of the ZIP
 ```
 

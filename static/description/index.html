@@ -1,0 +1,73 @@
+<section class="container py-4" style="color:#18283b;max-width:1120px;">
+  <header class="mb-4">
+    <p class="mb-2" style="color:#006b5d;font-size:.82rem;font-weight:700;letter-spacing:.13em;">AIRIV &middot; INDONESIAN TRADE OPERATIONS</p>
+    <h1 class="display-5 mb-2" style="font-weight:800;">EXIM Trade Suite Pack</h1>
+    <p class="lead mb-3">An integrated export and import workspace for Indonesian trading companies on self-hosted Odoo 20 Community.</p>
+    <img src="banner.png" width="1200" height="630" class="img-fluid rounded" style="width:100%;height:auto;" alt="EXIM Trade Suite by AIRIV, covering export, import and finance"/>
+  </header>
+
+  <section class="mb-4">
+    <h2>Core capabilities</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><div class="border rounded p-3 h-100" style="background:#f0f5f9;"><h3 class="h5">Export desk</h3><p class="mb-0">Take a buyer inquiry through costing, Finance approval, dispatch, invoicing and payment follow-up.</p></div></div>
+      <div class="col-md-4"><div class="border rounded p-3 h-100" style="background:#f0f5f9;"><h3 class="h5">Import desk</h3><p class="mb-0">Manage supplier RFQs, purchase orders, inbound receipts, vendor bills and traceable landed-cost margins.</p></div></div>
+      <div class="col-md-4"><div class="border rounded p-3 h-100" style="background:#f0f5f9;"><h3 class="h5">Indonesia support</h3><p class="mb-0">Use recorded IDR exchange rates and Indonesian-language fiscal working papers. No live FX feed or statutory filing.</p></div></div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <h2>Workflow and architecture</h2>
+    <ol class="mb-3">
+      <li><strong>Sales:</strong> qualify buyer inquiries and prepare quotations, with cost and margin evidence for Finance review.</li>
+      <li><strong>Finance:</strong> review pricing and costs, manage approval coverage, and follow invoices and payments in Odoo.</li>
+      <li><strong>Operations:</strong> track shipment and inbound receipt milestones, freight, trade documents and customs readiness.</li>
+      <li><strong>Purchasing:</strong> prepare supplier RFQs and track purchase orders through receipt and vendor-bill handoff.</li>
+    </ol>
+    <p>EXIM adds the workflow, controls and reporting around native Odoo records. The Pack installs the supporting EXIM add-ons and standard Community dependencies. Buyer Portal accounts and document sharing require explicit configuration.</p>
+  </section>
+
+  <section class="mb-4">
+    <h2>Inside the workspace</h2>
+    <div class="row g-3">
+      <figure class="col-md-6 mb-0">
+        <img src="export_margin_screenshot.png" width="1280" height="920" class="img-fluid border rounded" style="width:100%;height:auto;" alt="Export Margin Report in EXIM Finance"/>
+        <figcaption class="mt-2"><strong>Export Margin:</strong> compare contributions and distinguish verified costs from pending costs.</figcaption>
+      </figure>
+      <figure class="col-md-6 mb-0">
+        <img src="import_resale_screenshot.png" width="1280" height="920" class="img-fluid border rounded" style="width:100%;height:auto;" alt="Import Resale Margin showing lot-traced costs and contribution"/>
+        <figcaption class="mt-2"><strong>Import Resale Margin:</strong> compare sales with landed costs attributable to inventory already sold.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mb-4" style="background:#e3f4ef;border-radius:12px;padding:18px;">
+    <h2 class="h4">Data Transfer</h2>
+    <p class="mb-0">Download UTF-8 CSV templates, validate the contents and explicitly create draft buyer inquiries or supplier RFQs. Exports are role- and company-scoped summaries. Imports do not send, approve, post or file transactions.</p>
+  </section>
+
+  <section class="mb-4">
+    <h2>Technical specifications</h2>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><th scope="row">Deployment</th><td>Odoo 20 Community, self-hosted</td></tr>
+        <tr><th scope="row">Technical name</th><td><code>exim_trade_suite_full</code></td></tr>
+        <tr><th scope="row">Publisher and license</th><td>AIRIV &middot; LGPL-3</td></tr>
+        <tr><th scope="row">Languages</th><td>English workspace; Bahasa Indonesia for tax-support output</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="mb-4">
+    <h2>Installation and configuration</h2>
+    <ol>
+      <li>Place all add-on directories in a configured custom add-ons path. Restart Odoo and update the Apps list.</li>
+      <li>Install <strong>EXIM Trade Suite Pack</strong>; Odoo resolves its declared dependencies.</li>
+      <li>On a test database, configure the company, currencies, accounting, warehouses and role permissions. Check one export and one import end-to-end before production use.</li>
+    </ol>
+  </section>
+
+  <footer class="border-top pt-3">
+    <p><strong>By AIRIV.</strong> Optional developer contact is configurable in the workspace. No paid activation or external rate subscription is required.</p>
+    <p class="mb-0">Operational reports and Indonesian tax-support worksheets are for review. They do not transmit statutory returns to Coretax or file customs declarations.</p>
+  </footer>
+</section>
