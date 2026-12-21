@@ -1,17 +1,63 @@
 # EXIM Trade Suite Pack
 
-Target: self-hosted Odoo 20 Community. Extract each add-on folder from the ZIP into the server's custom add-ons directory; add that directory to `addons_path` and refresh the Apps list. Install **EXIM Trade Suite Pack** (`exim_trade_suite_full`) once to activate all included add-ons and native Community dependencies. Alternatively, install **EXIM TRADE SUITE** for the core, then choose optional add-ons individually.
+**An integrated export and import workspace by AIRIV for Indonesian trading companies on self-hosted Odoo 20 Community.**
 
-No demo credentials, live databases, runtime tokens or data from another ecosystem are packaged. The private Buyer Portal does not create accounts or expose cases at install time. For an Indonesian entity, configure IDR as company currency on a new, correctly configured company before posting, then use the applicable local chart, taxes and journals. Never change a posted company's currency merely to see an IDR report. The app and general guide use English; Indonesian tax worksheets and the Coretax supporting handoff use Bahasa Indonesia.
+![EXIM Trade Suite by AIRIV: export, import and finance](static/description/banner.png)
 
-Data Transfer uses separate validated CSV templates for buyer inquiries and import RFQs, and role-scoped summary downloads for trade orders and import cases. The native Odoo import/export tools remain available only according to your operator permissions. This is an unpublished marketplace candidate.
+## Core capabilities
 
-## What's inside this add-on
+- **Export:** Follow buyer inquiry, qualification, quotation and costing through Finance approval, shipment, invoicing and payment.
+- **Import:** Prepare supplier RFQs and track purchase orders, inbound receipts, vendor bills and traceable landed costs.
+- **Indonesia support:** Use IDR supplier flows and recorded Odoo rates. A manually supplied KMK rate supports Indonesian fiscal working papers. There is no live rate feed or automatic statutory filing.
+- **Controlled access:** Sales, Finance, Operations and Purchasing have distinct views. Buyer Portal and document sharing require explicit setup.
 
-- `__manifest__.py`: Pack entry point, Odoo dependencies and listing gallery.
-- `static/description/index.html`: English app description, workflows, technical specifications and configuration steps.
-- `static/description/banner.png`: 1200 × 630 cover image. The adjoining screenshots show the export and import margin workspaces.
-- `static/description/icon.png` and the three 128 px aliases: EXIM product identity across listing and repository assets.
-- `doc/index.rst`, `LICENSE` and `COPYING`: module documentation and license texts.
+## Workflow and architecture
 
-The Pack is an installer, not a second implementation: models, access rules, views, CSV actions and tests remain in the individual dependency add-ons. The repository-root asset mirror is for documentation; Odoo reads the original assets inside this add-on. For optional developer assistance, use the contact in the EXIM workspace or the GitHub README.
+EXIM provides role-specific workspaces, approval controls and reports around native Odoo sales, purchases, stock movements and accounting. One Pack installs the supporting add-ons and their standard Community dependencies. The Pack itself is the installer; the individual dependencies define the workflow.
+
+## Screenshots
+
+The screens below are real Odoo workspace captures using fictional demo or QA data.
+
+### Export Desk
+
+![Sales Export Desk with workflow queue and the next action for each case](static/description/export_desk_screenshot.png)
+
+### Shipment workspace
+
+![Operations shipment workspace showing the shipment queue and workflow stages](static/description/shipments_screenshot.png)
+
+### Export Margin
+
+![Finance Export Margin Report separating verified and pending margins](static/description/export_margin_screenshot.png)
+
+### Import Desk
+
+![Purchasing Import Desk for supplier requests and inbound cases](static/description/import_desk_screenshot.png)
+
+### Import Resale Margin
+
+![Finance Import Resale Margin with stock-traced revenue, cost and contribution](static/description/import_resale_screenshot.png)
+
+### Data Transfer
+
+![QA Data Transfer workspace with CSV templates, draft imports and summary exports](static/description/data_transfer_screenshot.png)
+
+Download UTF-8 templates, validate the file, then explicitly create draft buyer inquiries or supplier RFQs. Operational CSV downloads follow role and company access. Imports do not send, approve, invoice, pay or file transactions.
+
+## Technical specifications
+
+| Item | Details |
+| --- | --- |
+| Deployment | Odoo 20 Community, self-hosted |
+| Technical name | `exim_trade_suite_full` |
+| Publisher / licence | AIRIV / LGPL-3 |
+| Languages | English workspace; Bahasa Indonesia for tax-support output |
+
+## Installation and configuration
+
+1. Extract all add-on directories into a configured custom `addons_path`. Restart Odoo and update the Apps list.
+2. Install **EXIM Trade Suite Pack**. Odoo resolves the dependencies.
+3. On a separate test database, configure company, currencies, stock, journals and permissions. Verify a full export and import flow before going live.
+
+Operational margin reports and tax-support worksheets are for review. They do not submit to Coretax or file customs declarations. No paid activation or external rate subscription is required. An optional developer contact can be configured in the workspace.
