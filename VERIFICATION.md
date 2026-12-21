@@ -43,3 +43,7 @@ The 128 px listing icon is rendered from the original SVG. The same mark is used
 The approved X mark is used as the Pack icon, the EXIM menu image and the workspace mark. The workspace sets its favicon while mounted and restores the previous one when leaving EXIM. A separate template sets the public demo's tab favicon before login; that demo-only template is not shipped to customers.
 
 The workspace targeted upgrade test passed. Odoo stored the expected menu image, and Chrome verified the application icon, favicon and restoration when switching to native Purchase. The public EXIM login and Finance workspace were checked without changes to transactions. The refreshed cover uses a new real Finance screenshot from the fictional demo, showing the same approved icon. Static verification passed; relative to the runtime-tested package only the cover and margin image differ. No Odoo Apps submission or release branch change was made.
+
+## Gallery RC9 (20.0.0.1.11)
+
+All six screenshots were recaptured in Chrome with the approved X logo on the actual EXIM workspace. Public demo screens use fictional data; Import Desk and Data Transfer were captured in isolated QA. No transactions were modified. The public 20.0 GitHub branch received refreshed documentation and four screenshots from the public demo; its original tagged release and download were not rebuilt. Data Transfer appears only in QA. The QA ZIP still contains the RC8 runtime; only art, documentation and the Pack version have changed.

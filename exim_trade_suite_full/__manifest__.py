@@ -1,7 +1,7 @@
 {
     "name": "EXIM Trade Suite Pack",
     "summary": "Manage Indonesian export and import workflows, approvals, shipments, landed costs and margins.",
-    "version": "20.0.0.1.10",
+    "version": "20.0.0.1.11",
     "author": "AIRIV",
     "category": "Sales/Sales",
     "license": "LGPL-3",

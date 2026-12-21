@@ -74,7 +74,7 @@ CSV import supports draft buyer inquiries and supplier RFQs. Operational exports
 | --- | --- |
 | Deployment | Odoo 20 Community, self-hosted |
 | Add-on | `exim_trade_suite_full` |
-| Pack version | `20.0.0.1.10` |
+| Pack version | `20.0.0.1.11` |
 | Publisher / licence | AIRIV / LGPL-3 |
 | Price | Free |
 | Languages | English workspace; Bahasa Indonesia for tax-support output |
@@ -85,7 +85,7 @@ No paid activation or external rate subscription is required. An optional develo
 
 ## Package and repository status
 
-This README describes the **QA candidate `20.0.0.1.10`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
+This README describes the **QA candidate `20.0.0.1.11`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
 
 The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold the supporting Odoo add-ons. Odoo uses the Pack’s own `static/description/index.html`; the root asset folder mirrors it for GitHub. Odoo Apps Store submission is on hold.
 
