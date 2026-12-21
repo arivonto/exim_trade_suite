@@ -1,4 +1,5 @@
 {
+    "category": "Hidden",
  "name":"Exim Customs Readiness",
  "summary":"Internal shipment handoff and independent recording of external evidence.",
  "version":"20.0.0.1.0","author":"AIRIV","license":"LGPL-3",

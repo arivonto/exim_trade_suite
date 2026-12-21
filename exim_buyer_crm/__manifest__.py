@@ -1,4 +1,5 @@
 {
+    "category": "Hidden",
     "name": "Exim Buyer CRM",
     "summary": "Qualified buyer pipeline, internal follow-up and native quotation handoff.",
     "version": "20.0.0.1.0",

@@ -3,7 +3,7 @@
     <div class="o_exim_design_workspace">
       <t t-if="this.state.data">
         <aside class="exim-sidebar">
-          <div class="exim-brand"><span>EX</span><div><strong>EXIM</strong><small>International Trade Desk</small></div></div>
+          <div class="exim-brand"><img src="/exim_workspace_ui/static/description/icon.png?v=2" width="48" height="48" alt=""/><div><strong>EXIM</strong><small>International Trade Desk</small></div></div>
           <div class="exim-side-label">Workspace</div>
           <nav aria-label="Exim workspace">
             <button t-foreach="this.state.data.nav" t-as="item" t-key="item.key" type="button" t-att-class="this.state.data.active === item.key ? 'selected' : ''" t-att-aria-current="this.state.data.active === item.key ? 'page' : undefined" t-on-click="() =&gt; this.go(item.key)">

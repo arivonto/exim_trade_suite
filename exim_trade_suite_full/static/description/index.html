@@ -1,31 +1,110 @@
 <!-- Generated from the Pack README. Edit README.md, then rebuild. -->
-<section class="container py-4" style="max-width:1120px;color:#18283b;">
+<section class="container py-4" style="max-width:1040px;color:#18283b;line-height:1.6;">
 <h1 style="font-weight:800;letter-spacing:-.02em;margin-bottom:12px;">EXIM Trade Suite Pack</h1>
-<p><img src="banner.png" alt="EXIM Trade Suite banner with the new X mark and real Finance workspace" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
-<p><strong>An integrated export and import workspace by AIRIV for Indonesian trading companies on self-hosted Odoo 20 Community.</strong></p>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Core capabilities</h2>
+<p><strong>Know your margin before you approve the deal.</strong></p>
+<p>Run Indonesian export and import operations in one role-based workspace on <strong>self-hosted Odoo 20 Community</strong>. By AIRIV.</p>
+<p><img src="banner.png" alt="EXIM Trade Suite cover showing a real Export Margin Report with fictional demo figures" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Why EXIM</h2>
 <ul>
-<li><strong>Export:</strong> Follow buyer inquiry, qualification, quotation and costing through Finance approval, shipment, invoicing and payment.</li>
-<li><strong>Import:</strong> Prepare supplier RFQs and track purchase orders, inbound receipts, vendor bills and traceable landed costs.</li>
-<li><strong>Indonesia support:</strong> Use IDR supplier flows and recorded Odoo rates. A manually supplied KMK rate supports Indonesian fiscal working papers. There is no live rate feed or automatic statutory filing.</li>
-<li><strong>Controlled access:</strong> Sales, Finance, Operations and Purchasing have distinct views. Buyer Portal and document sharing require explicit setup.</li>
+<li><strong>See who acts next.</strong> Sales, Finance, Operations and Purchasing each see the work they own without rebuilding the process outside Odoo.</li>
+<li><strong>Know which margin is verified.</strong> Compare quoted and actual export contribution, and trace the landed cost of stock sold on the import side.</li>
+<li><strong>Keep review separate from execution.</strong> Approve quotations before handoff and validate CSV files before creating drafts. Drafts are not sent or confirmed by the import.</li>
 </ul>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Workflow and architecture</h2>
-<p>EXIM provides role-specific workspaces, approval controls and reports around native Odoo sales, purchases, stock movements and accounting. One Pack installs the supporting add-ons and their standard Community dependencies. The Pack itself is the installer; the individual dependencies define the workflow.</p>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Screenshots</h2>
-<p>The screenshots below are from the public demo and use fictional data. The demo shows the refreshed visual identity; the original tagged ZIP has not been rebuilt.</p>
-<h3 style="font-weight:700;margin-top:22px;">Export Desk</h3>
-<p><img src="export_desk_screenshot.png" alt="Sales Export Desk showing who acts next" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
-<h3 style="font-weight:700;margin-top:22px;">Shipments</h3>
-<p><img src="shipments_screenshot.png" alt="Operations workspace showing outbound shipment milestones" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
-<h3 style="font-weight:700;margin-top:22px;">Export Margin</h3>
-<p><img src="export_margin_screenshot.png" alt="Finance Export Margin Report separating verified and pending margins" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
-<h3 style="font-weight:700;margin-top:22px;">Import Resale Margin</h3>
-<p><img src="import_resale_screenshot.png" alt="Finance Import Resale Margin with stock-traced revenue, cost and contribution" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Dependencies</h2>
-<p><strong>Bundled EXIM add-ons.</strong> This ZIP contains the Pack and <strong>18 supporting EXIM add-ons</strong>. The Pack declares <strong>12 direct EXIM dependencies</strong>; Odoo resolves the rest through them. Keep the included folders together and install only <strong>EXIM Trade Suite Pack</strong> from Apps.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Workflows at a glance</h2>
+<table class="table table-bordered" style="width:100%;">
+<thead>
+<tr>
+<th>Export</th>
+<th>Import</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buyer inquiry → costing and quotation → Finance approval → shipment → invoice and payment</td>
+<td>Supplier RFQ → purchase order → receipt → vendor bill → landed-cost and resale-margin review</td>
+</tr>
+</tbody>
+</table>
+<p>EXIM works with native Odoo sales, purchases, inventory and accounting. Buyer Portal and document sharing require explicit configuration.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Worked example: who pays the duty?</h2>
+<p>On a fictional USD 25,000 export quote, changing who pays USD 1,250 in duty does not change the shipment's landed cost. It does change how much the seller keeps before other costs.</p>
+<table class="table table-bordered" style="width:100%;">
+<thead>
+<tr>
+<th>On a USD 25,000 quote</th>
+<th style="text-align:right">Buyer pays duty</th>
+<th style="text-align:right">Seller pays duty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total landed cost</td>
+<td style="text-align:right">USD 13,950</td>
+<td style="text-align:right">USD 13,950</td>
+</tr>
+<tr>
+<td>Costs borne by the seller</td>
+<td style="text-align:right">USD 13,325</td>
+<td style="text-align:right">USD 14,575</td>
+</tr>
+<tr>
+<td>Quoted contribution</td>
+<td style="text-align:right">USD 11,675</td>
+<td style="text-align:right">USD 10,425</td>
+</tr>
+<tr>
+<td>Quoted contribution margin</td>
+<td style="text-align:right">46.7%</td>
+<td style="text-align:right">41.7%</td>
+</tr>
+</tbody>
+</table>
+<p>The change cuts quoted contribution by USD 1,250 and sends an already approved quote back for Finance review. The figures come from a fictional QA case. The Finance screenshot below is a separate live product capture showing how EXIM compares quoted and actual contribution.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Five-minute demo walkthrough</h2>
+<p>Use the three demo logins displayed on the demo sign-in screen. Start in <strong>Export Desk</strong> with each role. The shared preview has fictional cases already staged at different points, so you can see each handoff without editing someone else's work.</p>
+<ol>
+<li><strong>Sales:</strong> Open <strong>Buyer Inquiries</strong> and read a fictional buyer request. In <strong>Quotations</strong>, open a draft and check the costing and next action. When Sales requests approval on a configured instance, Finance takes over.</li>
+<li><strong>Finance:</strong> Open <strong>Finance Review</strong> and look for the pending example. Compare seller cost and quoted margin before approval. After approval, Sales confirms the quotation and the shipment becomes Operations work.</li>
+<li><strong>Operations:</strong> Open <strong>Shipments</strong> and inspect the booked example. Check where dispatch and delivery are tracked. Return to Finance and open <strong>Invoice &amp; Payment</strong> to see the final handoff.</li>
+</ol>
+<p>Preview records may have moved since another visitor last used them. If a queue is empty, use the real screenshots below. This preview covers the core workflow; it is not a full copy of the downloadable Pack.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">What is included and what is not</h2>
+<ul>
+<li><strong>Deployment:</strong> Self-hosted Odoo 20 Community. Odoo Online is not supported by this package.</li>
+<li><strong>Pricing:</strong> The add-ons are free, with no paid activation.</li>
+<li><strong>Indonesia support:</strong> Use IDR and recorded rates, and prepare Indonesian-language tax-support worksheets. There is no live exchange-rate feed and no automatic submission to Coretax or Indonesian Customs.</li>
+</ul>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Install in three steps</h2>
+<p><strong>Requires self-hosted Odoo 20 Community.</strong> Odoo Online is not supported by this package.</p>
+<ol>
+<li>Extract the ZIP. Add the directory containing the individual <code>exim_*</code> folders to Odoo’s <code>addons_path</code>, then restart Odoo and update the Apps list.</li>
+<li>Install <strong>EXIM Trade Suite Pack</strong>. Odoo installs its dependencies automatically.</li>
+<li>In a test database, set up company, currencies, journals, inventory and role assignments. Run one export and one import workflow before going live.</li>
+</ol>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">See it work</h2>
+<p>Every screen below is an actual Odoo capture with fictional demo or QA data. The cover uses a crop of the real Export Margin Report. The interactive demo shows the core workflow; the Data Transfer screen is from the QA package.</p>
+<h3 style="font-weight:700;margin-top:22px;">Sales: see the next action</h3>
+<p>The Export Desk brings inquiry, quotation and approval work into one queue, with an owner and next step for each case.</p>
+<p><img src="export_desk_screenshot.png" alt="Sales Export Desk work queue showing current stage, owner and next action" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Finance: verify actual contribution</h3>
+<p>Export Margin separates orders with verified costs from orders still pending. Totals compare like currencies and the same verified orders.</p>
+<p><img src="export_margin_screenshot.png" alt="Export Margin Report showing quoted contribution, actual contribution and variance" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Operations: follow the shipment</h3>
+<p>Use the shipment workspace for the outbound handoff and shipment milestones without losing the connection to the export order.</p>
+<p><img src="shipments_screenshot.png" alt="EXIM shipment workspace in Odoo" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Purchasing: work a real draft RFQ</h3>
+<p>Import Desk tracks incoming work from supplier RFQ through receipt and vendor-bill handoff. The example below is a QA draft that was not sent.</p>
+<p><img src="import_desk_screenshot.png" alt="Import Desk showing a fictional supplier RFQ in the work queue" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Finance: trace profit on stock already sold</h3>
+<p>Import Resale Margin compares posted sales with the landed costs allocated to sold units, without treating remaining stock as sold.</p>
+<p><img src="import_resale_screenshot.png" alt="Import Resale Margin report showing traced quantity and contribution" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Data Transfer: validate a file before creating drafts</h3>
+<p>CSV import supports draft buyer inquiries and supplier RFQs. Operational exports follow role and active company. No import approves, posts or sends a transaction.</p>
+<p><img src="data_transfer_screenshot.png" alt="Purchasing Data Transfer workspace with CSV templates and draft import controls" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Dependencies</h2>
+<p><strong>Bundled EXIM add-ons.</strong> This ZIP contains the Pack and <strong>19 supporting EXIM add-ons</strong>. The Pack declares <strong>13 direct EXIM dependencies</strong>; Odoo resolves the rest through them. Keep the included folders together and install only <strong>EXIM Trade Suite Pack</strong> from Apps.</p>
 <p><strong>Standard Odoo 20 Community modules.</strong> The bundle uses Accounting (<code>account</code>), Discuss (<code>mail</code>), Purchase–Inventory (<code>purchase_stock</code>), CRM–Sales (<code>sale_crm</code>), Sales (<code>sale_management</code>), Sales–Inventory (<code>sale_stock</code>), Landed Costs (<code>stock_landed_costs</code>) and the Web client (<code>web</code>). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.</p>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Technical specifications</h2>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Technical specifications</h2>
 <table class="table table-bordered" style="width:100%;">
 <thead>
 <tr>
@@ -39,16 +118,20 @@
 <td>Odoo 20 Community, self-hosted</td>
 </tr>
 <tr>
-<td>Technical name</td>
+<td>Add-on</td>
 <td><code>exim_trade_suite_full</code></td>
 </tr>
 <tr>
 <td>Pack version</td>
-<td><code>20.0.0.1.3</code></td>
+<td><code>20.0.0.1.13</code></td>
 </tr>
 <tr>
 <td>Publisher / licence</td>
 <td>AIRIV / LGPL-3</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Free</td>
 </tr>
 <tr>
 <td>Languages</td>
@@ -56,11 +139,5 @@
 </tr>
 </tbody>
 </table>
-<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">Installation and configuration</h2>
-<ol>
-<li>Extract the ZIP. Add the directory that directly contains the individual <code>exim_*</code> folders to Odoo’s <code>addons_path</code>, then restart Odoo and update the Apps list.</li>
-<li>Install <strong>EXIM Trade Suite Pack</strong>. Odoo resolves the dependencies.</li>
-<li>On a separate test database, configure company, currencies, stock, journals and permissions. Verify a full export and import flow before going live.</li>
-</ol>
-<p>Operational margin reports and tax-support worksheets are for review. They do not submit to Coretax or file customs declarations. No paid activation or external rate subscription is required. An optional developer contact can be configured in the workspace.</p>
+<p>No paid activation or external rate subscription is required. An optional developer contact can be configured in the EXIM workspace.</p>
 </section>

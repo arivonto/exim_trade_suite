@@ -2,7 +2,7 @@
     "name": "Exim Buyer Portal",
     "version": "20.0.0.1.1",
     "author": "AIRIV",
-    "category": "Sales",
+    "category": "Hidden",
     "license": "LGPL-3",
     "depends": ["exim_trade_documents", "web"],
     "data": ["security/groups.xml", "security/ir.access.csv",

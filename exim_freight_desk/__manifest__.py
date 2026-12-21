@@ -1,4 +1,5 @@
 {
+    "category": "Hidden",
     "name":"Exim Freight Desk",
     "summary":"Manually compare shipment freight offers, record booking and track actual charges.",
     "version":"20.0.0.1.0","author":"AIRIV","license":"LGPL-3",

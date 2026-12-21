@@ -28,11 +28,11 @@ def render(module):
                 token.attrSet("style", "display:block;width:100%;height:auto;max-width:100%;")
     html = parser.renderer.render(tokens, parser.options, {})
     html = (html.replace("<h1>", '<h1 style="font-weight:800;letter-spacing:-.02em;margin-bottom:12px;">')
-         .replace("<h2>", '<h2 style="color:#006b5d;font-weight:750;margin-top:36px;">')
+         .replace("<h2>", '<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">')
          .replace("<h3>", '<h3 style="font-weight:700;margin-top:22px;">')
          .replace("<table>", '<table class="table table-bordered" style="width:100%;">'))
     return ('<!-- Generated from the Pack README. Edit README.md, then rebuild. -->\n'
-        '<section class="container py-4" style="max-width:1120px;color:#18283b;">\n'
+        '<section class="container py-4" style="max-width:1040px;color:#18283b;line-height:1.6;">\n'
         + html + '</section>\n')
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
     "name": "Exim Export Operations",
     "summary": "Connect approved export orders with native delivery, costs, and receivables.",
     "version": "20.0.0.1.0",
-    "category": "Sales/Sales",
+    "category": "Hidden",
     "author": "Exim",
     "license": "LGPL-3",
     "depends": ["exim_buyer_intake", "sale_stock"],

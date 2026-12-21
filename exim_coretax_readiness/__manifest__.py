@@ -1,4 +1,5 @@
 {
+    "category": "Hidden",
     "name": "Exim Coretax Readiness",
     "summary": "Internal invoice preparation, exceptions and independent Finance review",
     "version": "20.0.0.1.2",

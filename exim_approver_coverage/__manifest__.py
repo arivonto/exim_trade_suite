@@ -2,7 +2,7 @@
     "name": "Exim Approver Coverage",
     "summary": "Time-limited, company-scoped delegation for individual quotation approvals",
     "version": "20.0.0.1.1",
-    "category": "Human Resources",
+    "category": "Hidden",
     "author": "AIRIV",
     "license": "LGPL-3",
     "depends": ["exim_export_suite", "exim_quote_review"],
