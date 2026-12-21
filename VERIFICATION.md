@@ -1,4 +1,4 @@
-# Private preflight candidate
+# QA preflight candidate
 
 Odoo Apps Store is on hold. This branch is not the released 20.0 branch and must not be registered for scanning without separate approval.
 
