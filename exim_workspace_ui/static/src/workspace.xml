@@ -10,7 +10,11 @@
               <span t-esc="(item_index + 1)"/><t t-esc="item.label"/>
             </button>
           </nav>
-          <div class="exim-side-end">EXIM TRADE SUITE · BY AIRIV<br/>Odoo 20 Community</div>
+          <div class="exim-side-end">
+            <div>EXIM TRADE SUITE · BY AIRIV</div>
+            <div>Odoo 20 Community</div>
+            <t t-call="exim_workspace_ui.DeveloperContact"/>
+          </div>
         </aside>
         <main class="exim-main" t-att-aria-busy="this.state.busy">
           <header class="exim-top"><span>EXIM / <strong t-esc="this.state.data.title"/></span><span t-esc="this.state.data.role + ' Workspace'"/></header>
@@ -115,11 +119,25 @@
   </t>
               </div>
             </div>
-            <footer>EXIM TRADE SUITE · By AIRIV</footer>
+            <footer>EXIM TRADE SUITE · By AIRIV
+              <div class="exim-mobile-developer"><t t-call="exim_workspace_ui.DeveloperContact"/></div>
+            </footer>
           </div>
         </main>
       </t>
       <main t-else="" class="exim-content"><div class="exim-warning" role="alert" t-esc="this.state.error || 'Loading Exim…'"/></main>
+    </div>
+  </t>
+  <t t-name="exim_workspace_ui.DeveloperContact">
+    <div t-if="this.state.data.developer_support &amp;&amp; (this.state.data.developer_support.email || this.state.data.developer_support.whatsapp)" class="exim-developer-contact">
+      <strong>Custom Development &amp; Support</strong>
+      <a t-if="this.state.data.developer_support.email" t-att-href="'mailto:' + this.state.data.developer_support.email">
+        <t t-esc="this.state.data.developer_support.email"/>
+      </a>
+      <a t-if="this.state.data.developer_support.whatsapp" class="exim-whatsapp-qr" t-att-href="this.state.data.developer_support.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Scan or open WhatsApp to chat with AIRIV">
+        <img t-att-src="this.state.data.developer_support.qr" alt="QR code for AIRIV WhatsApp" width="88" height="88" loading="lazy"/>
+        <span>Scan to chat with AIRIV</span>
+      </a>
     </div>
   </t>
 </templates>

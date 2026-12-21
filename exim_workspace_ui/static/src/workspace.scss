@@ -102,3 +102,16 @@ body:has(.o_exim_design_workspace) .modal.o_technical_modal {
   .exim_embedded_form .o_horizontal_separator {color:#006b5d}
   .modal-footer .btn-primary {background:#006b5d;border-color:#006b5d}
 }
+
+.o_exim_design_workspace {
+  .exim-developer-contact { display:grid; gap:.32rem; margin-top:.8rem; line-height:1.35; }
+  .exim-side-end .exim-developer-contact strong { color:#e4eef8; font-size:11px; }
+  .exim-developer-contact a { text-decoration:underline; overflow-wrap:anywhere; }
+  .exim-side-end .exim-developer-contact a { color:#a6efdf; font-size:11px; }
+  .exim-developer-contact a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .exim-mobile-developer { display:none; }
+  .exim-whatsapp-qr { display:grid; grid-template-columns:88px minmax(0,1fr); align-items:center; gap:.5rem; text-decoration:none; }
+  .exim-whatsapp-qr img { display:block; width:88px; height:88px; background:white; border-radius:4px; }
+  .exim-whatsapp-qr span { text-decoration:underline; }
+  @media(max-width:850px) { .exim-mobile-developer { display:block; } }
+}

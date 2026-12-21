@@ -1,0 +1,18 @@
+<odoo>
+  <record id="exim_company_support_view" model="ir.ui.view">
+    <field name="name">res.company.form.exim.support</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='general_info']" position="after">
+        <page name="exim_developer_support" string="EXIM Support" groups="base.group_system">
+          <group string="Custom Development &amp; Support">
+            <field name="exim_developer_email" placeholder="Public business email"/>
+            <field name="exim_developer_whatsapp" placeholder="+62…"/>
+          </group>
+          <p class="text-muted">These optional contact links are shown to internal EXIM workspace users in this company. Leave both blank to hide the contact section. The links do not affect feature access or licensing.</p>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -143,7 +143,7 @@ class Workspace(models.AbstractModel):
         roles=self._roles()
         nav=[{"key":k,"label":v} for k,v in TITLES.items() if self._allow(k,roles) and (k!="quotes" or roles["sales"])]
         base=dict(nav=nav,is_sales=roles["sales"],role="Finance" if roles["finance"] else "Operations" if roles["ops"] else "Sales" if roles["sales"] else "Admin",
-                  company=self.env.company.display_name, page=page, ident=ident,
+                  company=self.env.company.display_name, page=page, ident=ident, developer_support=self.env.company._exim_support_links(),
                   main=[], side=[], metrics=[], actions=[], queue=[], subtitle="", title="", step=0,ref="", detail=False, active=page)
         if page in SPECS or page=="desk":
             if not self._allow(page,roles):
