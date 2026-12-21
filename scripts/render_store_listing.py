@@ -7,6 +7,10 @@ from markdown_it import MarkdownIt
 
 def render(module):
     source = (module / "README.md").read_text(encoding="utf-8")
+    marker = "<!-- github-only -->"
+    source, separator, appendix = source.partition(marker)
+    if not separator or marker in appendix or not appendix.strip():
+        raise ValueError("Expected one GitHub-only appendix after the listing.")
     parser = MarkdownIt("commonmark", {"html": False}).enable("table")
     tokens = parser.parse(source)
     for item in tokens:

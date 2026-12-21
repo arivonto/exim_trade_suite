@@ -21,3 +21,7 @@ RC3 clean-install runtime check: 52 tests passed, 0 failures and 0 errors, on an
 The Pack README is the source of the generated `static/description/index.html`. Run `python3 scripts/render_store_listing.py exim_trade_suite_full --check` on a maintainer machine with `markdown-it-py` to verify synchronization. This renderer is not installed with the add-on.
 
 The gallery contains the EXIM cover and six real captures from a fictional demo and isolated QA. Browser checks loaded all seven images on desktop and mobile. The RC4 ZIP passed static validation and matches the clean-tested RC3 runtime code and dependencies: only the Pack README, listing assets/HTML and the version/gallery manifest fields changed. No marketplace submission was performed.
+
+## Listing RC5 (20.0.0.1.7)
+
+The root README and Pack README are identical. The listing renderer uses the shared product documentation and omits the explicitly marked GitHub-only appendix. RC5 differs from RC4 only in the Pack README, generated HTML and manifest version. The ZIP passed static validation; runtime code, dependencies and all seven gallery images are unchanged.

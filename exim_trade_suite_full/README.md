@@ -51,13 +51,30 @@ Download UTF-8 templates, validate the file, then explicitly create draft buyer 
 | --- | --- |
 | Deployment | Odoo 20 Community, self-hosted |
 | Technical name | `exim_trade_suite_full` |
+| Pack version | `20.0.0.1.7` |
 | Publisher / licence | AIRIV / LGPL-3 |
 | Languages | English workspace; Bahasa Indonesia for tax-support output |
 
 ## Installation and configuration
 
-1. Extract all add-on directories into a configured custom `addons_path`. Restart Odoo and update the Apps list.
+1. Extract the ZIP. Add the directory that directly contains the individual `exim_*` folders to Odoo’s `addons_path`, then restart Odoo and update the Apps list.
 2. Install **EXIM Trade Suite Pack**. Odoo resolves the dependencies.
 3. On a separate test database, configure company, currencies, stock, journals and permissions. Verify a full export and import flow before going live.
 
 Operational margin reports and tax-support worksheets are for review. They do not submit to Coretax or file customs declarations. No paid activation or external rate subscription is required. An optional developer contact can be configured in the workspace.
+
+<!-- github-only -->
+
+## Package and repository status
+
+This README describes the **QA candidate `20.0.0.1.7`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
+
+The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold the supporting Odoo add-ons. Odoo uses the Pack’s own `static/description/index.html`; the root asset folder mirrors it for GitHub. Odoo Apps Store submission is on hold.
+
+## Developer contact
+
+**AIRIV** · [airiv.id](https://airiv.id) · [GitHub](https://github.com/arivonto) · [WhatsApp](https://wa.me/6287807081972)
+
+[![Scan to contact AIRIV on WhatsApp](https://raw.githubusercontent.com/arivonto/exim_trade_suite/20.0/docs/assets/airiv-whatsapp-qr.png)](https://wa.me/6287807081972)
+
+Developer assistance is optional. The GitHub contact QR is not part of the Odoo Apps Store description.
