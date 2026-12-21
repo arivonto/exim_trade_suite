@@ -1,5 +1,7 @@
 # EXIM Trade Suite Pack
 
+![EXIM Trade Suite banner with the new X mark and real Finance workspace](static/description/banner.png)
+
 **An integrated export and import workspace by AIRIV for Indonesian trading companies on self-hosted Odoo 20 Community.**
 
 ## Core capabilities
@@ -14,8 +16,18 @@
 EXIM provides role-specific workspaces, approval controls and reports around native Odoo sales, purchases, stock movements and accounting. One Pack installs the supporting add-ons and their standard Community dependencies. The Pack itself is the installer; the individual dependencies define the workflow.
 
 ## Screenshots
+The screenshots below are from the public demo and use fictional data. The demo shows the refreshed visual identity; the original tagged ZIP has not been rebuilt.
 
-The screens below are real Odoo workspace captures using fictional demo data.
+### Export Desk
+
+![Sales Export Desk showing who acts next](static/description/export_desk_screenshot.png)
+
+### Shipments
+
+![Operations workspace showing outbound shipment milestones](static/description/shipments_screenshot.png)
+
+
+
 
 ### Export Margin
 
@@ -57,4 +69,4 @@ The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold th
 
 [![Scan to contact AIRIV on WhatsApp](https://raw.githubusercontent.com/arivonto/exim_trade_suite/20.0/docs/assets/airiv-whatsapp-qr.png)](https://wa.me/6287807081972)
 
-Developer assistance is optional. The GitHub contact QR is not part of the Odoo Apps Store description.
+Developer assistance is optional. The GitHub contact QR is not part of the Odoo Apps Store description. The [editable logo](https://github.com/arivonto/exim_trade_suite/blob/20.0/docs/assets/exim-trade-suite-logo.svg) is available in this repository.
