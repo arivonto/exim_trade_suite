@@ -31,3 +31,9 @@ The root README and Pack README are identical. The listing renderer uses the sha
 Presentation reference: published AIRIV Tax Indonesia listing, checked on Odoo Apps. The EXIM description leads with workflow benefits, support scope and installation. The 1200 × 630 cover is typeset around a crop of an actual Export Margin Report screenshot, not generated imagery. The Import Desk capture shows an unsent fictional supplier RFQ in isolated QA. All six product screens use fictional records. No production customer data or credentials appear in the listing.
 
 The root and Pack README match byte-for-byte; the HTML was regenerated and checked. Desktop and mobile Chrome loaded the cover and six screenshots. RC6 passed static validation, with the same functional code and dependencies as RC5. No Apps Store submission or release branch change was made.
+
+## Listing RC7 (20.0.0.1.9)
+
+Vendor metadata was checked against the Odoo Apps Vendor Guidelines. The Pack name, publisher, declared dependency set and LGPL-3 license are retained; summary, version, explicit free price and dedicated demo login are updated. The module-local gallery contains seven images. The generated English HTML uses only local images and no scripts or external links. The GitHub-only contact and source artwork are outside the store description.
+
+The 128 px listing icon is rendered from the original SVG. The same mark is used on the cover; its embedded workspace screenshot remains a real Odoo capture. Visual checks verified the mark at 128 and 32 pixels. It is the store listing icon, not a rollout to the public demo or native App drawer. RC7 passed static bundle validation; there was no runtime code or dependency change. Marketplace scanner approval was not requested or verified.

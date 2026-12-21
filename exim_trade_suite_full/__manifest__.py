@@ -1,12 +1,13 @@
 {
     "name": "EXIM Trade Suite Pack",
-    "summary": "Install the complete Indonesian trade workspace add-on set.",
-    "version": "20.0.0.1.8",
+    "summary": "Manage Indonesian export and import workflows, approvals, shipments, landed costs and margins.",
+    "version": "20.0.0.1.9",
     "author": "AIRIV",
     "category": "Sales/Sales",
     "license": "LGPL-3",
     "website": "https://airiv.id",
-    "live_test_url": "https://exim.airiv.id",
+    "live_test_url": "https://exim.airiv.id/web/login",
+    "price": 0.0,
     "images": [
         "static/description/banner.png",
         "static/description/export_desk_screenshot.png",

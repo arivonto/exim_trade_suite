@@ -30,7 +30,7 @@ EXIM works with native Odoo sales, purchases, inventory and accounting. It uses 
 
 ## See it work
 
-Every screen below is an actual Odoo capture with fictional demo or QA data. The cover uses a crop of the real Export Margin Report.
+Every screen below is an actual Odoo capture with fictional demo or QA data. The cover uses a crop of the real Export Margin Report. The interactive demo shows the core workflow; the Data Transfer screen is from the QA package.
 
 ### Sales: see the next action
 
@@ -74,8 +74,9 @@ CSV import supports draft buyer inquiries and supplier RFQs. Operational exports
 | --- | --- |
 | Deployment | Odoo 20 Community, self-hosted |
 | Add-on | `exim_trade_suite_full` |
-| Pack version | `20.0.0.1.8` |
+| Pack version | `20.0.0.1.9` |
 | Publisher / licence | AIRIV / LGPL-3 |
+| Price | Free |
 | Languages | English workspace; Bahasa Indonesia for tax-support output |
 
 No paid activation or external rate subscription is required. An optional developer contact can be configured in the EXIM workspace.
@@ -84,7 +85,7 @@ No paid activation or external rate subscription is required. An optional develo
 
 ## Package and repository status
 
-This README describes the **QA candidate `20.0.0.1.8`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
+This README describes the **QA candidate `20.0.0.1.9`**. The QA ZIP includes 20 add-ons. Data Transfer is part of this QA package, not the tagged release or live demo. See the [QA verification notes](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/VERIFICATION.md).
 
 The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold the supporting Odoo add-ons. Odoo uses the Pack’s own `static/description/index.html`; the root asset folder mirrors it for GitHub. Odoo Apps Store submission is on hold.
 
@@ -94,4 +95,4 @@ The installable Pack is `exim_trade_suite_full/`. Other `exim_*` folders hold th
 
 [![Scan to contact AIRIV on WhatsApp](https://raw.githubusercontent.com/arivonto/exim_trade_suite/20.0/docs/assets/airiv-whatsapp-qr.png)](https://wa.me/6287807081972)
 
-Developer assistance is optional. The GitHub contact QR is not part of the Odoo Apps Store description.
+Developer assistance is optional. The GitHub contact QR is not part of the Odoo Apps Store description. The [editable logo](https://github.com/arivonto/exim_trade_suite/blob/qa/data-transfer-preflight/docs/assets/exim-trade-suite-logo.svg) is available in the QA repository.
