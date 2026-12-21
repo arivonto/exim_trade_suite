@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="exim_quote_review.QuoteReview">
+    <div class="exim-qr" data-testid="exim-quote-review" tabindex="0" role="region" aria-label="Quote Review workspace">
+      <aside class="eq-nav" aria-label="Exim workspace">
+        <div>
+          <div class="eq-brand"><b>EX</b><div><strong>EXIM</strong><small>International Trade Desk</small></div></div>
+          <p class="eq-nav-label">WORKSPACE</p>
+          <div class="eq-nav-item eq-nav-planned"><i class="fa fa-th-large" aria-hidden="true"/> Export Desk <small>Planned</small></div>
+          <div class="eq-nav-item eq-nav-planned"><i class="fa fa-user-o" aria-hidden="true"/> Buyers <small>Planned</small></div>
+          <button class="eq-nav-item eq-active eq-nav-link" type="button" t-on-click="this.openQuotations" title="Back to Odoo quotations"><i class="fa fa-file-text-o" aria-hidden="true"/> Quotations <span aria-hidden="true" class="eq-nav-arrow">↗</span></button>
+          <div class="eq-nav-item eq-nav-planned"><i class="fa fa-cube" aria-hidden="true"/> Shipments <small>Planned</small></div>
+          <div class="eq-nav-item eq-nav-planned"><i class="fa fa-credit-card" aria-hidden="true"/> Finance <small>Planned</small></div>
+          <p class="eq-nav-label">CONFIGURATION</p>
+          <div class="eq-nav-item eq-nav-planned"><i class="fa fa-sliders" aria-hidden="true"/> Trade Settings <small>Planned</small></div>
+        </div>
+        <div class="eq-nav-foot"><b>EXIM PROTOTYPE</b><br/>Odoo 20 Community</div>
+      </aside>
+      <div class="eq-workspace">
+        <header class="eq-top">
+          <div><span>Export Desk / </span><button class="eq-back" type="button" t-on-click="this.backToQuote">Quotation</button><span> / </span><b>Quote Review</b></div>
+          <div class="eq-user">Sales Workspace <b>SW</b></div>
+        </header>
+        <main class="eq-main" t-if="this.state.quote">
+          <t t-set="q" t-value="this.state.quote"/>
+          <div class="eq-title">
+            <div><div class="eq-eyebrow">COMMERCIAL REVIEW</div><h1>Quote Review
+              <span class="eq-tag" t-if="q.requested">PENDING FINANCE</span>
+              <span class="eq-tag" t-elif="q.state === 'draft'">DRAFT</span>
+              <span class="eq-tag" t-else="" t-esc="q.state.toUpperCase()"/>
+            </h1><p>Review seller costs and request Finance approval before sending the quote.</p></div>
+            <strong t-esc="q.reference"/>
+          </div>
+          <p class="eq-workflow-label">WORKFLOW STATUS</p>
+          <ol class="eq-steps" aria-label="Quote workflow status">
+            <li>1. Opportunity</li><li class="eq-step-active" t-att-class="q.requested ? 'eq-step-past' : ''" t-att-aria-current="q.requested ? false : 'step'">2. Quote Review</li>
+            <li t-att-class="q.requested ? 'eq-step-active' : ''" t-att-aria-current="q.requested ? 'step' : false">3. Approval</li><li>4. Shipment</li><li>5. Invoice &amp; Payment</li>
+          </ol>
+          <div class="eq-grid">
+            <div class="eq-detail">
+              <section class="eq-card">
+                <h2>Trade Details</h2><p class="eq-caption">Commercial terms used for this costing scenario.</p>
+                <div class="eq-meta">
+                  <div><small>BUYER</small><b t-esc="q.buyer"/></div>
+                  <div><small>TRADE TERM</small><b t-esc="q.trade_term || 'Not entered'"/></div>
+                  <div><small>ROUTE</small><b t-esc="q.route || 'Not entered'"/></div>
+                </div>
+              </section>
+              <section class="eq-card">
+                <span class="eq-unit" t-esc="q.currency"/><h2>Quoted Product</h2>
+                <p class="eq-caption">Untaxed amounts from the Odoo quotation.</p>
+                <table class="eq-table"><thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr></thead>
+                <tbody><tr t-if="!q.lines.length"><td colspan="4">No product lines.</td></tr>
+                <tr t-foreach="q.lines" t-as="line" t-key="line.id"><td t-esc="line.name"/>
+                  <td><t t-esc="this.quantity(line.quantity)"/> <t t-esc="line.unit"/></td><td t-esc="this.money(line.unit_price)"/>
+                  <td><strong t-esc="this.money(line.subtotal)"/></td></tr></tbody></table>
+              </section>
+              <section class="eq-card">
+                <span class="eq-unit" t-esc="q.currency"/><h2>Seller Cost Breakdown</h2><p class="eq-caption">Costs included in the estimated seller contribution.</p>
+                <table class="eq-table"><thead><tr><th>Cost component</th><th>Amount</th></tr></thead>
+                  <tbody><tr t-foreach="q.costs" t-as="cost" t-key="cost.name">
+                    <td t-esc="cost.name"/><td t-esc="q.costs_complete ? this.money(cost.amount) : 'Unconfirmed'"/>
+                  </tr></tbody>
+                  <tfoot><tr><td>Total seller cost</td><td t-esc="q.costs_complete ? this.money(q.seller_cost) : 'Incomplete'"/></tr></tfoot>
+                </table>
+                <p class="eq-footnote">Buyer-paid charges are not deducted from seller contribution.</p>
+              </section>
+            </div>
+            <section class="eq-card eq-summary" aria-label="Quote summary">
+              <div class="eq-eyebrow">DECISION PANEL</div><h2>Quote Summary</h2><p class="eq-caption">Draft estimate · <t t-esc="q.currency"/></p>
+              <dl>
+                <div><dt>Selling price</dt><dd t-esc="this.money(q.selling)"/></div>
+                <div><dt>Total seller cost</dt><dd t-esc="q.costs_complete ? this.money(q.seller_cost) : 'Incomplete'"/></div>
+                <div><dt>Estimated contribution</dt><dd t-esc="q.costs_complete ? this.money(q.contribution) : 'Incomplete'"/></div>
+              </dl>
+              <div class="eq-margin"><b>Estimated contribution margin</b>
+                <strong t-esc="q.costs_complete &amp;&amp; q.margin !== null ? q.margin.toFixed(1) + '%' : '—'"/>
+                <small>Contribution divided by selling price</small>
+              </div>
+              <div class="eq-warning" role="status" t-if="q.requested"><b>Pending Finance review</b><br/>An internal review task and cost snapshot have been recorded.</div>
+              <div class="eq-warning" role="status" t-elif="!q.costs_complete"><b>Seller costs incomplete</b><br/>Confirm costs under Exim Cost Inputs on the quotation.</div>
+              <div class="eq-warning" role="status" t-else=""><b>Approval required</b><br/>Send this quotation’s cost snapshot to Finance for review.</div>
+              <p class="eq-error" role="alert" t-if="this.state.error" t-esc="this.state.error"/>
+              <button class="eq-request" type="button" data-testid="exim-request-approval"
+                t-att-disabled="this.state.busy || !q.review_allowed || !q.costs_complete" t-on-click="this.requestApproval">
+                <t t-if="this.state.busy">Creating review task…</t><t t-elif="q.requested">Request Sent</t><t t-else="">Request Approval</t>
+              </button>
+              <small class="eq-subnote">Internal task only · does not send the quotation to the buyer</small>
+            </section>
+          </div>
+          <footer class="eq-bottom"><span>EXIM PROTOTYPE · QUOTE REVIEW</span><span>INTERNAL USE</span></footer>
+        </main>
+        <main class="eq-main" t-else=""><p class="eq-error" role="alert" t-esc="this.state.error || 'No quotation found.'"/></main>
+      </div>
+    </div>
+  </t>
+</templates>

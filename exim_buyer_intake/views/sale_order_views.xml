@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_exim_sale_inquiry_reference" model="ir.ui.view">
+        <field name="name">sale.order.form.exim.buyer.inquiry.reference</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="exim_quote_review.view_sale_order_exim"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='exim_trade_term']" position="before">
+                <field name="exim_inquiry_reference" readonly="1" invisible="not exim_inquiry_reference"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

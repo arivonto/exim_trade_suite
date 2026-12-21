@@ -1,0 +1,27 @@
+<odoo>
+  <record id="customs_wizard_form" model="ir.ui.view">
+    <field name="name">exim.customs.wizard.form</field>
+    <field name="model">exim.customs.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Customs Readiness">
+        <group>
+          <field name="picking_id" readonly="1" options="{'no_open':True}"/>
+          <field name="company_id" invisible="1"/>
+          <field name="mode" invisible="1"/>
+          <field name="hs_reference" string="HS Reference" required="mode == 'prepare'" invisible="mode != 'prepare'"/>
+          <field name="broker_id" string="Broker / PPJK" options="{'no_create':True,'no_open':True}"
+            domain="[('company_id','in',[False,company_id])]" required="mode == 'prepare'" invisible="mode != 'prepare'"/>
+          <field name="broker_instruction" string="Internal Note" invisible="mode != 'prepare'"/>
+          <field name="external_reference" string="External Reference" required="mode == 'confirm'" invisible="mode != 'confirm'"/>
+          <field name="filename" invisible="1"/>
+          <field name="packet" string="Internal Handoff" widget="binary" filename="filename" invisible="mode != 'export'" readonly="1"/>
+        </group>
+        <footer>
+          <button name="action_apply" type="object" string="Apply" class="btn-primary" invisible="mode == 'export'"/>
+          <button special="cancel" string="Close" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>
+

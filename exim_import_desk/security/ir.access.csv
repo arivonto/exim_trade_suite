@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+exim_import_case_ops,Exim Import Case Ops,exim.import.case,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_import_case_buy,Exim Import Case Purchasing,exim.import.case,purchase.group_purchase_user,r,"[('company_id','in',company_ids)]"
+exim_import_case_fin,Exim Import Case Finance,exim.import.case,exim_quote_review.group_exim_finance,r,"[('company_id','in',company_ids)]"
+exim_import_charge_buy,Exim Import Cost Purchasing,exim.import.charge,purchase.group_purchase_user,r,"[('company_id','in',company_ids)]"
+exim_import_charge_fin,Exim Import Cost Finance,exim.import.charge,exim_quote_review.group_exim_finance,r,"[('company_id','in',company_ids)]"
+exim_import_wizard_buy,Exim Import Wizard Purchasing,exim.import.wizard,purchase.group_purchase_user,crud,
+exim_import_wizard_fin,Exim Import Wizard Finance,exim.import.wizard,exim_quote_review.group_exim_finance,crud,
+

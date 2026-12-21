@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+exim_customs_handoff_ops,Exim Customs Handoff Operations,exim.customs.handoff,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_customs_wizard_ops,Exim Customs Wizard Operations,exim.customs.wizard,exim_export_operations.group_exim_operations,crud,
+

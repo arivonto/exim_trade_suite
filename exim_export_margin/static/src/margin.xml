@@ -1,0 +1,59 @@
+<templates xml:space="preserve">
+  <t t-name="exim_export_margin.Report" t-inherit="exim_workspace_ui.Workspace" t-inherit-mode="extension">
+    <xpath expr="//section[@t-if='this.state.data.queue_view']" position="before">
+      <t t-if="this.state.data.page === 'margin_report'">
+        <section class="exim-card exim-margin-filter">
+          <h2>Report filters</h2>
+          <form class="exim-margin-form" t-on-submit.prevent="this.submitMarginFilters">
+            <label>Order or shipment <input name="reference" maxlength="72" placeholder="Order or shipment reference" t-att-value="this.state.data.margin_filters.reference"/></label>
+            <label>Order date from (UTC) <input name="from" type="date" t-att-value="this.state.data.margin_filters.from"/></label>
+            <label>Order date to (UTC) <input name="to" type="date" t-att-value="this.state.data.margin_filters.to"/></label>
+            <label>Currency <input name="currency" placeholder="All currencies" maxlength="3" t-att-value="this.state.data.margin_filters.currency"/></label>
+            <button type="submit" class="primary" t-att-disabled="this.state.busy">Apply filters</button>
+            <button type="button" class="subtle" t-on-click="this.clearMarginFilters">Clear</button>
+          </form>
+        </section>
+        <section class="exim-card exim-margin-totals">
+          <h2>Verified totals by currency</h2>
+          <div t-if="this.state.data.margin_over" class="exim-warning">More than 100 orders match. Narrow the filters to calculate complete totals.</div>
+          <div t-elif="this.state.data.margin_totals.length" class="exim-table-wrap">
+            <table class="exim-table">
+              <thead><tr><th scope="col">Currency</th><th scope="col">Verified / orders</th><th scope="col">Quoted contribution</th><th scope="col">Posted net sales</th><th scope="col">Actual seller costs</th><th scope="col">Actual contribution</th><th scope="col">Variance</th></tr></thead>
+              <tbody>
+                <tr t-foreach="this.state.data.margin_totals" t-as="g" t-key="g.currency">
+                  <td data-label="Currency" t-esc="g.currency"/><td data-label="Verified / orders" t-esc="g.count + ' / ' + g.orders"/>
+                  <td data-label="Quoted contribution" t-esc="g.quoted"/><td data-label="Posted net sales" t-esc="g.net"/>
+                  <td data-label="Actual seller costs" t-esc="g.actual_cost"/><td data-label="Actual contribution" t-esc="g.actual"/><td data-label="Variance" t-esc="g.variance"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="exim-text" t-if="!this.state.data.margin_over &amp;&amp; !this.state.data.margin_totals.length">No orders match these filters.</p>
+          <p class="exim-text">Totals compare the same verified orders only. Currencies are never combined. Net sales excludes VAT and is not cash received.</p>
+        </section>
+        <section class="exim-card exim-margin-cases">
+          <h2>Export orders</h2>
+          <div t-if="this.state.data.margin_rows.length" class="exim-table-wrap">
+            <table class="exim-table">
+              <thead><tr><th scope="col">Order / Shipments</th><th scope="col">Status</th><th scope="col">Quoted contribution</th><th scope="col">Actual contribution</th><th scope="col">Variance</th></tr></thead>
+              <tbody>
+                <tr t-foreach="this.state.data.margin_rows" t-as="m" t-key="m.id">
+                  <td data-label="Order / Shipments"><button class="exim-link" type="button" t-on-click="() => this.load('margin_case',m.id,this.state.data.margin_filters)" t-esc="m.reference"/>
+                    <small t-esc="m.day"/><small t-if="m.shipment_refs" t-esc="m.shipment_refs"/></td>
+                  <td data-label="Status"><span t-att-class="'exim-pill ' + (m.status === 'Verified' ? '' : 'warn')" t-esc="m.status"/></td>
+                  <td data-label="Quoted contribution" t-esc="m.quoted"/>
+                  <td data-label="Actual contribution" t-esc="m.actual"/>
+                  <td data-label="Variance"><t t-esc="m.variance"/><small t-if="m.direction" t-esc="m.direction"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="exim-text" t-else="">No orders match these filters.</p>
+        </section>
+      </t>
+      <div t-if="this.state.data.page === 'margin_case'" class="exim-actions">
+        <button type="button" class="subtle" t-on-click="() => this.load('margin_report',null,this.state.data.margin_filters)">Back to report</button>
+      </div>
+    </xpath>
+  </t>
+</templates>

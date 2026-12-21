@@ -1,0 +1,17 @@
+<odoo>
+  <record id="view_exim_app_profile" model="ir.ui.view">
+    <field name="name">ir.module.module.form.exim.profile</field>
+    <field name="model">ir.module.module</field>
+    <field name="inherit_id" ref="base.module_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='description_html']" position="before">
+        <field name="name" invisible="1"/>
+        <div class="exim-app-entry" invisible="name != 'exim_export_suite' or state != 'installed'">
+          <div><strong>READY TO USE</strong><span>Start in the Exim workspace, not the Apps catalog.</span></div>
+          <button type="action" name="%(exim_workspace_ui.action_exim_workspace)d" string="Open Export Desk" class="btn btn-primary"
+                  groups="sales_team.group_sale_salesman,exim_export_operations.group_exim_operations,base.group_system"/>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

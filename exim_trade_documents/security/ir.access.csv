@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+exim_trade_doc_ops,Exim Trade Document Operations,exim.trade.document,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_trade_version_ops,Exim Trade Document Version Operations,exim.trade.document.version,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_trade_wizard_ops,Exim Trade Document Wizard Operations,exim.trade.document.wizard,exim_export_operations.group_exim_operations,crud,
+

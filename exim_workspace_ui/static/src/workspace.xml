@@ -1,0 +1,125 @@
+<templates xml:space="preserve">
+  <t t-name="exim_workspace_ui.Workspace">
+    <div class="o_exim_design_workspace">
+      <t t-if="this.state.data">
+        <aside class="exim-sidebar">
+          <div class="exim-brand"><span>EX</span><div><strong>EXIM</strong><small>International Trade Desk</small></div></div>
+          <div class="exim-side-label">Workspace</div>
+          <nav aria-label="Exim workspace">
+            <button t-foreach="this.state.data.nav" t-as="item" t-key="item.key" type="button" t-att-class="this.state.data.active === item.key ? 'selected' : ''" t-att-aria-current="this.state.data.active === item.key ? 'page' : undefined" t-on-click="() =&gt; this.go(item.key)">
+              <span t-esc="(item_index + 1)"/><t t-esc="item.label"/>
+            </button>
+          </nav>
+          <div class="exim-side-end">EXIM TRADE SUITE · BY AIRIV<br/>Odoo 20 Community</div>
+        </aside>
+        <main class="exim-main" t-att-aria-busy="this.state.busy">
+          <header class="exim-top"><span>EXIM / <strong t-esc="this.state.data.title"/></span><span t-esc="this.state.data.role + ' Workspace'"/></header>
+          <div class="exim-content">
+            <div class="exim-title">
+              <div><div class="exim-eyebrow">International Trade Desk</div><h1 t-esc="this.state.data.title"/><p t-esc="this.state.data.subtitle"/></div>
+              <strong t-esc="this.state.data.ref || this.state.data.company"/>
+            </div>
+            <div t-if="this.state.error" class="exim-warning" role="alert" t-esc="this.state.error"/>
+            <div t-if="this.state.data.step" class="exim-flow" aria-label="Workflow stages">
+              <span t-foreach="this.steps" t-as="label" t-key="label" t-att-class="this.state.data.step === label_index+1 ? 'selected' : ''"><t t-esc="label_index+1"/>. <t t-esc="label"/></span>
+            </div>
+            <div t-if="this.state.data.actions.length" class="exim-actions">
+      <button t-foreach="this.state.data.actions" t-as="a" t-key="a.key" type="button" t-att-class="a.secondary ? 'subtle' : 'primary'" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.perform(a.key)">
+        <t t-esc="a.label"/>
+      </button>
+    </div>
+  <div t-if="this.state.data.metrics.length" class="exim-metrics">
+              <div class="exim-card metric" t-foreach="this.state.data.metrics" t-as="m" t-key="m_index"><span t-esc="m[0]"/><strong t-esc="m[1]"/><small t-esc="m[2]"/></div>
+            </div>
+            <section t-if="this.state.data.queue_view" class="exim-card">
+              <h2>Work Queue</h2>
+              <form class="exim-filter" t-on-submit.prevent="() =&gt; this.load()">
+                <input aria-label="Search case reference" placeholder="Search case reference" t-att-value="this.state.filter" t-on-input="(ev) => this.state.filter=ev.target.value"/>
+                <button type="submit" class="subtle">Search</button>
+                <select aria-label="Filter current stage" t-att-value="this.state.status" t-on-change="(ev) => this.state.status=ev.target.value">
+                  <option value="">All statuses</option>
+                  <option t-foreach="this.queues()" t-as="qstatus" t-key="qstatus" t-att-value="qstatus" t-att-selected="this.state.status === qstatus" t-esc="qstatus"/>
+                </select>
+                <input type="date" aria-label="Updated on or after" t-att-value="this.state.since" t-on-input="(ev) => this.state.since=ev.target.value"/>
+                <button type="button" class="subtle" t-on-click="() =&gt; this.state.my=!this.state.my"><t t-esc="this.state.my ? 'Show All Cases' : 'My Role Only'"/></button>
+              </form>
+              <div t-if="this.rows().length" class="exim-table-wrap"><table class="exim-table exim-queue">
+                <thead><tr><th scope="col" t-esc="this.state.data.queue_party_label || 'Case / Buyer'"/><th scope="col">Current stage</th><th scope="col">Owner</th><th scope="col">Next action</th></tr></thead>
+                <tbody><tr t-foreach="this.rows()" t-as="item" t-key="item.target + '-' + item.id">
+                  <td t-att-data-label="this.state.data.queue_party_label || 'Case / Buyer'"><button class="exim-link" type="button" t-on-click="() =&gt; this.load(item.target,item.id)"><t t-esc="item.ref"/></button><small t-esc="item.partner"/></td>
+                  <td data-label="Stage"><span t-att-class="'exim-pill ' + this.tone(item.status)" t-esc="item.status"/></td>
+                  <td data-label="Owner" t-esc="item.owner"/><td data-label="Next action" t-esc="item.next"/>
+                </tr></tbody>
+              </table></div>
+              <div t-else="" class="exim-warning">No matching work. Try clearing the search or returning to the Export Desk.</div>
+            </section>
+            <div t-if="this.state.data.detail" class="exim-grid">
+              <div class="exim-stack">
+                <t t-foreach="this.state.data.main" t-as="card" t-key="card_index"><section class="exim-card">
+      <h2 t-esc="card.title"/>
+      <span t-if="card.pill" t-att-class="'exim-pill ' + this.tone(card.pill)" t-esc="card.pill"/>
+      <div t-if="card.pairs.length" class="exim-fields">
+        <div t-foreach="card.pairs" t-as="pair" t-key="pair_index" class="exim-field">
+          <strong t-esc="pair[0]"/><span t-esc="pair[1]"/>
+        </div>
+      </div>
+      <div t-if="card.heads.length &amp;&amp; card.rows.length" class="exim-table-wrap">
+        <table class="exim-table">
+          <thead><tr><th t-foreach="card.heads" t-as="h" t-key="h_index" scope="col" t-esc="h"/></tr></thead>
+          <tbody><tr t-foreach="card.rows" t-as="r" t-key="r_index">
+            <td t-foreach="r" t-as="cell" t-key="cell_index" t-att-data-label="card.heads[cell_index]" t-esc="cell"/>
+          </tr></tbody>
+        </table>
+      </div>
+      <div t-if="card.feature" class="exim-feature"><small>Estimated contribution margin</small><strong t-esc="card.feature"/></div>
+      <p t-if="card.text" class="exim-text" t-esc="card.text"/>
+      <div t-if="card.warning" class="exim-warning" t-esc="card.warning"/>
+      <div t-if="card.actions.length" class="exim-actions">
+      <button t-foreach="card.actions" t-as="a" t-key="a.key" type="button" t-att-class="a.secondary ? 'subtle' : 'primary'" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.perform(a.key)">
+        <t t-esc="a.label"/>
+      </button>
+    </div>
+  </section>
+  </t>
+              </div>
+              <div class="exim-stack side">
+                <t t-foreach="this.state.data.side" t-as="card" t-key="card_index"><section class="exim-card">
+      <h2 t-esc="card.title"/>
+      <span t-if="card.pill" t-att-class="'exim-pill ' + this.tone(card.pill)" t-esc="card.pill"/>
+      <div t-if="card.pairs.length" class="exim-fields">
+        <div t-foreach="card.pairs" t-as="pair" t-key="pair_index" class="exim-field">
+          <strong t-esc="pair[0]"/><span t-esc="pair[1]"/>
+        </div>
+      </div>
+      <div t-if="card.heads.length &amp;&amp; card.rows.length" class="exim-table-wrap">
+        <table class="exim-table">
+          <thead><tr><th t-foreach="card.heads" t-as="h" t-key="h_index" scope="col" t-esc="h"/></tr></thead>
+          <tbody><tr t-foreach="card.rows" t-as="r" t-key="r_index">
+            <td t-foreach="r" t-as="cell" t-key="cell_index" t-att-data-label="card.heads[cell_index]" t-esc="cell"/>
+          </tr></tbody>
+        </table>
+      </div>
+      <div t-if="card.feature" class="exim-feature"><small>Estimated contribution margin</small><strong t-esc="card.feature"/></div>
+      <p t-if="card.text" class="exim-text" t-esc="card.text"/>
+      <div t-if="card.warning" class="exim-warning" t-esc="card.warning"/>
+      <div t-if="card_index === 0 &amp;&amp; this.state.data.input" class="exim-edit">
+        <label for="exim-next-input" t-esc="this.state.data.input.label"/>
+        <input id="exim-next-input" t-att-value="this.state.value" t-on-input="(ev) => this.state.value=ev.target.value" t-att-inputmode="this.state.data.input.name === 'actual' ? 'decimal' : 'text'" maxlength="140"/>
+      </div>
+      <div t-if="card.actions.length" class="exim-actions">
+      <button t-foreach="card.actions" t-as="a" t-key="a.key" type="button" t-att-class="a.secondary ? 'subtle' : 'primary'" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.perform(a.key)">
+        <t t-esc="a.label"/>
+      </button>
+    </div>
+  </section>
+  </t>
+              </div>
+            </div>
+            <footer>EXIM TRADE SUITE · By AIRIV</footer>
+          </div>
+        </main>
+      </t>
+      <main t-else="" class="exim-content"><div class="exim-warning" role="alert" t-esc="this.state.error || 'Loading Exim…'"/></main>
+    </div>
+  </t>
+</templates>

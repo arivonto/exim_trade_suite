@@ -1,0 +1,25 @@
+<odoo>
+  <record id="buyer_crm_wizard_form" model="ir.ui.view">
+    <field name="name">exim.buyer.crm.wizard.form</field>
+    <field name="model">exim.buyer.crm.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Buyer CRM">
+        <group>
+          <field name="lead_id"/>
+          <field name="kind" invisible="1"/>
+          <field name="allowed_stage_ids" invisible="1"/>
+          <field name="due" string="Due date" invisible="kind != 'plan'" required="kind == 'plan'"/>
+          <field name="summary" string="Follow-up" invisible="kind != 'plan'" required="kind == 'plan'"/>
+          <field name="stage_id" string="New stage" domain="[('id','in',allowed_stage_ids)]" options="{'no_create':True,'no_open':True}" invisible="kind != 'stage'" required="kind == 'stage'"/>
+          <field name="lost_reason_id" string="Lost reason" options="{'no_create':True,'no_open':True}" invisible="kind != 'lost'" required="kind == 'lost'"/>
+          <field name="note" string="Internal outcome" invisible="kind not in ('complete','lost')" required="kind == 'complete'"/>
+        </group>
+        <footer>
+          <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+          <button special="cancel" string="Cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>
+

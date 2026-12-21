@@ -1,0 +1,84 @@
+<odoo>
+  <record id="view_sale_order_exim_workspace" model="ir.ui.view">
+    <field name="name">sale.order.form.exim.workspace</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="exim_quote_review.view_sale_order_exim"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_exim_submit_review']" position="attributes"><attribute name="invisible" add="exim_workspace" separator=" or "/></xpath>
+<xpath expr="//header/button[@name='action_exim_finance_approve']" position="attributes"><attribute name="invisible" add="exim_workspace" separator=" or "/></xpath>
+<xpath expr="//header/button[@name='action_exim_open_changes']" position="attributes"><attribute name="invisible" add="exim_workspace" separator=" or "/></xpath>
+      <xpath expr="//form/sheet/notebook" position="before">
+        <field name="exim_workspace" invisible="1"/>
+        <div class="o_exim_workspace" invisible="not exim_workspace" groups="sales_team.group_sale_salesman">
+          <div class="o_exim_heading">Export Order <span class="o_exim_label ms-2"><field name="exim_workspace_stage" readonly="1" nolabel="1"/></span></div>
+          <div class="o_exim_steps" aria-label="Export workflow">
+            <span>1. Inquiry</span><span>2. Quotation</span><span>3. Approval</span><span>4. Shipment</span><span>5. Payment</span>
+          </div>
+          <div class="o_exim_flow">
+            <div><div class="o_exim_label">Current status</div><strong><field name="exim_workspace_status" readonly="1" nolabel="1"/></strong></div>
+            <div><div class="o_exim_label">Next step <span invisible="not exim_workspace_owner">· <field name="exim_workspace_owner" readonly="1" nolabel="1"/></span></div><field name="exim_workspace_next" readonly="1" nolabel="1"/></div>
+            <div class="o_exim_actions">
+              <field name="exim_workspace_cta" invisible="1"/>
+              <button type="object" name="action_exim_workspace_next" string="Request Approval" class="btn btn-primary" invisible="exim_workspace_cta != 'submit'"/>
+<button type="object" name="action_exim_workspace_next" string="Approve" class="btn btn-primary" invisible="exim_workspace_cta != 'approve'"/>
+<button type="object" name="action_exim_workspace_next" string="Confirm Sales Order" class="btn btn-primary" invisible="exim_workspace_cta != 'confirm'"/>
+<button type="object" name="action_exim_workspace_next" string="Open Shipment" class="btn btn-primary" invisible="exim_workspace_cta != 'shipment'"/>
+<button type="object" name="action_exim_workspace_next" string="Create Invoice" class="btn btn-primary" invisible="exim_workspace_cta != 'invoice_create'"/>
+<button type="object" name="action_exim_workspace_next" string="Open Invoice" class="btn btn-primary" invisible="exim_workspace_cta != 'invoice_open'"/>
+<button type="object" name="action_exim_workspace_next" string="Open Invoice to Post" class="btn btn-primary" invisible="exim_workspace_cta != 'invoice_post'"/>
+<button type="object" name="action_exim_workspace_next" string="Open Invoice for Payment" class="btn btn-primary" invisible="exim_workspace_cta != 'payment'"/>
+              <button name="action_exim_open_changes" type="object" string="Request Changes" class="btn btn-outline-secondary" groups="exim_quote_review.group_exim_finance" invisible="exim_workspace_cta != 'approve'"/>
+            </div>
+          </div>
+        </div>
+      </xpath>
+      <xpath expr="//group[field[@name='exim_review_next_action']]" position="attributes">
+        <attribute name="invisible">exim_workspace and not exim_last_finance_reason</attribute>
+      </xpath>
+      <xpath expr="//group[field[@name='exim_review_next_action']]/field[@name='exim_review_next_action']" position="attributes">
+        <attribute name="invisible">exim_workspace</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_stock_picking_exim_workspace" model="ir.ui.view">
+    <field name="name">stock.picking.form.exim.workspace</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="exim_export_operations.view_stock_picking_exim_delivery"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form/sheet/notebook" position="before">
+        <div class="o_exim_workspace" groups="exim_export_operations.group_exim_operations" invisible="not exim_is_export_delivery or state == 'cancel'">
+          <div class="o_exim_heading">Export Order · <field name="exim_order_reference" readonly="1" nolabel="1"/></div>
+          <div class="o_exim_steps" aria-label="Export workflow">
+            <span>1. Inquiry</span><span>2. Quotation</span><span>3. Approval</span><span class="o_exim_active">4. Shipment</span><span>5. Payment</span>
+          </div>
+          <div class="o_exim_flow">
+            <div><div class="o_exim_label">Current status</div><strong><field name="exim_milestone" readonly="1" nolabel="1"/></strong></div>
+            <div>
+              <div class="o_exim_label">Next step · <span invisible="exim_milestone == 'delivered' and exim_actual_costs_confirmed">Operations</span><span invisible="exim_milestone != 'delivered' or not exim_actual_costs_confirmed">Finance</span></div>
+              <span invisible="exim_milestone != 'planned'">Enter a transport reference and mark the shipment booked.</span>
+              <span invisible="exim_milestone != 'booked' or state == 'done'">Validate the inventory transfer before confirming dispatch.</span>
+              <span invisible="exim_milestone != 'booked' or state != 'done'">Confirm that the shipment has left.</span>
+              <span invisible="exim_milestone != 'in_transit'">Mark delivered when the buyer receives the shipment.</span>
+              <span invisible="exim_milestone != 'delivered' or exim_actual_costs_confirmed">Record and confirm the actual seller costs.</span>
+              <span invisible="exim_milestone != 'delivered' or not exim_actual_costs_confirmed">Review invoicing and payment on the sales order.</span>
+            </div>
+            <div class="o_exim_actions">
+              <button name="action_exim_book_shipment" type="object" string="Mark Booked" class="btn btn-primary" invisible="exim_milestone != 'planned'"/>
+              <button name="button_validate" type="object" string="Validate Delivery" class="btn btn-primary" invisible="exim_milestone != 'booked' or state in ['draft','done','cancel']"/>
+              <button name="action_exim_dispatch_shipment" type="object" string="Confirm Dispatch" class="btn btn-primary" invisible="exim_milestone != 'booked' or state != 'done'"/>
+              <button name="action_exim_deliver_shipment" type="object" string="Mark Delivered" class="btn btn-primary" invisible="exim_milestone != 'in_transit' or state != 'done'"/>
+            </div>
+          </div>
+          <group invisible="exim_milestone != 'planned' or state == 'cancel'">
+            <field name="exim_transport_reference" placeholder="e.g. carrier booking reference"/>
+          </group>
+          <group invisible="exim_milestone != 'delivered' or state == 'cancel'">
+            <field name="exim_actual_seller_cost"/>
+            <field name="exim_actual_costs_confirmed"/>
+          </group>
+        </div>
+      </xpath>
+      <xpath expr="//page[@name='exim_export_delivery']/div[button[@name='action_exim_book_shipment']]" position="replace"/>
+    </field>
+  </record>
+</odoo>

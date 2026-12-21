@@ -1,0 +1,45 @@
+<odoo>
+  <template id="buyer_home" name="Exim Buyer Portal">
+    <html lang="en">
+      <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex,nofollow"/>
+        <title>Buyer Portal | EXIM TRADE SUITE</title>
+        <style>
+          *{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#17322a;font:16px/1.5 system-ui,sans-serif}
+          header{background:#10382d;color:white;padding:1rem 1.25rem}header a{color:white}
+          header div,main{max-width:960px;margin:auto}header div{display:flex;justify-content:space-between;gap:1rem}
+          main{padding:2rem 1.25rem}h1{margin:0}p{margin:.5rem 0 1.25rem}
+          article{background:white;border:1px solid #cfddd6;border-radius:14px;padding:1.25rem;margin:1rem 0}
+          h2{margin:0;overflow-wrap:anywhere}h3{font-size:1rem;margin-bottom:.4rem}
+          .state{background:#e7f3eb;padding:.25rem .65rem;border-radius:2rem;display:inline-block;margin:.5rem 0}
+          li{margin:.5rem 0}main a{color:#115e43;overflow-wrap:anywhere}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+        </style>
+      </head>
+      <body>
+        <header><div><strong>EXIM TRADE SUITE</strong><a href="/web/session/logout">Sign out</a></div></header>
+        <main>
+          <h1>Buyer Portal</h1>
+          <p>Track the cases and documents shared with your account.</p>
+          <article t-if="not cases"><h2>No cases shared</h2><p>Your exporter has not shared a case with this account.</p></article>
+          <t t-foreach="cases" t-as="case">
+            <article>
+              <h2 t-out="case['reference']"/>
+              <span class="state" t-out="case['status']"/>
+              <h3>Shared documents</h3>
+              <p t-if="not case['files']">No documents shared for this case.</p>
+              <ul t-if="case['files']">
+                <li t-foreach="case['files']" t-as="doc">
+                  <a t-attf-href="/exim/buyer/case/#{case['id']}/file/#{doc['id']}">
+                    <t t-out="doc['kind']"/> · <t t-out="doc['filename']"/>
+                  </a>
+                </li>
+              </ul>
+            </article>
+          </t>
+        </main>
+      </body>
+    </html>
+  </template>
+</odoo>

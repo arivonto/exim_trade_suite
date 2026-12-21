@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+exim_freight_offer_ops,Exim Freight Offer Operations,exim.freight.offer,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_freight_booking_ops,Exim Freight Booking Operations,exim.freight.booking,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_freight_charge_ops,Exim Freight Charge Operations,exim.freight.charge,exim_export_operations.group_exim_operations,r,"[('company_id','in',company_ids)]"
+exim_freight_wizard_ops,Exim Freight Wizard Operations,exim.freight.wizard,exim_export_operations.group_exim_operations,crud,
+

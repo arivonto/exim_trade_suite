@@ -1,0 +1,46 @@
+<odoo>
+  <record id="action_exim_workspace" model="ir.actions.client">
+    <field name="name">EXIM TRADE SUITE</field>
+    <field name="tag">exim_workspace_ui.screen</field>
+    <field name="target">current</field>
+    <field name="path">exim-export</field>
+  </record>
+  <menuitem id="menu_exim_export_root" name="EXIM TRADE SUITE" action="action_exim_workspace" web_icon="exim_workspace_ui,static/description/icon.png"
+            groups="sales_team.group_sale_salesman,exim_export_operations.group_exim_operations,base.group_system" sequence="27"/>
+  <menuitem id="menu_exim_export_home" name="Export Desk" parent="menu_exim_export_root" action="action_exim_workspace" sequence="1"/>
+
+  <record id="view_exim_workspace_return_lead" model="ir.ui.view">
+    <field name="name">crm.lead.form.exim.workspacereturn</field><field name="model">crm.lead</field>
+    <field name="inherit_id" ref="exim_buyer_intake.view_crm_lead_exim_intake"/>
+    <field name="arch" type="xml"><xpath expr="//header" position="inside">
+      <button name="action_exim_ui_return" type="object" string="Open Exim Workspace" groups="sales_team.group_sale_salesman" invisible="not exim_is_buyer_inquiry"/>
+    </xpath>
+    <xpath expr="//field[@name='exim_commodity_interest']" position="after">
+      <field name="exim_inquiry_source_note"/><field name="exim_request_quantity"/>
+      <field name="exim_request_uom"/><field name="exim_preferred_term"/>
+      <field name="exim_request_route"/><field name="exim_availability_on"/>
+    </xpath></field>
+  </record>
+  <record id="view_exim_workspace_return_order" model="ir.ui.view">
+    <field name="name">sale.order.form.exim.workspacereturn</field><field name="model">sale.order</field>
+    <field name="inherit_id" ref="exim_export_order.view_sale_order_exim_workspace"/>
+    <field name="arch" type="xml"><xpath expr="//header" position="inside">
+      <button name="action_exim_ui_return" type="object" string="Open Exim Workspace" groups="sales_team.group_sale_salesman" invisible="not exim_workspace"/>
+    </xpath></field>
+  </record>
+  <record id="view_exim_workspace_return_shipment" model="ir.ui.view">
+    <field name="name">stock.picking.form.exim.workspacereturn</field><field name="model">stock.picking</field>
+    <field name="inherit_id" ref="exim_export_order.view_stock_picking_exim_workspace"/>
+    <field name="arch" type="xml"><xpath expr="//header" position="inside">
+      <field name="exim_workspace_shipping" invisible="1" groups="exim_export_operations.group_exim_operations"/>
+      <button name="action_exim_ui_return" type="object" string="Open Exim Workspace" groups="exim_export_operations.group_exim_operations" invisible="not exim_workspace_shipping"/>
+    </xpath></field>
+  </record>
+  <record id="view_exim_workspace_return_invoice" model="ir.ui.view">
+    <field name="name">account.move.form.exim.workspacereturn</field><field name="model">account.move</field>
+    <field name="inherit_id" ref="exim_export_operations.view_account_move_exim_inquiry_ref"/>
+    <field name="arch" type="xml"><xpath expr="//header" position="inside">
+      <button name="action_exim_ui_return" type="object" string="Open Exim Workspace" groups="account.group_account_invoice" invisible="move_type != 'out_invoice' or not exim_inquiry_references"/>
+    </xpath></field>
+  </record>
+</odoo>

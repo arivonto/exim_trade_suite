@@ -1,0 +1,41 @@
+<odoo>
+ <record id="import_wizard_form" model="ir.ui.view">
+   <field name="name">exim.import.wizard.form</field>
+   <field name="model">exim.import.wizard</field>
+   <field name="arch" type="xml">
+    <form string="Import Desk">
+     <group>
+      <field name="mode" invisible="1"/>
+      <field name="company_id" invisible="1"/>
+      <field name="case_id" invisible="1"/>
+      <field name="supplier_id" string="Supplier" invisible="mode != 'rfq'" required="mode == 'rfq'" options="{'no_create':True,'no_open':True}"/>
+      <field name="product_id" domain="[('is_storable','=',True),('purchase_ok','=',True)]" invisible="mode != 'rfq'" required="mode == 'rfq'" options="{'no_create':True,'no_open':True}"/>
+      <field name="quantity" invisible="mode != 'rfq'" required="mode == 'rfq'"/>
+      <field name="rfq_currency_id" string="Supplier Currency" domain="[('active','=',True)]" invisible="mode != 'rfq'" required="mode == 'rfq'" options="{'no_create':True,'no_open':True}"/>
+      <field name="price" string="Unit Price" invisible="mode != 'rfq'" required="mode == 'rfq'"/>
+      <field name="expected_on" string="Expected Arrival" invisible="mode != 'rfq'"/>
+      <field name="purchase_id" string="Purchase Order" domain="[('company_id','=',company_id),('state','!=','cancel')]" invisible="mode != 'link'" required="mode == 'link'" options="{'no_create':True,'no_open':True}"/>
+      <field name="case_currency_id" string="PO Currency" readonly="1" invisible="mode != 'charge'"/>
+      <field name="stage" string="Kind" invisible="mode != 'charge'" required="mode == 'charge'"/>
+      <field name="category" invisible="mode != 'charge'" required="mode == 'charge'"/>
+      <field name="amount" invisible="mode != 'charge'" required="mode == 'charge'"/>
+      <field name="reference" string="Evidence Reference" invisible="mode != 'charge'" required="mode == 'charge'"/>
+      <field name="cost_on" invisible="mode != 'charge'" required="mode == 'charge'"/>
+     </group>
+     <footer>
+      <button name="action_apply" type="object" class="btn-primary" string="Apply"/>
+      <button special="cancel" string="Cancel" class="btn-secondary"/>
+     </footer>
+    </form>
+   </field>
+ </record>
+ <record id="import_purchasing_workspace" model="ir.actions.client">
+   <field name="name">Exim Import Desk</field>
+   <field name="tag">exim_workspace_ui.screen</field>
+   <field name="path">exim-import</field>
+   <field name="target">current</field>
+   <field name="params" eval="{'page':'import_desk'}"/>
+ </record>
+ <menuitem id="menu_import_desk_purchase" name="Import Desk" parent="purchase.menu_purchase_root" action="import_purchasing_workspace" groups="purchase.group_purchase_user" sequence="10"/>
+</odoo>
+

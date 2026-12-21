@@ -1,0 +1,5 @@
+<odoo>
+  <record id="group_buyer_portal" model="res.groups">
+    <field name="name">Exim Buyer Portal Only</field>
+  </record>
+</odoo>

@@ -1,0 +1,7 @@
+<odoo>
+  <record id="group_customs_reviewer" model="res.groups">
+    <field name="name">Exim Customs Reviewer</field>
+    <field name="implied_ids" eval="[(4, ref('exim_export_operations.group_exim_operations'))]"/>
+  </record>
+</odoo>
+

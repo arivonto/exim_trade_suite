@@ -1,0 +1,12 @@
+.o_exim_design_workspace {
+  .exim-margin-filter, .exim-margin-totals, .exim-margin-cases { margin-bottom: 1rem; }
+  .exim-margin-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+  .exim-margin-form label { display: grid; gap: .25rem; font-weight: 600; min-width: 9rem; }
+  .exim-margin-form label:first-child { flex: 1 1 12rem; }
+  .exim-margin-form input { min-width: 0; max-width: 100%; border: 1px solid #c4d8ce;
+      background: white; color: #193c31; padding: .48rem .55rem; border-radius: .4rem; }
+  .exim-margin-form button { min-height: 38px; padding: .42rem .8rem; border: 1px solid #c4d8ce;
+      background: #f4f8f6; color: #173c30; border-radius: .4rem; }
+  .exim-margin-form button.primary { background: #174d3c; color: white; border-color: #174d3c; }
+  .exim-margin-cases td small { display: block; }
+}

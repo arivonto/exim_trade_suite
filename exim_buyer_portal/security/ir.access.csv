@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+exim_share_admin,Buyer case sharing,exim.buyer.case.share,base.group_system,cru,"[('company_id','in',company_ids)]"
+exim_release_admin,Buyer document release,exim.buyer.document.release,base.group_system,cru,"[('company_id','in',company_ids)]"
+exim_portal_doc_admin,Buyer release document selection,exim.trade.document,base.group_system,r,"[('company_id','in',company_ids)]"
+exim_portal_version_admin,Buyer release revision selection,exim.trade.document.version,base.group_system,r,"[('company_id','in',company_ids)]"

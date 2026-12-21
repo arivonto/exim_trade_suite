@@ -1,0 +1,37 @@
+<templates xml:space="preserve">
+  <t t-name="exim_idr_exchange.Panel" t-inherit="exim_workspace_ui.Workspace" t-inherit-mode="extension">
+    <xpath expr="//section[@t-if='this.state.data.queue_view']" position="before">
+      <section t-if="this.state.data.page === 'idr_exchange'" class="exim-card exim-idr-exchange" style="margin-bottom:1rem">
+        <h2>Currency calculator</h2>
+        <form class="exim-filter" t-on-submit.prevent="this.submitEximFx" style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:end">
+          <label>Source <input name="currency" maxlength="3" t-att-value="this.state.data.idr_inputs.currency"/></label>
+          <label>Amount <input name="amount" inputmode="decimal" required="required" maxlength="26" t-att-value="this.state.data.idr_inputs.amount"/></label>
+          <label>Transaction date <input name="on" type="date" required="required" t-att-value="this.state.data.idr_inputs.on"/></label>
+          <label>Rate source <select name="mode" t-on-change="this.toggleEximKmk">
+            <option value="stored" t-att-selected="this.state.data.idr_inputs.mode === 'stored'">Recorded Odoo rate</option>
+            <option value="kmk" t-att-selected="this.state.data.idr_inputs.mode === 'kmk'">KMK rate (manual)</option>
+          </select></label>
+          <fieldset class="exim-kmk-fields" t-att-hidden="this.state.data.idr_inputs.mode !== 'kmk'" style="flex-basis:100%;border:1px solid #c4d8ce;padding:.75rem;border-radius:.4rem">
+            <legend>Data Kurs Pajak (KMK)</legend>
+            <div style="display:flex;flex-wrap:wrap;gap:.65rem">
+              <label>Jenis dokumen <select name="tax_type">
+                <option value="pph" t-att-selected="this.state.data.idr_inputs.tax_type === 'pph'">Pajak Penghasilan (PPh)</option>
+                <option value="ppn" t-att-selected="this.state.data.idr_inputs.tax_type === 'ppn'">Pajak Pertambahan Nilai (PPN)</option>
+                <option value="import" t-att-selected="this.state.data.idr_inputs.tax_type === 'import'">Pajak Impor / Kepabeanan</option>
+                <option value="other" t-att-selected="this.state.data.idr_inputs.tax_type === 'other'">Pajak Lainnya</option>
+              </select></label>
+              <label>Referensi KMK <input name="kmk" maxlength="90" t-att-value="this.state.data.idr_inputs.kmk"/></label>
+              <label>IDR per 1 unit valuta <input name="kmk_rate" maxlength="26" inputmode="decimal" t-att-value="this.state.data.idr_inputs.kmk_rate"/></label>
+              <label>Berlaku sejak <input name="valid_from" type="date" t-att-value="this.state.data.idr_inputs.valid_from"/></label>
+              <label>Berlaku sampai <input name="valid_to" type="date" t-att-value="this.state.data.idr_inputs.valid_to"/></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="subtle" t-att-disabled="this.state.busy">Calculate IDR</button>
+          <button type="button" t-if="this.state.data.idr_result.tax" class="subtle" t-on-click="this.printEximTaxWorksheet">Cetak / Simpan PDF</button>
+        </form>
+        <div t-if="this.state.data.idr_result.missing" class="exim-warning" t-esc="this.state.data.idr_result.note"/>
+        <p class="exim-text">No rates or journal entries are changed. <a href="https://www.bi.go.id/id/fungsi-utama/moneter/informasi-kurs/default.aspx" target="_blank" rel="noopener noreferrer">Bank Indonesia reference rates</a> · <a href="https://www.fiskal.kemenkeu.go.id/informasi-publik/kurs-pajak" target="_blank" rel="noopener noreferrer">Kurs Pajak resmi Kementerian Keuangan</a></p>
+      </section>
+    </xpath>
+  </t>
+</templates>

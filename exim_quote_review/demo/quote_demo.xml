@@ -1,0 +1,37 @@
+<odoo noupdate="1">
+    <record id="demo_partner" model="res.partner">
+        <field name="name">Harbor Bean Trading (Demo)</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_coffee" model="product.product">
+        <field name="name">Green Arabica Coffee</field>
+        <field name="list_price">10.00</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="demo_pricelist" model="product.pricelist">
+        <field name="name">Exim QA USD</field>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_quote" model="sale.order">
+        <field name="name">EXQ-2026-0042</field>
+        <field name="partner_id" ref="demo_partner"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="pricelist_id" ref="demo_pricelist"/>
+        <field name="exim_trade_term">CIF Jebel Ali</field>
+        <field name="exim_route">Jakarta to Jebel Ali</field>
+        <field name="exim_goods_cost">11000</field>
+        <field name="exim_freight_cost">1700</field>
+        <field name="exim_insurance_cost">500</field>
+        <field name="exim_origin_cost">875</field>
+        <field name="exim_other_cost">500</field>
+        <field name="exim_costs_complete" eval="True"/>
+    </record>
+    <record id="demo_quote_line" model="sale.order.line">
+        <field name="order_id" ref="demo_quote"/>
+        <field name="product_id" ref="demo_coffee"/>
+        <field name="product_uom_qty">2500</field>
+        <field name="price_unit">10.00</field>
+        <field name="tax_ids" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>

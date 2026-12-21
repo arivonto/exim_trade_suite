@@ -1,0 +1,43 @@
+<odoo>
+  <record id="case_share_list" model="ir.ui.view">
+    <field name="name">exim.buyer.case.share.list</field><field name="model">exim.buyer.case.share</field>
+    <field name="arch" type="xml"><list delete="0"><field name="order_id"/><field name="buyer_id"/><field name="company_id"/><field name="revoked_at"/></list></field>
+  </record>
+  <record id="case_share_form" model="ir.ui.view">
+    <field name="name">exim.buyer.case.share.form</field><field name="model">exim.buyer.case.share</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0"><header>
+        <button name="action_revoke" type="object" string="Revoke Case Access" invisible="not id or revoked_at" confirm="Revoke buyer access to this case and all its document links?"/>
+      </header><sheet>
+        <group><field name="order_id" readonly="id" options="{'no_create': True}"/><field name="buyer_id" readonly="id" options="{'no_create': True}"/><field name="company_id"/><field name="revoked_at"/><field name="revoked_by"/></group>
+        <separator string="Released Documents"/>
+        <field name="release_ids" readonly="1"><list><field name="version_id"/><field name="revoked_at"/></list></field>
+      </sheet></form>
+    </field>
+  </record>
+  <record id="release_list" model="ir.ui.view">
+    <field name="name">exim.buyer.document.release.list</field><field name="model">exim.buyer.document.release</field>
+    <field name="arch" type="xml"><list delete="0"><field name="share_id"/><field name="version_id"/><field name="company_id"/><field name="revoked_at"/></list></field>
+  </record>
+  <record id="release_form" model="ir.ui.view">
+    <field name="name">exim.buyer.document.release.form</field><field name="model">exim.buyer.document.release</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0"><header>
+        <button name="action_revoke" type="object" string="Revoke Document" invisible="not id or revoked_at" confirm="Revoke this buyer's document link? The internal PDF stays on file."/>
+      </header><sheet><group>
+        <field name="share_id" readonly="id" options="{'no_create': True}"/>
+        <field name="version_id" readonly="id" options="{'no_create': True, 'no_open': True}"/>
+        <field name="company_id"/><field name="revoked_at"/><field name="revoked_by"/>
+      </group></sheet></form>
+    </field>
+  </record>
+  <record id="case_share_action" model="ir.actions.act_window">
+    <field name="name">Buyer Case Shares</field><field name="res_model">exim.buyer.case.share</field><field name="view_mode">list,form</field>
+  </record>
+  <record id="release_action" model="ir.actions.act_window">
+    <field name="name">Buyer Document Releases</field><field name="res_model">exim.buyer.document.release</field><field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="portal_admin_menu" name="Buyer Portal Sharing" parent="base.menu_administration" groups="base.group_system" sequence="72"/>
+  <menuitem id="case_share_menu" name="Case Shares" parent="portal_admin_menu" action="case_share_action" groups="base.group_system"/>
+  <menuitem id="release_menu" name="Document Releases" parent="portal_admin_menu" action="release_action" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,59 @@
+<odoo>
+  <record id="dialog_inquiry" model="ir.ui.view">
+    <field name="name">exim.inquiry.dialog</field><field name="model">crm.lead</field><field name="priority">95</field>
+    <field name="arch" type="xml">
+      <form string="Buyer Inquiry" class="exim_embedded_form">
+        <field name="exim_is_buyer_inquiry" invisible="1"/><field name="type" invisible="1"/>
+        <group string="Buyer &amp; Contact"><group><field name="name" required="1"/><field name="partner_id"/><field name="country_id"/><field name="email_from"/></group>
+          <group><field name="exim_whatsapp"/><field name="exim_contact_verified"/><field name="exim_inquiry_source_note"/><field name="user_id"/></group></group>
+        <group string="Trade Request"><group><field name="exim_inquiry_reference"/><field name="exim_commodity_interest"/><field name="exim_request_quantity"/><field name="exim_request_uom"/></group>
+          <group><field name="exim_preferred_term"/><field name="exim_request_route"/><field name="exim_availability_on"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+        <footer><button string="Save Inquiry" special="save" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+      </form>
+    </field>
+  </record>
+  <record id="dialog_quote" model="ir.ui.view">
+    <field name="name">exim.quotation.dialog</field><field name="model">sale.order</field><field name="priority">95</field>
+    <field name="arch" type="xml">
+      <form string="Quotation Details" class="exim_embedded_form">
+        <field name="state" invisible="1"/><field name="opportunity_id" invisible="1"/><field name="currency_id" invisible="1"/>
+        <group string="Trade Details"><group><field name="partner_id" readonly="state not in ['draft','sent']"/><field name="exim_trade_term" readonly="state not in ['draft','sent']"/><field name="exim_route" readonly="state not in ['draft','sent']"/></group>
+         <group><field name="pricelist_id" readonly="state not in ['draft','sent']"/><field name="validity_date" readonly="state not in ['draft','sent']"/><field name="warehouse_id" readonly="state not in ['draft','sent']"/></group></group>
+        <separator string="Quoted Products"/>
+        <field name="order_line" readonly="state not in ['draft','sent']">
+          <list editable="bottom"><field name="product_id"/><field name="name" optional="show"/><field name="product_uom_qty"/><field name="product_uom_id"/><field name="price_unit"/><field name="discount" optional="hide"/><field name="tax_ids" widget="many2many_tags" optional="hide"/><field name="price_subtotal" readonly="1"/></list>
+        </field>
+        <group><field name="amount_untaxed" readonly="1"/><field name="amount_total" readonly="1"/></group>
+        <footer><button string="Save Quotation" special="save" class="btn-primary" invisible="state not in ['draft','sent']"/><button string="Close" special="cancel" class="btn-secondary"/></footer>
+      </form>
+    </field>
+  </record>
+  <record id="dialog_shipment" model="ir.ui.view">
+    <field name="name">exim.transfer.dialog</field><field name="model">stock.picking</field><field name="priority">95</field>
+    <field name="arch" type="xml"><form string="Inventory Transfer" class="exim_embedded_form">
+      <group string="Transfer Details"><group><field name="name" readonly="1"/><field name="partner_id" readonly="1"/><field name="state" readonly="1"/></group>
+      <group><field name="scheduled_date" readonly="1"/><field name="exim_transport_reference" readonly="state in ['done','cancel']" groups="exim_export_operations.group_exim_operations"/></group></group>
+      <separator string="Products and demand"/>
+      <field name="move_ids" readonly="1"><list><field name="product_id"/><field name="product_uom_qty"/><field name="state"/></list></field>
+      <footer><button string="Save Reference" class="btn-primary" special="save" invisible="state in ['done','cancel']"/><button string="Close" special="cancel" class="btn-secondary"/></footer>
+      <chatter/>
+    </form></field>
+  </record>
+  <record id="dialog_invoice" model="ir.ui.view">
+    <field name="name">exim.invoice.dialog</field><field name="model">account.move</field><field name="priority">95</field>
+    <field name="arch" type="xml"><form string="Invoice Details" class="exim_embedded_form">
+      <group string="Invoice &amp; Payment"><group><field name="name" readonly="1"/><field name="partner_id" readonly="1"/><field name="amount_total" readonly="1"/></group>
+      <group><field name="currency_id" invisible="1"/><field name="invoice_date" readonly="1"/><field name="payment_state" readonly="1"/><field name="amount_residual" readonly="1"/></group></group>
+      <separator string="Invoice Lines"/>
+      <field name="invoice_line_ids" readonly="1"><list><field name="name"/><field name="quantity"/><field name="price_unit"/><field name="price_subtotal"/></list></field>
+      <footer><button string="Close" special="cancel" class="btn-secondary"/></footer>
+    </form></field>
+  </record>
+  <record id="dialog_company" model="ir.ui.view">
+    <field name="name">exim.company.dialog</field><field name="model">res.company</field><field name="priority">95</field>
+    <field name="arch" type="xml"><form string="Trade Settings" class="exim_embedded_form">
+      <group string="Company &amp; Reviewer"><field name="name" readonly="1"/><field name="currency_id" readonly="1"/><field name="exim_finance_user_id"/></group>
+      <footer><button string="Save Settings" special="save" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+    </form></field>
+  </record>
+</odoo>

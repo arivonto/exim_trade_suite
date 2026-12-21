@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_crm_lead_exim_intake" model="ir.ui.view">
+        <field name="name">crm.lead.form.exim.buyer.intake</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_exim_qualify_inquiry" string="Qualify Export Inquiry" type="object"
+                        groups="sales_team.group_sale_salesman"
+                        invisible="not exim_is_buyer_inquiry or exim_qualified_at"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="exim_buyer_intake" string="Export Inquiry">
+                    <group>
+                        <field name="exim_is_buyer_inquiry" readonly="exim_qualified_at"/>
+                        <field name="exim_inquiry_reference" invisible="not exim_is_buyer_inquiry" readonly="exim_qualified_at"/>
+                        <field name="exim_commodity_interest" invisible="not exim_is_buyer_inquiry" readonly="exim_qualified_at"/>
+                        <field name="exim_whatsapp" invisible="not exim_is_buyer_inquiry" readonly="exim_qualified_at" placeholder="+62..."/>
+                        <field name="exim_contact_verified" invisible="not exim_is_buyer_inquiry" readonly="exim_qualified_at"/>
+                        <field name="exim_qualified_at" invisible="not exim_qualified_at"/>
+                        <field name="exim_qualified_by_id" invisible="not exim_qualified_at"/>
+                    </group>
+                    <div class="text-muted" invisible="not exim_is_buyer_inquiry">
+                        Enter either the business Email on this opportunity or a Business WhatsApp number.
+                        Keep correspondence and source documents in the inquiry chatter.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

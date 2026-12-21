@@ -1,0 +1,21 @@
+.exim-app-entry {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border:1px solid #b9ded5;background:#e9f6f3;color:#153d37;padding:12px 16px;border-radius:10px;
+    strong {display:block;color:#006b5d;font-size:11px;letter-spacing:.12em}
+    span {display:block}
+    .btn-primary {background:#006b5d;border-color:#006b5d;color:#fff}
+}
+.exim-app-profile {
+    .exim-app-hero {background:#122336;color:#fff;border-radius:14px;padding:24px 28px}
+    .exim-app-hero h2 {color:#fff}
+    .exim-app-kicker {color:#81e3d5}
+    .exim-app-flow {display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+    .exim-app-flow span {font-weight:normal;color:#537c77}
+    .exim-app-cards {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .exim-app-card {padding:16px;border-radius:10px}
+    @media(max-width:700px){.exim-app-cards{grid-template-columns:1fr}.exim-app-hero{padding:17px}}
+}
+body:has(.o_module_form .exim-app-profile) .o_main_navbar {
+    --NavBar-background-color:#122336;
+    background:#122336;border-color:#284051;
+}

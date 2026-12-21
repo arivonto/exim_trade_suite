@@ -1,0 +1,104 @@
+.o_exim_design_workspace {
+ --exim-navy:#122336; --exim-ink:#18283b; --exim-teal:#006b5d; --exim-mint:#e3f4ef; --exim-line:#d8e4ed; --exim-paper:#f0f5f9;
+ height:100%; min-height:0; overflow:hidden; display:grid; grid-template-columns:220px minmax(0,1fr);
+ color:var(--exim-ink); background:var(--exim-paper); font-size:14px; line-height:1.45;
+ *{box-sizing:border-box}
+ button{font:inherit;cursor:pointer}
+ button:focus-visible, input:focus-visible{outline:2px solid #008b79;outline-offset:2px}
+ button:disabled{opacity:.6;cursor:wait}
+ .exim-sidebar{background:var(--exim-navy);color:#e4eef8;display:flex;flex-direction:column;padding:24px 14px;overflow:auto}
+ .exim-brand{display:flex;align-items:center;gap:10px;margin:0 5px 32px}
+ .exim-brand>span{background:#66e0ce;color:var(--exim-navy);padding:11px;border-radius:10px;font-weight:800}
+ .exim-brand strong{display:block;font-size:21px;letter-spacing:.08em}
+ .exim-brand small{display:block;color:#b3cadd;font-size:10px}
+ .exim-side-label,.exim-eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+ .exim-side-label{color:#a9bfd1;margin:0 10px 6px}
+ .exim-sidebar nav{display:grid;gap:5px}
+ .exim-sidebar nav button{padding:10px;text-align:left;background:transparent;color:inherit;border:0;border-left:3px solid transparent;border-radius:7px}
+ .exim-sidebar nav button>span{display:inline-block;width:24px;color:#b1c8dc;font-size:11px}
+ .exim-sidebar nav button.selected,.exim-sidebar nav button:hover{background:#244051;color:#80e6d7;border-color:#80e6d7}
+ .exim-side-end{margin-top:auto;border-top:1px solid #3a5268;padding:14px 5px 0;color:#b8cdde;font-size:10px}
+ .exim-main{min-width:0;height:100%;overflow:auto;overscroll-behavior:contain}
+ .exim-top{background:white;border-bottom:1px solid var(--exim-line);display:flex;justify-content:space-between;padding:18px clamp(14px,3vw,36px);color:#4c627a}
+ .exim-content{padding:clamp(15px,2vw,29px) clamp(14px,3vw,36px);max-width:1600px;margin:auto}
+ .exim-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+ .exim-eyebrow{color:var(--exim-teal)}
+ h1{font-size:clamp(27px,3vw,39px);font-weight:800;letter-spacing:-.035em;margin:3px 0 4px}
+ h2{font-size:19px;font-weight:750;margin:0 0 9px}
+ p{margin:0;color:#52687e}.exim-text{margin-top:9px;white-space:pre-line}
+ .exim-flow,.exim-metrics{display:grid;gap:8px;margin-bottom:14px}
+ .exim-flow{grid-template-columns:repeat(5,1fr);background:white;border:1px solid var(--exim-line);padding:6px;border-radius:10px}
+ .exim-flow span{padding:7px 3px;text-align:center;font-size:12px}
+ .exim-flow .selected{background:var(--exim-mint);color:var(--exim-teal);font-weight:800;border-radius:6px}
+ .exim-metrics{grid-template-columns:repeat(3,1fr)}
+ .exim-card{background:white;border:1px solid var(--exim-line);border-radius:12px;padding:16px;min-width:0}
+ .exim-card.metric strong{display:block;color:var(--exim-teal);font-size:clamp(20px,2.1vw,30px);overflow-wrap:anywhere}
+ .exim-card.metric small,.exim-table small{display:block;color:#52687e}
+ .exim-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+ .exim-stack{display:grid;gap:14px;min-width:0}
+ .exim-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+ .exim-field{border:1px solid #dbe6ef;border-radius:8px;background:#fafcfe;padding:8px;overflow-wrap:anywhere}
+ .exim-field strong{display:block;font-size:10px;color:#49637b;text-transform:uppercase;letter-spacing:.08em}
+ .exim-field span{display:block;font-weight:650}
+ .exim-pill{display:inline-block;border-radius:20px;padding:3px 9px;background:var(--exim-mint);color:var(--exim-teal);font-size:12px;font-weight:750}
+ .exim-pill.warn{background:#fff0cb;color:#805012}
+ .exim-feature{background:var(--exim-mint);color:var(--exim-teal);border-radius:9px;padding:10px 14px;margin-top:12px}
+ .exim-feature small,.exim-feature strong{display:block}
+ .exim-feature strong{font-size:32px;line-height:1.12}
+ .exim-warning{border-left:3px solid #ce8b25;background:#fff3d9;color:#75490c;border-radius:6px;padding:10px;margin:9px 0}
+ .exim-actions,.exim-filter{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+ .exim-actions:last-child{margin-bottom:0}
+ .exim-actions button,.exim-filter button{border:1px solid transparent;padding:8px 13px;border-radius:7px;font-weight:700}
+ .exim-actions .primary{background:var(--exim-teal);color:white}
+ .exim-actions .subtle,.exim-filter .subtle{background:white;color:var(--exim-teal);border-color:#bbd8d3}
+ .exim-table{width:100%;border-collapse:collapse;text-align:left;margin-top:6px}
+ .exim-table th,.exim-table td{padding:7px 8px;vertical-align:top}
+ .exim-table th{background:#eaf0f6;color:#405b73;font-size:12px}
+ .exim-table td{border-bottom:1px solid #e7eef4;overflow-wrap:anywhere}
+ .exim-link{padding:0;text-decoration:underline;background:none;border:0;font-weight:750;color:var(--exim-teal)}
+ .exim-edit label{display:block;font-weight:800;font-size:12px;margin-bottom:3px}
+ input, select{padding:7px 10px;border:1px solid #9fb6c9;border-radius:6px;background:white;color:#18283b;max-width:100%}
+ footer{color:#52687e;border-top:1px solid var(--exim-line);margin-top:22px;padding-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+ @media(max-width:850px){
+  grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);
+  .exim-sidebar{padding:7px 10px;overflow:hidden}
+  .exim-sidebar nav{display:flex;overflow:auto;gap:5px;max-width:100%}
+  .exim-sidebar nav button{white-space:nowrap;padding:6px 8px}
+  .exim-sidebar nav button>span,.exim-side-label,.exim-side-end,.exim-brand{display:none}
+  .exim-grid{display:flex;flex-direction:column-reverse;gap:10px}
+  .exim-stack{width:100%}
+ }
+ @media(max-width:520px){
+  .exim-flow{grid-template-columns:repeat(3,1fr)}
+  .exim-metrics{grid-template-columns:1fr}
+  .exim-title{align-items:start;flex-direction:column;gap:4px}
+  .exim-top{padding:10px 14px;font-size:12px}
+  .exim-content{padding:11px}
+  .exim-card{padding:12px}
+  .exim-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .exim-table,.exim-table tbody,.exim-table tr,.exim-table td{display:block;width:100%}
+  .exim-table tr{border:1px solid var(--exim-line);border-radius:8px;margin-bottom:7px}
+  .exim-table td{padding:6px 9px;display:grid;grid-template-columns:minmax(78px,40%) minmax(0,1fr);gap:3px 8px}
+  .exim-table td::before{content:attr(data-label);font-size:11px;font-weight:750;color:#49637b}
+  .exim-table td:last-child{border-bottom:0}
+ }
+}
+
+
+/* Keep native Odoo branding untouched outside the mounted Exim client action. */
+body:has(.o_exim_design_workspace) .o_main_navbar {
+    --NavBar-background-color:#122336;
+    background:#122336;
+    border-color:#284051;
+}
+
+/* Embedded Exim editors stay inside the workspace; do not theme the other apps. */
+body:has(.o_exim_design_workspace) .modal.o_technical_modal {
+  .modal-header {background:#122336;color:#fff}
+  .modal-header .btn-close {filter:invert(1)}
+  .modal-content {border-radius:12px;overflow:hidden}
+  .modal-body {background:#f0f5f9}
+  .exim_embedded_form .o_group {background:#fff;border:1px solid #d8e4ed;border-radius:9px;padding:12px}
+  .exim_embedded_form .o_horizontal_separator {color:#006b5d}
+  .modal-footer .btn-primary {background:#006b5d;border-color:#006b5d}
+}

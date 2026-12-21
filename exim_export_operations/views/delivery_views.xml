@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_stock_picking_exim_delivery" model="ir.ui.view">
+        <field name="name">stock.picking.form.exim.delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="exim_export_delivery" string="Export Shipment"
+                      groups="exim_export_operations.group_exim_operations" invisible="not exim_is_export_delivery">
+                    <field name="exim_is_export_delivery" invisible="1"/>
+                    <group>
+                        <group string="Export order">
+                            <field name="exim_order_reference"/>
+                            <field name="exim_inquiry_reference"/>
+                            <field name="exim_trade_term"/>
+                            <field name="exim_transport_reference"/>
+                        </group>
+                        <group string="Milestones">
+                            <field name="exim_milestone"/>
+                            <field name="exim_booked_at" invisible="not exim_booked_at"/>
+                            <field name="exim_dispatched_at" invisible="not exim_dispatched_at"/>
+                            <field name="exim_delivered_at" invisible="not exim_delivered_at"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2 flex-wrap mb-3">
+                        <button name="action_exim_book_shipment" type="object" string="Mark Booked"
+                                class="btn-primary" invisible="exim_milestone != 'planned' or state == 'cancel'"/>
+                        <button name="action_exim_dispatch_shipment" type="object" string="Mark In Transit"
+                                class="btn-primary" invisible="exim_milestone != 'booked' or state != 'done'"/>
+                        <button name="action_exim_deliver_shipment" type="object" string="Mark Delivered"
+                                class="btn-primary" invisible="exim_milestone != 'in_transit' or state != 'done'"/>
+                    </div>
+                    <group string="Actual seller costs">
+                        <field name="exim_currency_id" invisible="1"/>
+                        <field name="exim_actual_seller_cost"/>
+                        <field name="exim_actual_costs_confirmed"/>
+                    </group>
+                    <p class="text-muted">Attach packing lists or transport documents as an internal note on this delivery.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

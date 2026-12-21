@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+rule_exim_finance_sales_order,Exim Finance: read quotes for assigned companies,sale.order,exim_quote_review.group_exim_finance,r,"[('company_id.exim_finance_user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+rule_exim_finance_sales_order_line,Exim Finance: read quote lines for assigned companies,sale.order.line,exim_quote_review.group_exim_finance,r,"[('order_id.company_id.exim_finance_user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+access_exim_finance_changes,Exim Finance change request,exim.finance.changes,exim_quote_review.group_exim_finance,crud,

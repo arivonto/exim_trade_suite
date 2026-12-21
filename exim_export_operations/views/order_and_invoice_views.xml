@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_sale_order_exim_actuals" model="ir.ui.view">
+        <field name="name">sale.order.form.exim.actuals</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="exim_quote_review.view_sale_order_exim"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='exim_quote_costs']/group" position="after">
+                <group string="Quoted vs Actual" invisible="state != 'sale' or exim_review_status not in ['approved', 'stale']">
+                    <field name="exim_approved_seller_cost"/>
+                    <field name="exim_approved_contribution"/>
+                    <field name="exim_actual_cost_total"/>
+                    <field name="exim_actual_costs_complete"/>
+                    <field name="exim_actual_contribution" invisible="not exim_actual_costs_complete"/>
+                    <div class="text-muted" colspan="2" invisible="exim_actual_costs_complete">
+                        Actual costs are incomplete until all outbound deliveries are marked delivered and their costs confirmed.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_move_exim_inquiry_ref" model="ir.ui.view">
+        <field name="name">account.move.form.exim.inquiry.reference</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="exim_inquiry_references" readonly="1" invisible="not exim_inquiry_references"
+                       groups="account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

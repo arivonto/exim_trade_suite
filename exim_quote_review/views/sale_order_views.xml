@@ -1,0 +1,67 @@
+<odoo>
+    <record id="view_exim_finance_changes_form" model="ir.ui.view">
+        <field name="name">exim.finance.changes.form</field>
+        <field name="model">exim.finance.changes</field>
+        <field name="arch" type="xml">
+            <form string="Request Changes">
+                <group><field name="order_id"/><field name="reason" placeholder="Describe what Sales needs to change."/></group>
+                <footer>
+                    <button name="action_request_changes" string="Request Changes" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_sale_order_exim" model="ir.ui.view">
+        <field name="name">sale.order.form.exim.quote.review</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_exim_submit_review" type="object" string="Request Approval" class="btn-primary"
+                        groups="sales_team.group_sale_salesman"
+                        invisible="state not in ['draft', 'sent'] or exim_can_decide or exim_review_status not in ['draft', 'changes', 'stale']"/>
+                <button name="action_exim_finance_approve" type="object" string="Approve" class="btn-primary"
+                        groups="exim_quote_review.group_exim_finance" invisible="not exim_can_decide"/>
+                <button name="action_exim_open_changes" type="object" string="Request Changes"
+                        groups="exim_quote_review.group_exim_finance" invisible="not exim_can_decide"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook" position="before">
+                <group string="Exim Approval" groups="sales_team.group_sale_salesman">
+                    <field name="exim_review_status" widget="badge" readonly="1"/>
+                    <field name="exim_review_next_action" readonly="1"/>
+                    <field name="exim_can_decide" invisible="1"/>
+                    <field name="exim_last_finance_reason" readonly="1" invisible="not exim_last_finance_reason"/>
+                </group>
+            </xpath>
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="exim_quote_costs" string="Quote Review" groups="sales_team.group_sale_salesman">
+                    <group>
+                        <group string="Trade details">
+                            <field name="exim_trade_term"/>
+                            <field name="exim_route"/>
+                            <field name="exim_costs_complete"/>
+                            <field name="exim_review_requested_at"/>
+                            <field name="exim_review_requester_id"/>
+                            <field name="exim_review_decision_log" readonly="1" invisible="not exim_review_decision_log"/>
+                        </group>
+                        <group string="Seller-paid costs (quotation currency)">
+                            <field name="exim_goods_cost"/>
+                            <field name="exim_freight_cost"/>
+                            <field name="exim_insurance_cost"/>
+                            <field name="exim_origin_cost"/>
+                            <field name="exim_other_cost"/>
+                            <field name="exim_total_seller_cost" readonly="1"/>
+                            <field name="exim_margin_available" invisible="1"/>
+                            <field name="exim_quoted_contribution" readonly="1" invisible="not exim_margin_available"/>
+                            <field name="exim_quoted_margin" readonly="1" invisible="not exim_margin_available"/>
+                            <div class="text-muted" colspan="2" invisible="exim_margin_available">
+                                Margin is available once seller costs are confirmed and the quotation value is positive.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

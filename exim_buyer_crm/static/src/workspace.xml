@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-inherit="exim_workspace_ui.Workspace" t-inherit-mode="extension">
+    <xpath expr="//button[t[contains(@t-esc, 'My Role Only')]]" position="attributes">
+      <attribute name="t-if">!this.state.data.owner_scoped</attribute>
+    </xpath>
+  </t>
+</templates>
+
