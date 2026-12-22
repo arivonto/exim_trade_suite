@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+location_ops,Freight location Operations,exim.freight.location,exim_export_operations.group_exim_operations,cru,"[('company_id','=',company_id)]"
+location_fin,Freight location assigned Finance,exim.freight.location,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+advanced_ops,Advanced freight Operations,exim.advanced.freight,exim_export_operations.group_exim_operations,cru,"[('company_id','=',company_id)]"
+advanced_fin,Advanced freight assigned Finance,exim.advanced.freight,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+leg_ops,Freight leg Operations,exim.advanced.freight.leg,exim_export_operations.group_exim_operations,crud,"[('company_id','=',company_id)]"
+leg_fin,Freight leg assigned Finance,exim.advanced.freight.leg,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+cargo_ops,Freight cargo Operations,exim.advanced.freight.cargo,exim_export_operations.group_exim_operations,crud,"[('company_id','=',company_id)]"
+cargo_fin,Freight cargo assigned Finance,exim.advanced.freight.cargo,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+container_ops,Freight container Operations,exim.advanced.freight.container,exim_export_operations.group_exim_operations,crud,"[('company_id','=',company_id)]"
+container_fin,Freight container assigned Finance,exim.advanced.freight.container,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+cost_ops,Freight cost Operations,exim.advanced.freight.cost,exim_export_operations.group_exim_operations,crud,"[('company_id','=',company_id)]"
+cost_fin,Freight cost assigned Finance,exim.advanced.freight.cost,exim_quote_review.group_exim_finance,r,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"
+review_fin,Advanced freight review wizard,exim.advanced.freight.review,exim_quote_review.group_exim_finance,crud,

@@ -51,6 +51,14 @@ def verify(path):
             assert m.get("category") == "Hidden" if name != ENTRY else m["application"], name
             assert all(d in manifests for d in m["depends"] if d.startswith("exim_")), name
             assert not m.get("external_dependencies"), name
+            for bundle, assets in m.get("assets", {}).items():
+                for asset in assets:
+                    if isinstance(asset, str) and asset.startswith(name + "/"):
+                        if "*" in asset:
+                            from fnmatch import fnmatchcase
+                            assert any(fnmatchcase(f, asset) for f in files), (name,bundle,asset)
+                        else:
+                            assert asset in files, (name,bundle,asset)
             for target in m.get("data", [])+m.get("demo", [])+m.get("images", []):
                 assert f"{name}/{target}" in files, (name,target)
         seen=set()

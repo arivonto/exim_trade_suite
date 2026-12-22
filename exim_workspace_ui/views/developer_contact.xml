@@ -9,8 +9,9 @@
           <group string="Custom Development &amp; Support">
             <field name="exim_developer_email" placeholder="Public business email"/>
             <field name="exim_developer_whatsapp" placeholder="+62…"/>
+            <field name="exim_buyer_support_public"/>
           </group>
-          <p class="text-muted">These optional contact links are shown to internal EXIM workspace users in this company. Leave both blank to hide the contact section. The links do not affect feature access or licensing.</p>
+          <p class="text-muted">These optional contact links are shown to internal EXIM workspace users in this company. Enable buyer visibility only for public support details. Leave both blank to hide the contact section. The links do not affect feature access or licensing.</p>
         </page>
       </xpath>
     </field>

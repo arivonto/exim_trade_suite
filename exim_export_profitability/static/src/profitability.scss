@@ -1,0 +1,68 @@
+.o_exim_design_workspace .ep-profit {
+  display:grid;gap:15px;color:#18364a;
+  .ep-banner {background:linear-gradient(115deg,#10283f,#145362);color:#fff;border-radius:13px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+  .ep-kicker {display:block;font-size:10px;letter-spacing:.12em;font-weight:800;color:#087e74;margin-bottom:5px}
+  .ep-banner .ep-kicker,.ep-summary .ep-kicker {color:#9be6d1}
+  .ep-banner h2 {color:white;font-size:23px;margin:0 0 6px;line-height:1.25;letter-spacing:-.02em}
+  .ep-banner p {color:#d9edef;max-width:690px;font-size:13px}
+  .ep-mode {background:#d8f0ea;color:#13584e;border-radius:7px;padding:8px 11px;font-size:10px;font-weight:800;white-space:nowrap}
+  .ep-panel {min-width:0;background:#fff;border:1px solid #d9e5eb;border-radius:12px;padding:17px;box-shadow:0 2px 6px #10283f06}
+  .ep-context {display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(140px,1fr) auto;gap:12px;align-items:center}
+  .ep-context .ep-note {grid-column:1/-1}
+  .ep-quick {display:flex;flex-wrap:wrap;gap:8px}
+  .ep-subtle,.ep-primary {padding:9px 12px;border:1px solid #b9d7d1;border-radius:7px;font-weight:750;white-space:normal;font-size:12px}
+  .ep-subtle {background:white;color:#087267}.ep-primary {background:#087e74;color:white;border-color:#087e74}
+  .ep-subtle:hover:not(:disabled) {background:#edf8f5}.ep-primary:hover:not(:disabled) {background:#075e58}
+  .ep-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ep-full {grid-column:1/-1}
+  .ep-heading {display:flex;gap:11px;margin-bottom:14px;align-items:start}
+  .ep-heading>span {background:#e1f1ee;color:#087e74;border-radius:7px;padding:7px;font-size:13px;font-weight:800;flex:none}
+  .ep-panel h2 {font-size:17px;margin:0 0 4px;color:#18364a;letter-spacing:-.012em}
+  .ep-heading p,.ep-panel p {font-size:12px;color:#567084}
+  .ep-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 13px}
+  .ep-field {display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:700;color:#3d596b}
+  .ep-field>span {min-height:2.6em;line-height:1.3}
+  .ep-context .ep-field>span {min-height:0}
+  .ep-field select,.ep-field input {width:100%;min-height:37px;min-width:0;border:1px solid #c7d9df;border-radius:7px;background:#f8fbfc;color:#18364a;padding:8px;font:inherit;font-weight:550}
+  .ep-input-wrap {display:flex;align-items:center;min-width:0;position:relative}
+  .ep-input-wrap:has(small) input {padding-right:65px}
+  .ep-input-wrap small {position:absolute;right:8px;max-width:60px;color:#567084;font-size:10px;line-height:1.15;pointer-events:none;text-align:right}
+  .ep-section-foot {display:grid;gap:8px;margin-top:13px}
+  .ep-section-foot>small {font-size:11px;color:#567084}
+  .ep-note {background:#eef7f4;border-left:3px solid #2b9f8b;border-radius:4px;padding:9px 11px;color:#305b55!important;font-size:12px;line-height:1.45;margin:0}
+  .ep-summary {background:#10283f;border:1px solid #1c4a58;color:white;border-radius:14px;padding:18px;display:grid;gap:12px}
+  .ep-summary-head {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .ep-summary h2 {color:white;margin:0;font-size:20px}
+  .ep-summary-head button {padding:8px 13px;border:1px solid #6b939c;color:white;background:#173a4d;border-radius:7px;font-weight:750;font-size:12px}
+  .ep-summary-head button:hover:not(:disabled) {background:#087e74}
+  .ep-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ep-kpis article,.ep-mini article {background:#173d4c;border:1px solid #315c69;border-radius:9px;padding:11px;display:grid;gap:6px;min-width:0;overflow-wrap:anywhere;align-content:start}
+  .ep-kpis article>span,.ep-mini article>span {font-size:11px;color:#c0dbe3;font-weight:650;line-height:1.3;min-height:2.6em}
+  .ep-kpis article strong {font-size:clamp(17px,1.55vw,23px);line-height:1.17;font-variant-numeric:tabular-nums;color:white}
+  .ep-kpis article small {font-size:11px;color:#b8d6df}
+  .ep-mini {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .ep-mini article {padding:10px}
+  .ep-mini article>span {min-height:1.3em}
+  .ep-mini article strong {font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
+  [data-tone=negative] strong {color:#ffb0a4!important}
+  [data-tone=positive] strong {color:#9de3c9!important}
+  .ep-cash-note,.ep-status {padding:10px;background:#1e4655;color:#dcf1ef;border-radius:6px;font-size:12px}
+  .ep-error {background:#fce9e6;border-radius:6px;color:#962e20;padding:11px;font-size:13px}
+  .ep-breakdown {background:white;color:#18364a;border-radius:8px;padding:11px}
+  .ep-breakdown summary {cursor:pointer;font-weight:750;font-size:12px}
+  .ep-table {width:100%;border-collapse:collapse;text-align:left;margin-top:8px}
+  .ep-table th,.ep-table td {padding:8px;border-bottom:1px solid #dbe5eb}
+  .ep-table th {color:#426578;background:#e8f1f4;font-size:12px}.ep-table td {font-size:12px}
+  .ep-apply {display:grid;gap:12px;justify-items:start}
+  .ep-check {display:flex;align-items:center;gap:8px;font-size:12px;color:#305b55}
+  .ep-check input {width:16px;height:16px;accent-color:#087e74}
+  @media(max-width:1150px) {.ep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-context{grid-template-columns:1fr 1fr}.ep-context .ep-quick{grid-column:1/-1}}
+  @media(max-width:700px) {.ep-grid,.ep-context{grid-template-columns:1fr}.ep-banner{align-items:start;flex-direction:column}.ep-fields{gap:10px}.ep-panel{padding:13px}.ep-summary{padding:12px}.ep-mini{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-field{font-size:11px}.ep-input-wrap:has(small) input{padding-right:47px}.ep-input-wrap small{font-size:9px;max-width:40px}.ep-mode{white-space:normal}.ep-table{min-width:420px}.ep-summary-head{align-items:start}.ep-context .ep-field>span{min-height:0}}
+}
+@media print {
+  body:has(.ep-profit) .o_main_navbar,body:has(.ep-profit) .exim-sidebar,body:has(.ep-profit) .exim-top,
+  body:has(.ep-profit) .exim-title,body:has(.ep-profit) .ep-quick,body:has(.ep-profit) .ep-apply,body:has(.ep-profit) .exim-content>footer {display:none!important}
+  body:has(.ep-profit) .o_exim_design_workspace,body:has(.ep-profit) .exim-main {display:block!important;height:auto!important;overflow:visible!important}
+  body:has(.ep-profit) .ep-panel,body:has(.ep-profit) .ep-kpis article,body:has(.ep-profit) .ep-mini article {break-inside:avoid}
+  body:has(.ep-profit) .ep-profit {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

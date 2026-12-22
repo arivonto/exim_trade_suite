@@ -1,0 +1,74 @@
+<templates xml:space="preserve">
+  <t t-name="exim_export_profitability.Pane" t-inherit="exim_workspace_ui.Workspace" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('exim-title')]" position="after">
+      <t t-if="this.state.data.profitability" t-call="exim_export_profitability.Calculator"/>
+    </xpath>
+  </t>
+  <t t-name="exim_export_profitability.Calculator">
+    <t t-set="data" t-value="this.state.data.profitability"/>
+    <t t-set="view" t-value="this.profitView"/>
+    <section class="ep-profit" aria-label="Export Costing &amp; Profitability calculator">
+      <div class="ep-banner">
+        <div><span class="ep-kicker">G16 · PRE-QUOTATION INTELLIGENCE</span><h2>Know your margin before you approve the deal</h2><p>Sales prepares the estimate. Finance independently reviews the quotation. Operations records actual costs after shipment.</p></div>
+        <span class="ep-mode"><t t-esc="data.can_apply ? 'SALES · ESTIMATE OWNER' : 'FINANCE · REVIEW / WHAT-IF'"/></span>
+      </div>
+      <section class="ep-panel ep-context">
+        <div><span class="ep-kicker">QUOTATION LINK</span><h2>Work independently or link a draft quote</h2></div>
+        <label class="ep-field"><span>Accessible quotation</span><select t-on-change="(e) => this.profitQuote(e.target.value)" aria-label="Accessible quotation">
+          <option value="" t-att-selected="!data.quote">Standalone estimate</option>
+          <option t-foreach="data.quotes" t-as="q" t-key="q.id" t-att-value="q.id" t-att-selected="data.quote?.id === q.id" t-esc="q.name + ' · ' + q.currency"/>
+        </select></label>
+        <div class="ep-quick">
+          <button type="button" class="ep-subtle" t-on-click="() => this.profitExample()" t-att-disabled="view.busy">Load fictional example</button>
+          <button type="button" class="ep-subtle" t-on-click="() => this.profitReset()" t-att-disabled="view.busy">Reset assumptions</button>
+        </div>
+        <p t-if="data.quote" class="ep-note"><strong t-esc="data.quote.reference"/> · <t t-esc="data.quote.amount + ' ' + data.quote.currency"/> native untaxed total · <t t-esc="data.quote.quantity + ' ' + (data.quote.unit || 'mixed units')"/>. <t t-if="data.quote.pending">Finance review pending; editing is locked.</t><t t-if="!data.quote.single">Mixed or invalid quantities: use the standalone estimate, not automatic attachment.</t></p>
+      </section>
+      <div class="ep-grid">
+        <section t-foreach="data.sections" t-as="sec" t-key="sec.number" t-attf-class="ep-panel ep-section #{sec.number === '05' ? 'ep-full' : ''}">
+          <div class="ep-heading"><span t-esc="sec.number"/><div><h2 t-esc="sec.title"/><p t-esc="sec.note"/></div></div>
+          <div class="ep-fields">
+            <label t-foreach="sec.fields" t-as="f" t-key="f.key" class="ep-field">
+              <span t-esc="f.label"/>
+              <select t-if="f.kind==='select'" t-att-aria-label="f.label" t-on-change="(e) => this.profitInput(f.key,e.target.value)">
+                <option t-foreach="f.choices" t-as="choice" t-key="choice" t-att-value="choice" t-att-selected="view.form[f.key]===choice" t-esc="choice"/>
+              </select>
+              <div t-else="" class="ep-input-wrap">
+                <input t-att-type="f.kind==='date' ? 'date' : 'text'" t-att-inputmode="f.kind==='decimal' ? 'decimal' : undefined" t-att-aria-label="f.label" t-att-value="view.form[f.key] ?? ''" t-att-maxlength="f.kind==='decimal' ? 27 : 120" t-on-input="(e) => this.profitInput(f.key,e.target.value)"/>
+                <small t-if="f.unit" t-esc="f.unit"/>
+              </div>
+            </label>
+          </div>
+          <div t-if="sec.number==='01'" class="ep-section-foot">
+            <button type="button" class="ep-subtle" t-on-click="() => this.profitRate()" t-att-disabled="view.busy || view.form.currency==='IDR'">Use recorded Odoo rate</button>
+            <small>Manual or recorded rate, not live market FX. Use decimal point and no thousands separators.</small>
+            <p class="ep-note"><strong t-esc="view.form.incoterm + ' guide: '"/><t t-esc="data.terms[view.form.incoterm]"/></p>
+          </div>
+          <div t-if="sec.number==='03'" class="ep-section-foot"><p class="ep-note">Calculated freight: <strong t-esc="view.result?.freight || 'Calculate estimate'"/>. A carrier quote is only used when its reference is entered.</p></div>
+          <div t-if="sec.number==='04'" class="ep-section-foot"><p class="ep-note">Down payments and buffer change cash exposure, never booked profit. Tax percentages are reviewed planning assumptions, not official tax advice or filing.</p></div>
+        </section>
+      </div>
+      <section class="ep-summary" aria-label="Profitability and cash flow summary">
+        <div class="ep-summary-head">
+          <div><span class="ep-kicker">LIVE ESTIMATE · IDR BASE</span><h2>Profitability &amp; cash-flow summary</h2></div>
+          <div class="ep-quick"><button type="button" t-on-click="() => this.profitPreview()" t-att-disabled="view.busy">Calculate</button><button type="button" t-on-click="() => this.profitPrint()" t-att-disabled="!view.result">Print / Save PDF</button></div>
+        </div>
+        <div t-if="view.busy" class="ep-status" role="status">Calculating estimate…</div>
+        <div t-if="view.error" class="ep-error" role="alert" t-esc="view.error"/>
+        <t t-if="view.result">
+          <div class="ep-kpis"><article t-foreach="view.result.primary" t-as="item" t-key="item.label" t-att-data-tone="item.tone"><span t-esc="item.label"/><strong t-esc="item.value"/><small t-esc="item.detail"/></article></div>
+          <div class="ep-mini"><article t-foreach="view.result.secondary" t-as="item" t-key="item.label" t-att-data-tone="item.tone"><span t-esc="item.label"/><strong t-esc="item.value"/></article></div>
+          <p class="ep-cash-note" t-esc="view.result.cash_note"/><p t-if="view.result.target_note" class="ep-cash-note" t-esc="view.result.target_note"/>
+          <details class="ep-breakdown"><summary>View cost allocation by payer · IDR</summary><div class="exim-table-wrap"><table class="ep-table"><thead><tr><th>Cost component</th><th>Amount</th><th>Paid by</th><th>Behavior</th></tr></thead><tbody><tr t-foreach="view.result.rows" t-as="r" t-key="r.key"><td t-esc="r.label"/><td t-esc="r.amount"/><td t-esc="r.party"/><td t-esc="r.behavior"/></tr></tbody></table></div></details>
+        </t>
+        <p t-elif="!view.busy &amp;&amp; !view.error" class="ep-status">Enter your assumptions or load the fictional example to calculate.</p>
+      </section>
+      <section class="ep-panel ep-apply">
+        <div><span class="ep-kicker">CONTROLLED QUOTATION HANDOFF</span><h2>Save the calculated basis for Finance review</h2><p>Only Sales may apply a draft estimate. Uses the existing Export Cost Sheet; Finance still must validate and approve. No invoice, payment or shipment is posted.</p></div>
+        <label t-if="data.can_apply &amp;&amp; data.quote?.has_sheet" class="ep-check"><input type="checkbox" t-att-checked="view.replace" t-on-change="(e) => view.replace=e.target.checked"/> Replace current cost sheet with this estimate</label>
+        <button type="button" class="ep-primary" t-on-click="() => this.profitApply()" t-att-disabled="!data.can_apply || !data.quote || !data.quote.single || data.quote.pending || !view.result || view.busy || (data.quote.has_sheet &amp;&amp; !view.replace)">Apply to draft quotation</button>
+        <p t-if="!data.can_apply" class="ep-note">Finance can simulate and review the saved calculation. Only Sales can apply changes.</p>
+      </section>
+    </section>
+  </t>
+</templates>

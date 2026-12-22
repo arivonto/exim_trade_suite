@@ -115,3 +115,133 @@ body:has(.o_exim_design_workspace) .modal.o_technical_modal {
   .exim-whatsapp-qr span { text-decoration:underline; }
   @media(max-width:850px) { .exim-mobile-developer { display:block; } }
 }
+
+/* Shared premium navigation: matches the Buyer Portal, retains server-side role menu. */
+.o_exim_design_workspace {
+  grid-template-columns:224px minmax(0,1fr);
+  .exim-sidebar{
+    background:#10283f;color:#d6e4ed;padding:24px 18px 16px;gap:12px;
+    overflow:hidden;min-height:0;
+  }
+  .exim-brand{margin:0 0 10px;gap:10px;flex:none}
+  .exim-brand>img{width:42px;height:42px;border-radius:10px}
+  .exim-brand strong{font-size:22px;line-height:1.08}
+  .exim-brand small{font-size:9px;font-weight:650;letter-spacing:.07em;line-height:1.25;margin-top:4px}
+  .exim-side-label{padding-left:10px;margin:0;color:#a7bdcc;font-size:10px;flex:none;letter-spacing:.1em}
+  .exim-sidebar nav{
+    min-height:0;flex:1 1 auto;display:grid;align-content:start;gap:5px;overflow-y:auto;
+    overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#537388 transparent;padding-right:3px;
+  }
+  .exim-sidebar nav button{
+    display:flex;align-items:center;gap:10px;min-width:0;width:100%;padding:9px 9px;
+    border:1px solid transparent;border-radius:9px;background:transparent;color:#d6e4ed;
+    text-align:left;font-size:13px;line-height:1.35;font-weight:650;
+  }
+  .exim-sidebar nav button>.exim-nav-index{
+    display:grid;place-items:center;width:26px;height:25px;flex:none;
+    background:#1a4256;color:#72d1c6;font-size:11px;font-weight:750;border-radius:5px;
+  }
+  .exim-sidebar nav button>.exim-nav-text{
+    display:block;width:auto;min-width:0;color:inherit;font-size:inherit;overflow-wrap:anywhere;
+  }
+  .exim-sidebar nav button.selected{background:#0d746c;color:#fff;border-color:#2d9e90}
+  .exim-sidebar nav button.selected>.exim-nav-index{background:#ffffff22;color:#e3fff7}
+  .exim-sidebar nav button:hover{background:#17485a;color:#fff;border-color:#345669}
+  .exim-sidebar nav button.selected:hover{background:#0c8278}
+  .exim-sidebar nav button:focus-visible{outline:2px solid #82ddca;outline-offset:-2px}
+  .exim-side-end{margin-top:0;padding:0;border:0;flex:none;display:grid;gap:10px}
+  .exim-side-end .exim-developer-contact{
+    margin:0;padding:11px;background:#15364b;border:1px solid #345669;border-radius:12px;gap:7px;
+  }
+  .exim-side-end .exim-developer-contact strong{font-size:11px;line-height:1.4;color:#edf9fc}
+  .exim-side-end .exim-whatsapp-qr{grid-template-columns:72px minmax(0,1fr);gap:8px}
+  .exim-side-end .exim-whatsapp-qr img{width:72px;height:72px}
+  .exim-side-caption{padding:0 3px;color:#a7bdcc;font-size:10px;line-height:1.45}
+  @media(max-width:850px){
+    grid-template-columns:1fr;
+    .exim-sidebar{padding:8px 10px;gap:0}
+    .exim-sidebar nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:5px;padding:0;max-width:100%;align-items:center}
+    .exim-sidebar nav button{width:auto;min-width:max-content;padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:12px}
+    .exim-sidebar nav button>.exim-nav-index{display:none}
+    .exim-sidebar nav button>.exim-nav-text{white-space:nowrap}
+    .exim-brand,.exim-side-label,.exim-side-end{display:none}
+  }
+  @media(prefers-reduced-motion:no-preference){.exim-sidebar nav button{transition:background-color .15s,border-color .15s}}
+}
+.o_exim_design_workspace .exim-side-end .exim-whatsapp-qr{grid-template-columns:88px minmax(0,1fr)}
+.o_exim_design_workspace .exim-side-end .exim-whatsapp-qr img{width:88px;height:88px}
+
+/* Native Odoo dialogs opened from EXIM: local contrast and palette only.
+   Odoo styles headings independently of their parent, so set the title color explicitly. */
+body:has(.o_exim_design_workspace) .modal.o_technical_modal {
+  .modal-header {
+    background:#10283f;border-bottom:1px solid #294b61;color:#fff;padding:15px 18px;
+    .modal-title,.modal-title * { color:#fff !important;font-weight:750; }
+    .btn-close {filter:invert(1);opacity:.9}
+    .btn-close:hover,.btn-close:focus-visible{opacity:1}
+    .btn-close:focus-visible{outline:2px solid #82ddca;outline-offset:3px;box-shadow:none}
+  }
+  .modal-body{background:#edf3f5;color:#18364a}
+  .o_control_panel{background:white;color:#18364a;border-color:#dbe5eb}
+  .o_searchview{
+    color:#18364a;background:#fff;border:1px solid #adc3ce;border-radius:8px;
+    &:focus-within{border-color:#087e74!important;box-shadow:0 0 0 2px #087e7426!important}
+    .o_searchview_input{color:#18364a}
+    .o_searchview_input::placeholder{color:#61798b;opacity:1}
+  }
+  .o_pager .btn-secondary{background:#eaf2f4;border-color:#d2e1e6;color:#28495b}
+  .o_pager .btn-secondary:hover:not(:disabled){background:#d8efeb;color:#075e58;border-color:#92c9bf}
+  :is(.btn-primary,.btn-fill-primary){background:#087e74;border-color:#087e74;color:#fff}
+  :is(.btn-primary,.btn-fill-primary):hover:not(:disabled){background:#075e58;border-color:#075e58}
+  .o_list_renderer{background:white}
+  .o_list_table{
+    --bs-table-color:#18364a;--bs-table-hover-bg:#eaf6f3;--bs-table-hover-color:#18364a;
+    --bs-table-border-color:#dbe5eb;
+    color:#18364a;border-color:#dbe5eb;
+    thead th{background:#e7eff3;color:#294c60;font-weight:750;padding-block:.65rem;border-color:#d2e0e7}
+    tbody tr.o_data_row td{padding-block:.65rem;border-color:#dbe5eb;color:#18364a}
+    tbody tr.o_data_row:hover td{background:#eff8f5}
+    .form-check-input:checked{background-color:#087e74!important;border-color:#087e74!important}
+    .form-check-input:focus{border-color:#087e74!important;box-shadow:0 0 0 2px #087e7426!important}
+  }
+  .o_list_table:has(th[data-name="hs_code"],th[data-name="idr_per_unit"],td[name="hs_code"],td[name="idr_per_unit"]) {
+    th[data-name="is_fixture"] .text-truncate{white-space:normal!important;text-overflow:clip!important}
+    td[name="name"],td[name="btki_version"]{white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important}
+    td[name="name"] .text-truncate,td[name="btki_version"] .text-truncate{white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important}
+    :is(th[data-name="idr_per_unit"],td[name="idr_per_unit"]){min-width:9.5rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-overflow:clip}
+  }
+  &:has(.o_list_table th[data-name="hs_code"],.o_list_table th[data-name="idr_per_unit"],.o_list_table td[name="hs_code"],.o_list_table td[name="idr_per_unit"]) {
+    @media(min-width:900px){.modal-dialog{max-width:1160px;width:calc(100vw - 48px)}}
+    .o_list_renderer{overflow-x:auto}
+  }
+}
+
+/* The fiscal rate is a precise decimal: make the native fixed-layout column
+   wide enough rather than using ellipsis or altering numerical precision. */
+body:has(.o_exim_design_workspace) .modal.o_technical_modal {
+  .o_list_table th[data-name="idr_per_unit"],
+  .o_list_table td[name="idr_per_unit"] {
+      width:160px!important;min-width:160px!important;max-width:none!important;
+      white-space:nowrap!important;font-variant-numeric:tabular-nums;
+  }
+  .o_list_table td[name="idr_per_unit"] {text-overflow:clip!important}
+  .o_searchview_dropdown_toggler {border-color:#adc3ce!important;color:#28495b}
+  .o_searchview_dropdown_toggler:focus-visible {border-color:#087e74!important;outline:2px solid #087e74;outline-offset:1px}
+}
+
+/* Keep native notification/activity/profile buttons, but remove the Odoo purple
+   palette only when the EXIM workspace is mounted. */
+body:has(.o_exim_design_workspace) .o_main_navbar .o_menu_systray {
+    button.o-dropdown.dropdown-toggle:not(.o_switch_company_menu) {
+        background:#175965!important;color:#effcf9!important;border-color:#295d68!important;
+        &:hover,&[aria-expanded=true],&.show {background:#087e74!important;color:#fff!important}
+        &:focus-visible {outline:2px solid #82ddca;outline-offset:2px}
+    }
+    button.o-dropdown .badge {background:#a5e2c9!important;color:#103c31!important;font-weight:750}
+    button.o_switch_company_menu:hover {background:#17485a!important;color:#fff}
+}
+body:has(.o_exim_design_workspace) .o_main_navbar button.o_mobile_menu_toggle {
+    background:#175965!important;color:#effcf9!important;border-color:#295d68!important;
+    &:hover,&[aria-expanded=true],&.show {background:#087e74!important;color:#fff!important}
+    &:focus-visible {outline:2px solid #82ddca;outline-offset:2px}
+}

@@ -1,0 +1,53 @@
+<odoo>
+  <record id="action_estimate_worksheet" model="ir.actions.report">
+    <field name="name">Simulasi Bea Masuk dan PDRI</field>
+    <field name="model">exim.customs.tariff.estimate</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">exim_customs_tariff.estimate_report</field>
+    <field name="binding_model_id" ref="model_exim_customs_tariff_estimate"/>
+    <field name="binding_type">report</field>
+    <field name="group_ids" eval="[(6,0,[ref('exim_quote_review.group_exim_finance')])]"/>
+    <field name="print_report_name">'Simulasi-Bea-Masuk-PDRI-%s' % (object.name)</field>
+  </record>
+  <template id="estimate_report">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <div class="page" style="font-size:12px;color:#183044">
+          <div style="background:#122638;color:white;padding:15px"><strong>EXIM TRADE SUITE | AIRIV</strong><br/>LEMBAR KERJA INTERNAL / ESTIMASI</div>
+          <h2 style="color:#006b5d;margin-top:14px">Simulasi Bea Masuk dan PDRI</h2>
+          <div t-if="o.fictional" style="background:#fff0cd;padding:8px;color:#825700;font-weight:bold">DATA FIKTIF UNTUK PENGUJIAN - BUKAN TARIF RESMI</div>
+          <p><strong>Referensi:</strong> <span t-field="o.name"/> | <strong>Tanggal simulasi:</strong> <span t-out="o.assessed_on.strftime('%d/%m/%Y')"/></p>
+          <p><strong>Perusahaan:</strong> <span t-field="o.company_id.name"/> | <strong>Pemasok:</strong> <span t-out="o.approved_supplier_name"/></p>
+          <p><strong>Pesanan:</strong> <span t-field="o.purchase_id.name"/> | <strong>Barang:</strong> <span t-out="o.approved_product_name"/> | <strong>Jumlah:</strong> <span t-out="'{:,.2f}'.format(o.quantity)"/> <span t-out="o.approved_uom_name"/></p>
+          <p><strong>HS / BTKI:</strong> <span t-out="o.estimate_hs"/> / <span t-out="o.snapshot.get('btki_version')"/> | <strong>Negara asal:</strong> <span t-field="o.origin_id.name"/></p>
+          <table class="table table-sm table-bordered">
+            <thead style="background:#e8f4f2"><tr><th>Komponen</th><th class="text-end">Nilai / estimasi</th></tr></thead>
+            <tbody>
+              <tr><td>Harga barang</td><td class="text-end"><span t-out="o.currency_id.name + ' ' + '{:,.2f}'.format(o.goods)"/></td></tr>
+              <tr><td>Freight</td><td class="text-end"><span t-out="o.currency_id.name + ' ' + '{:,.2f}'.format(o.freight)"/></td></tr>
+              <tr><td>Asuransi</td><td class="text-end"><span t-out="o.currency_id.name + ' ' + '{:,.2f}'.format(o.insurance)"/></td></tr>
+              <tr><td>Penyesuaian nilai pabean</td><td class="text-end"><span t-out="o.currency_id.name + ' ' + '{:,.2f}'.format(o.customs_adjustment)"/></td></tr>
+              <tr><td>NDPBM tercatat (IDR / <span t-field="o.currency_id.name"/>)</td><td class="text-end"><span t-out="'{:,.4f}'.format(o.snapshot.get('ndpbm',0))"/></td></tr>
+              <tr><td>Nilai pabean CIF (IDR)</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.cif_idr)"/></td></tr>
+              <tr><td>Bea masuk</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.duty_idr)"/></td></tr>
+              <tr><td>Bea tambahan / cukai</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.additional_duty)"/> / <span t-out="'IDR ' + '{:,.2f}'.format(o.excise)"/></td></tr>
+              <tr><td>Nilai impor sebagai referensi</td><td class="text-end">IDR <span t-out="'{:,.2f}'.format(o.snapshot.get('import_value',0))"/></td></tr>
+              <tr><td>PPN impor <t t-if="o.snapshot.get('basis_factors',{}).get('vat',{}).get('mode') == 'eleven_twelfths'">(DPP 11/12)</t> - DPP IDR <span t-out="'{:,.2f}'.format(o.snapshot.get('bases',{}).get('vat',0))"/> x <span t-out="'{:g}'.format(o.tariff_id.vat_rate)"/>%</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.ppn_idr)"/></td></tr>
+              <tr><td>PPnBM - DPP IDR <span t-out="'{:,.2f}'.format(o.snapshot.get('bases',{}).get('luxury',0))"/> x <span t-out="'{:g}'.format(o.tariff_id.luxury_rate)"/>%</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.ppnbm_idr)"/></td></tr>
+              <tr><td>PPh Pasal 22 impor - DPP IDR <span t-out="'{:,.2f}'.format(o.snapshot.get('bases',{}).get('withholding',0))"/> x <span t-out="'{:g}'.format(o.tariff_id.withholding_rate)"/>%</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.pph22_idr)"/></td></tr>
+              <tr><td>Biaya tambahan landed cost</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.other_landed)"/></td></tr>
+              <tr><td>Estimasi total kebutuhan kas</td><td class="text-end"><strong t-out="'IDR ' + '{:,.2f}'.format(o.cash_idr)"/></td></tr>
+              <tr><td>Estimasi pajak dapat dipulihkan (input reviewer)</td><td class="text-end"><span t-out="'IDR ' + '{:,.2f}'.format(o.recoverable_idr)"/></td></tr>
+              <tr><td>Estimasi biaya neto manajemen (bukan jurnal persediaan)</td><td class="text-end"><strong t-out="'IDR ' + '{:,.2f}'.format(o.landed_idr)"/></td></tr>
+              <tr><td>Estimasi biaya neto / unit</td><td class="text-end"><strong t-out="'IDR ' + '{:,.2f}'.format(o.unit_idr)"/></td></tr>
+            </tbody>
+          </table>
+          <p><strong>Dasar tarif:</strong> <span t-out="o.snapshot.get('rule_reference')"/> | <span t-out="o.snapshot.get('rule_url')"/><br/>
+          <strong>Referensi NDPBM:</strong> <span t-out="o.snapshot.get('fx_reference')"/> | <span t-out="o.snapshot.get('fx_url')"/><br/>
+          <strong>Ditinjau internal oleh:</strong> <span t-field="o.approved_by.name"/> pada <span t-out="o.approved_at.strftime('%d/%m/%Y %H:%M UTC')"/></p>
+          <p style="border:1px solid #c5d6d9;padding:8px">Lembar simulasi pendukung internal, bukan PIB, bukti pembayaran, penetapan tarif resmi, formulir Coretax, atau bukti pengkreditan pajak. Verifikasi klasifikasi, asal barang, nilai pabean, tarif, kurs yang berlaku, dan perlakuan akuntansi dengan dokumen resmi terkait. Tidak membuat jurnal atau mengirim deklarasi otomatis.</p>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

@@ -1,12 +1,14 @@
 <!-- Generated from the Pack README. Edit README.md, then rebuild. -->
 <section class="container py-4" style="max-width:1040px;color:#18283b;line-height:1.6;">
 <h1 style="font-weight:800;letter-spacing:-.02em;margin-bottom:12px;">EXIM Trade Suite Pack</h1>
-<p><strong>Know your margin before you approve the deal.</strong></p>
+<p><strong>Know your profit before you commit to the deal.</strong></p>
+<p>Know your margin before you approve the deal.</p>
 <p>Run Indonesian export and import operations in one role-based workspace on <strong>self-hosted Odoo 20 Community</strong>. By AIRIV.</p>
-<p><img src="banner.png" alt="EXIM Trade Suite cover showing a real Export Margin Report with fictional demo figures" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="banner.png" alt="EXIM Trade Suite cover showing the actual Export Costing and Profitability workspace with fictional QA figures" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Why EXIM</h2>
 <ul>
 <li><strong>See who acts next.</strong> Sales, Finance, Operations and Purchasing each see the work they own without rebuilding the process outside Odoo.</li>
+<li><strong>Plan profit and working capital before approval.</strong> Model IDR-first export costs, buyer/supplier deposits, offer price and break-even before attaching the draft cost basis to a quotation.</li>
 <li><strong>Know which margin is verified.</strong> Compare quoted and actual export contribution, and trace the landed cost of stock sold on the import side.</li>
 <li><strong>Keep review separate from execution.</strong> Approve quotations before handoff and validate CSV files before creating drafts. Drafts are not sent or confirmed by the import.</li>
 </ul>
@@ -20,12 +22,60 @@
 </thead>
 <tbody>
 <tr>
-<td>Buyer inquiry → costing and quotation → Finance approval → shipment → invoice and payment</td>
-<td>Supplier RFQ → purchase order → receipt → vendor bill → landed-cost and resale-margin review</td>
+<td>Buyer inquiry then costing and quotation then Finance approval then shipment then invoice and payment</td>
+<td>Supplier RFQ then purchase order then receipt then vendor bill then landed-cost and resale-margin review</td>
 </tr>
 </tbody>
 </table>
 <p>EXIM works with native Odoo sales, purchases, inventory and accounting. Buyer Portal and document sharing require explicit configuration.</p>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Export Costing &amp; Profitability</h2>
+<p>Sales creates an IDR-first what-if estimate before a binding offer; assigned Finance independently reviews the saved cost basis. Enter a buyer price in USD or IDR, dated recorded/manual FX, quantities, origin costs, a sourced freight quotation or freight-rate basis, insurance, reviewed tax/duty assumptions, and payments. Select one of nine supported Incoterms. The calculator separately shows projected contribution, cash exposure, target offer and break-even.</p>
+<table class="table table-bordered" style="width:100%;">
+<thead>
+<tr>
+<th>Fictional CIF example</th>
+<th style="text-align:right">Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantity × buyer price</td>
+<td style="text-align:right">1,000 kg × USD 4.50</td>
+</tr>
+<tr>
+<td>Assumed FX</td>
+<td style="text-align:right">IDR 16,000 / USD</td>
+</tr>
+<tr>
+<td>Contract revenue</td>
+<td style="text-align:right">IDR 72,000,000</td>
+</tr>
+<tr>
+<td>Seller costs</td>
+<td style="text-align:right">IDR 49,760,000</td>
+</tr>
+<tr>
+<td>Modeled profit / margin</td>
+<td style="text-align:right">IDR 22,240,000 / 30.89%</td>
+</tr>
+<tr>
+<td>Target offer / kg at 20% target margin</td>
+<td style="text-align:right">USD 3.8837</td>
+</tr>
+<tr>
+<td>Supplier and buyer advances</td>
+<td style="text-align:right">IDR 21,250,000 / IDR 21,600,000</td>
+</tr>
+<tr>
+<td>Required advance incl. buffer / net cash exposure</td>
+<td style="text-align:right">IDR 23,375,000 / IDR 1,775,000</td>
+</tr>
+</tbody>
+</table>
+<p>For a separate DDP scenario, the reviewed destination import-duty assessment base and VAT/GST assessment base are mandatory when the corresponding rate is nonzero. Only nonrecoverable tax costs should be included in the profit model. The target price holds entered duty bases and non-revenue-linked charges constant; break-even assumes entered non-fixed costs scale linearly. Recalculate stepwise container costs and changed assessment bases. This is a planning estimate, not a statutory clearance/tax return or realized financial statement.</p>
+<p><img src="export_profitability_screenshot.png" alt="Actual R3 DDP example showing margin and cash exposure" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="profitability_mobile_screenshot.png" alt="Actual R3 mobile CIF summary with fictional values" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p>Print or save an estimate to PDF. Sales may apply the estimate to an accessible single-line draft quotation after native quantity, unit, currency, trade term, untaxed total and evidence match. Finance may calculate and review but cannot apply or bypass the existing independent approval. Buyer, Purchasing and Operations cannot alter the estimate. No invoices, shipments or payments are posted by the calculator.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Worked example: who pays the duty?</h2>
 <p>On a fictional USD 25,000 export quote, changing who pays USD 1,250 in duty does not change the shipment's landed cost. It does change how much the seller keeps before other costs.</p>
 <table class="table table-bordered" style="width:100%;">
@@ -61,13 +111,13 @@
 </table>
 <p>The change cuts quoted contribution by USD 1,250 and sends an already approved quote back for Finance review. The figures come from a fictional QA case. The Finance screenshot below is a separate live product capture showing how EXIM compares quoted and actual contribution.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Five-minute demo walkthrough</h2>
-<p>Use the three demo logins displayed on the demo sign-in screen. Start in <strong>Export Desk</strong> with each role. The shared preview has fictional cases already staged at different points, so you can see each handoff without editing someone else's work.</p>
+<p>Use the role logins displayed on the demo sign-in screen. Five roles are available: Sales, Finance, Operations, Purchasing and Buyer (read-only). Start in <strong>Export Desk</strong> with each internal role; Buyer opens the dedicated read-only portal. The shared preview has fictional cases already staged at different points, so you can see each handoff without editing someone else's work.</p>
 <ol>
 <li><strong>Sales:</strong> Open <strong>Buyer Inquiries</strong> and read a fictional buyer request. In <strong>Quotations</strong>, open a draft and check the costing and next action. When Sales requests approval on a configured instance, Finance takes over.</li>
 <li><strong>Finance:</strong> Open <strong>Finance Review</strong> and look for the pending example. Compare seller cost and quoted margin before approval. After approval, Sales confirms the quotation and the shipment becomes Operations work.</li>
 <li><strong>Operations:</strong> Open <strong>Shipments</strong> and inspect the booked example. Check where dispatch and delivery are tracked. Return to Finance and open <strong>Invoice &amp; Payment</strong> to see the final handoff.</li>
 </ol>
-<p>Preview records may have moved since another visitor last used them. If a queue is empty, use the real screenshots below. This preview covers the core workflow; it is not a full copy of the downloadable Pack.</p>
+<p>Preview records may have moved since another visitor last used them. If a queue is empty, use the real screenshots below. The public preview is an earlier build and is not the exact downloadable Pack; the corrected costing examples and rules are shown in the R3 QA captures.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">What is included and what is not</h2>
 <ul>
 <li><strong>Deployment:</strong> Self-hosted Odoo 20 Community. Odoo Online is not supported by this package.</li>
@@ -81,8 +131,10 @@
 <li>Install <strong>EXIM Trade Suite Pack</strong>. Odoo installs its dependencies automatically.</li>
 <li>In a test database, set up company, currencies, journals, inventory and role assignments. Run one export and one import workflow before going live.</li>
 </ol>
+<h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Existing installations: upgrade all EXIM add-ons together</h2>
+<p><strong>Back up the database and filestore first.</strong> Replace the complete set of EXIM add-on directories while Odoo is stopped; do not update only the Pack from the previous release. Upgrade the previously installed EXIM modules together with the Pack using the Odoo CLI on a cloned database. The module dependencies install the new add-ons. Confirm all 26 EXIM modules are installed and test one export and import workflow before moving to production. Upgrading only the Pack from 20.0.0.1.13 failed in QA because an older dependency needed a database schema update; upgrading its entire installed EXIM set succeeded. The repository appendix includes the verified upgrade command.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">See it work</h2>
-<p>Every screen below is an actual Odoo capture with fictional demo or QA data. The cover uses a crop of the real Export Margin Report. The interactive demo shows the core workflow; the Data Transfer screen is from the QA package.</p>
+<p>Every screen below is an actual Odoo capture with fictional demo or QA data. The cover uses a crop of the corrected Export Costing &amp; Profitability summary. Some screenshots are cropped to focus on the relevant workspace; the displayed data is unchanged.</p>
 <h3 style="font-weight:700;margin-top:22px;">Sales: see the next action</h3>
 <p>The Export Desk brings inquiry, quotation and approval work into one queue, with an owner and next step for each case.</p>
 <p><img src="export_desk_screenshot.png" alt="Sales Export Desk work queue showing current stage, owner and next action" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
@@ -101,9 +153,38 @@
 <h3 style="font-weight:700;margin-top:22px;">Data Transfer: validate a file before creating drafts</h3>
 <p>CSV import supports draft buyer inquiries and supplier RFQs. Operational exports follow role and active company. No import approves, posts or sends a transaction.</p>
 <p><img src="data_transfer_screenshot.png" alt="Purchasing Data Transfer workspace with CSV templates and draft import controls" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Finance: review credit exposure before confirming orders</h3>
+<p>Credit Control shows the assigned Finance reviewer a company-currency buyer limit, posted receivables, overdue aging and uninvoiced confirmed orders. Optional overdue holds and configured credit limits are checked again at order confirmation and credit-increasing order amendments. Invoice allocation and quantity discrepancies are checked conservatively; recorded currency rates only. No automatic lending, debt collection, credit bureau or regulatory integration.</p>
+<p><img src="credit_control_screenshot.png" alt="Credit Control, actual fictional demo screenshot" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<h3 style="font-weight:700;margin-top:22px;">Finance: manage letters of credit and domestic SKBDN</h3>
+<p>Trade Finance keeps import and export documentary credits linked to native purchase or sales orders. The assigned Finance reviewer records internal approval, bank-issued reference and dates, document evidence and review, partial drawings, amendments and dated bank charges. The workspace shows face value, utilized and available amount and approaching expiry; individual instruments retain their own currencies. The native invoice or bill links help Finance reconcile without posting duplicate journal entries or making an additional automatic margin deduction.</p>
+<p><img src="trade_finance_screenshot.png" alt="Trade Finance export LC file with partial utilization (fictional QA data)" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="trade_finance_fees_screenshot.png" alt="Trade documentary checklist, partial drawing and bank fee in IDR" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="import_lc_screenshot.png" alt="Import LC file linked to native purchase order" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p>A worked fictional example: an LC for USD 10,000 with a confirmed USD 4,000 drawing has USD 6,000 unutilized. A separate USD 125 bank fee at an Odoo-recorded rate of IDR 16,000 per USD represents IDR 2,000,000. This charge does not reduce the LC face value and must not be counted twice in margin reporting. Where a posted bank bill is linked, the eligible expense-only bill cap includes tax.</p>
+<p>This is an internal register, not a bank interface, SWIFT service, automatic payment or certified UCP 600 / SKBDN compliance engine. Bank-issued terms, document acceptance, settlement and accounting treatment must be confirmed against the actual bank documents and native accounting records.</p>
+<h3 style="font-weight:700;margin-top:22px;">Finance and Purchasing: estimate Indonesian customs and tariff exposure</h3>
+<p>The Customs &amp; Tariff workspace uses approved, effective-dated BTKI classification and NDPBM reference records with source provenance, a documented origin for preferential treatment, and an immutable reviewed estimate. Customs CIF and import duties are calculated in IDR from the reviewed transaction inputs; separate PPN, PPnBM and PPh 22 parameters keep cash requirements distinct from potentially recoverable taxes and management landed-cost estimates. A like-for-like comparison of approved supplier cases shows estimated cost per unit. Where native validated landed valuation can be attributed unambiguously, Finance sees the variance; otherwise the actual stays pending.</p>
+<p><img src="customs_tariff_screenshot.png" alt="Actual G13 customs estimate with fictional reviewed tariff and FX assumptions" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p>Fictional standard ad valorem scenario: CIF USD 10,000 × IDR 16,000 = IDR 160,000,000; illustrative duty at 5% = IDR 8,000,000. A reviewer-selected exact 11/12 VAT basis yields IDR 154,000,000 × fictional 12% = IDR 18,480,000; fictional PPh 22 at 2% of import value = IDR 3,360,000. Gross cash IDR 189,840,000; subtracting the explicitly recoverable IDR 21,840,000 gives IDR 168,000,000 management net estimate. This is not a statutory-rate recommendation.</p>
+<p>The Indonesian-language worksheet is a supporting simulation, not a PIB, tax payment form, approved tariff ruling or automatic filing. No official rate database, automatic tariff feed or statutory tax entitlement is implied. The user must supply and review current legal parameters, evidence and effective fiscal rate. Unsupported special regimes, specific duties and unclear accounting allocation require human review.</p>
+<h3 style="font-weight:700;margin-top:22px;">Operations and Finance: plan and review advanced freight</h3>
+<p>Advanced Freight extends the existing Freight Desk to sea FCL/LCL/bulk, air and road. Record sourced locations, route legs and timestamps, vessel/voyage references and cargo measurements. Container check digits are validated for format, not ownership; configured container CBM/payload and nominal TEU help capacity planning. Air uses the greater of actual gross weight and the documented volumetric basis. Calendar free-time estimates use recorded events and configured rates. Choose either the linked Freight Desk cost source or separately recorded freight charges to avoid counting both. Assigned Finance reviews documented estimate-versus-actual cost and the completed native transfer.</p>
+<p><img src="advanced_freight_screenshot.png" alt="Actual G14 FCL freight review with fictional carrier and container data" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="advanced_air_screenshot.png" alt="Actual air freight chargeable-weight comparison" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p>In a fictional example, 6 CBM / 3,000 kg sea cargo, USD 1,300 estimate versus USD 1,700 recorded actual cost produces USD 400 variance. A separate USD 400 configured free-time estimate is not added a second time. For 2 CBM air cargo with gross 200 kg, a documented divisor of 6,000 cm³/kg produces 333.33 chargeable kg and a USD 2,000 quote at USD 6/kg.</p>
+<p>This add-on is an internal trader workflow, not a licensed forwarder/broker service, automatic carrier booking, live marine tracking or billing integration. Reviewed shipment dates can be shown to an explicitly authorized buyer through the existing Buyer Portal; no public container or B/L search or internal cost disclosure. The source-attributed location registry is user-maintained, not a bundled official UN/LOCODE database.</p>
+<h3 style="font-weight:700;margin-top:22px;">Operations and assigned Finance: use the Trade Control Tower</h3>
+<p>A role-scoped situation board connects native stock quantities, transfer schedules, shipment documents and operator-recorded freight milestones. Operations sees inbound and outbound receipts/deliveries, overdue transfer and evidence alerts, freight stages, available stock by warehouse, and the native shipment queue. Assigned Finance sees its quotation and freight reviews and relevant order bottlenecks, without broader stock or Operations evidence access. The source links drill into existing authorized records.</p>
+<p><img src="control_tower_screenshot.png" alt="Actual Control Tower workspace with fictional QA stock and shipment records" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p><img src="control_tower_finance_screenshot.png" alt="Actual assigned-Finance Control Tower with review queues" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
+<p>Choose a warehouse, inbound or outbound direction and scheduled date range; search stock by product or SKU. Refresh explicitly or enable the optional 45-second refresh while the tab is visible. Motion can be switched off; status colors and text convey the same information. The recorded Odoo database snapshot is not live marine or GPS tracking. Quantities are never aggregated across different products or units. Bounded detail scans and unavailable data are labeled. No external tracking subscriptions, auto-notifications or new permissions.</p>
+<h3 style="font-weight:700;margin-top:22px;">Buyer: private shared order tracking</h3>
+<p>The read-only Buyer Portal shows only explicitly shared orders, recorded shipment status and reviewed PDFs. Customers have an independent scope and cannot see internal costs. Sharing and public support contacts must be configured explicitly; revocation blocks the released access.</p>
+<p><img src="buyer_portal_screenshot.png" alt="Actual Buyer Portal overview with one fictional shared order" class="img-fluid rounded border" style="display:block;width:100%;height:auto;max-width:100%;" /></p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Dependencies</h2>
-<p><strong>Bundled EXIM add-ons.</strong> This ZIP contains the Pack and <strong>19 supporting EXIM add-ons</strong>. The Pack declares <strong>13 direct EXIM dependencies</strong>; Odoo resolves the rest through them. Keep the included folders together and install only <strong>EXIM Trade Suite Pack</strong> from Apps.</p>
-<p><strong>Standard Odoo 20 Community modules.</strong> The bundle uses Accounting (<code>account</code>), Discuss (<code>mail</code>), Purchase–Inventory (<code>purchase_stock</code>), CRM–Sales (<code>sale_crm</code>), Sales (<code>sale_management</code>), Sales–Inventory (<code>sale_stock</code>), Landed Costs (<code>stock_landed_costs</code>) and the Web client (<code>web</code>). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.</p>
+<p><strong>Bundled EXIM add-ons.</strong> This ZIP contains the Pack and <strong>25 supporting EXIM add-ons</strong>. The Pack declares <strong>19 direct EXIM dependencies</strong>; Odoo resolves the rest through them. Keep the included folders together and install only <strong>EXIM Trade Suite Pack</strong> from Apps.</p>
+<p><strong>Standard Odoo 20 Community modules.</strong> The bundle uses Accounting (<code>account</code>), Discuss (<code>mail</code>), Portal (<code>portal</code>), Inventory (<code>stock</code>), Purchase–Inventory (<code>purchase_stock</code>), CRM–Sales (<code>sale_crm</code>), Sales (<code>sale_management</code>), Sales–Inventory (<code>sale_stock</code>), Landed Costs (<code>stock_landed_costs</code>) and the Web client (<code>web</code>). Odoo resolves their built-in dependencies as needed. Use a standard Community server with these modules available on its add-ons path. No Enterprise subscription, separate marketplace dependency or extra Python package is required to install EXIM.</p>
 <h2 style="color:#006b5d;font-weight:750;margin-top:42px;padding-top:16px;border-top:1px solid #d8e4ed;">Technical specifications</h2>
 <table class="table table-bordered" style="width:100%;">
 <thead>
@@ -123,7 +204,7 @@
 </tr>
 <tr>
 <td>Pack version</td>
-<td><code>20.0.0.1.13</code></td>
+<td><code>20.0.0.1.20</code></td>
 </tr>
 <tr>
 <td>Publisher / licence</td>

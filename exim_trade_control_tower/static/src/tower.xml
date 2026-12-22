@@ -1,0 +1,204 @@
+<templates xml:space="preserve">
+  <t t-name="exim_trade_control_tower.Pane" t-inherit="exim_workspace_ui.Workspace" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('o_exim_design_workspace')]" position="attributes">
+      <attribute name="t-att-class">this.state.data?.tower ? 'etct-workspace' : ''</attribute>
+    </xpath>
+    <xpath expr="//div[hasclass('exim-title')]" position="attributes">
+      <attribute name="t-if">!this.state.data.tower</attribute>
+    </xpath>
+    <xpath expr="//div[hasclass('exim-title')]" position="after">
+      <t t-if="this.state.data.tower" t-call="exim_trade_control_tower.Dashboard"/>
+    </xpath>
+  </t>
+
+  <t t-name="exim_trade_control_tower.Dashboard">
+    <t t-set="dashboard" t-value="this.state.data.tower"/>
+    <t t-set="view" t-value="this.towerView"/>
+    <section class="etct" aria-label="Trade Control Tower" t-att-aria-busy="view.busy" t-att-data-motion="this.towerMotionEnabled() ? 'on' : 'off'">
+      <header class="etct-hero">
+        <div>
+          <small>EXIM · SITUATION CONTROL CENTER</small>
+          <h1>Trade Control Tower</h1>
+          <p>Monitor goods, products, documents and shipments. Resolve exceptions at the source.</p>
+        </div>
+        <div class="etct-timestamp">
+          <strong><i aria-hidden="true"/> Database snapshot</strong>
+          <span t-esc="dashboard.company"/>
+          <time t-att-datetime="dashboard.updated.replace(' ', 'T') + 'Z'">Last updated <t t-esc="dashboard.updated"/> UTC</time>
+        </div>
+      </header>
+      <form class="etct-filters" aria-label="Control Tower filters" t-on-submit.prevent="() => this.towerRefresh()">
+        <label t-if="dashboard.ops">Warehouse
+          <select aria-label="Warehouse" t-att-disabled="view.busy" t-on-change="(e) => this.towerSet('warehouse', e.target.value)">
+            <option value="" t-att-selected="!view.warehouse">All accessible warehouses</option>
+            <option t-foreach="dashboard.warehouses" t-as="w" t-key="w.id" t-att-value="('' + w.id)" t-att-selected="view.warehouse === ('' + w.id)" t-esc="w.name"/>
+          </select>
+        </label>
+        <label>Direction
+          <select aria-label="Direction" t-att-disabled="view.busy" t-on-change="(e) => this.towerSet('direction', e.target.value)">
+            <option value="all" t-att-selected="view.direction === 'all'">All directions</option>
+            <option value="incoming" t-att-selected="view.direction === 'incoming'">Inbound</option>
+            <option value="outgoing" t-att-selected="view.direction === 'outgoing'">Outbound</option>
+          </select>
+        </label>
+        <label>From date<input type="date" t-att-value="view.start" t-on-input="(e) => this.towerSet('start', e.target.value)" t-att-disabled="view.busy" aria-label="From date"/></label>
+        <label>Through date<input type="date" t-att-value="view.end" t-on-input="(e) => this.towerSet('end', e.target.value)" t-att-disabled="view.busy" aria-label="Through date"/></label>
+        <label t-if="dashboard.ops">Stock product
+          <input type="search" t-att-value="view.product" t-on-input="(e) => this.towerSet('product', e.target.value)" maxlength="80" placeholder="Product or SKU" t-att-disabled="view.busy" aria-label="Stock product"/>
+        </label>
+        <div class="etct-controls">
+          <button class="etct-refresh" type="submit" t-att-disabled="view.busy"><span aria-hidden="true">↻</span> <t t-esc="view.busy ? 'Updating…' : 'Refresh Data'"/></button>
+          <label class="etct-auto"><input type="checkbox" t-att-checked="view.auto" t-on-change="(e) => this.towerSet('auto', e.target.checked)" aria-label="Auto-refresh every 45s"/> Auto · 45s</label>
+          <button class="etct-motion-toggle" type="button" t-att-aria-pressed="this.towerMotionEnabled() ? 'true' : 'false'" t-att-title="view.motionOverride === null and view.reduced ? 'System default: reduced motion. Click to enable dashboard animations.' : (this.towerMotionEnabled() ? 'Disable dashboard animations' : 'Enable dashboard animations')"
+                  t-on-click="() => this.towerToggleMotion()"><t t-esc="this.towerMotionEnabled() ? 'Motion On' : 'Motion Off'"/></button>
+        </div>
+      </form>
+      <div t-if="view.error" class="etct-error" role="alert" t-esc="view.error"/>
+
+      <t t-set="metrics" t-value="this._towerValues(dashboard)"/>
+      <div class="etct-kpis">
+        <t t-if="dashboard.transfers">
+          <t t-set="label" t-value="'Open inbound receipts'"/><t t-set="caption" t-value="'Receipts pending'"/><t t-set="kpi" t-value="'inbound'"/><t t-set="tone" t-value="'normal'"/><t t-call="exim_trade_control_tower.KPI"/>
+          <t t-set="label" t-value="'Open outbound deliveries'"/><t t-set="caption" t-value="'Deliveries pending'"/><t t-set="kpi" t-value="'outbound'"/><t t-call="exim_trade_control_tower.KPI"/>
+          <t t-set="label" t-value="'Overdue transfers'"/><t t-set="caption" t-value="'Schedule passed'"/><t t-set="kpi" t-value="'transfersLate'"/><t t-set="tone" t-value="'critical'"/><t t-call="exim_trade_control_tower.KPI"/>
+        </t>
+        <t t-if="dashboard.documents">
+          <t t-set="label" t-value="'Overdue required documents'"/><t t-set="caption" t-value="'Required evidence'"/><t t-set="kpi" t-value="'documentsLate'"/><t t-set="tone" t-value="'critical'"/><t t-call="exim_trade_control_tower.KPI"/>
+        </t>
+        <t t-if="dashboard.freight">
+          <t t-set="label" t-value="'Late routing legs'"/><t t-set="caption" t-value="dashboard.freight.truncated ? 'First 500 freight files' : 'Recorded ETA variance'"/><t t-set="kpi" t-value="'routingLate'"/><t t-set="tone" t-value="'warning'"/><t t-call="exim_trade_control_tower.KPI"/>
+        </t>
+        <t t-if="dashboard.transfers">
+          <t t-set="label" t-value="'Completed transfers'"/><t t-set="caption" t-value="'Native transfers'"/><t t-set="kpi" t-value="'complete'"/><t t-set="tone" t-value="'normal'"/><t t-call="exim_trade_control_tower.KPI"/>
+        </t>
+        <t t-if="dashboard.orders.quotes !== undefined">
+          <t t-set="label" t-value="'Buyer quotes awaiting review'"/><t t-set="caption" t-value="'Assigned Finance queue'"/><t t-set="kpi" t-value="'quotes'"/><t t-set="tone" t-value="'normal'"/><t t-call="exim_trade_control_tower.KPI"/>
+        </t>
+      </div>
+
+      <div class="etct-grid" t-att-data-version="view.version">
+        <section class="etct-panel etct-priority">
+          <div class="etct-panel-heading"><div><small>01 / EXCEPTION TRIAGE</small><h2>Priority alerts</h2></div>
+            <label><span class="visually-hidden">Alert priority</span>
+              <select aria-label="Alert priority" t-on-change="(e) => this.towerSet('section', e.target.value)">
+                <option value="all" t-att-selected="view.section === 'all'">All priorities</option>
+                <option value="critical" t-att-selected="view.section === 'critical'">Critical only</option>
+                <option value="warning" t-att-selected="view.section === 'warning'">Warnings only</option>
+              </select>
+            </label>
+          </div>
+          <t t-set="rows" t-value="this.towerAlerts(dashboard)"/>
+          <t t-set="emptyText" t-value="'No matching alerts. Unknown inputs are not counted as overdue.'"/>
+          <div class="etct-scroll etct-alert-scroll" t-att-tabindex="rows.length > 4 ? 0 : undefined" aria-label="Priority alert results">
+            <t t-call="exim_trade_control_tower.Rows"/>
+          </div>
+          <small class="etct-footnote"><t t-esc="rows.length"/> listed<t t-if="rows.length > 4"> · Scroll for more</t>. Select a reference to inspect the original authorized record.<t t-if="dashboard.more_alerts"> Limited to 18 alerts; narrow filters for other work.</t></small>
+        </section>
+
+        <section class="etct-panel" t-if="dashboard.freight">
+          <div class="etct-panel-heading"><div><small>02 / MOVEMENT STATUS</small><h2>Freight milestones</h2></div><span class="etct-caption">Recorded cases</span></div>
+          <div class="etct-bars" aria-label="Freight file count by recorded stage">
+            <div t-foreach="dashboard.freight.stages" t-as="stage" t-key="stage.label" class="etct-bar">
+              <span t-esc="stage.label"/><div class="etct-track" aria-hidden="true"><i t-att-class="stage.label === 'Finance Review' ? 'etct-stage-await' : ''" t-att-style="'--etct-fill:' + this.towerPercent(stage, dashboard.freight.stages) + '%'"/></div><strong t-esc="stage.amount"/>
+            </div>
+          </div>
+          <div class="etct-timeline" aria-label="Filter recorded freight timeline">
+            <button type="button" t-foreach="dashboard.freight.stages" t-as="stage" t-key="stage.label"
+                    t-att-aria-pressed="view.stage === stage.label ? 'true' : 'false'" t-att-data-active="view.stage === stage.label ? 'true' : 'false'"
+                    t-on-click="() => this.towerChooseStage(stage.label)"><i aria-hidden="true"/><span t-esc="stage.label"/></button>
+          </div>
+          <t t-set="rows" t-value="this.towerFreightRows(dashboard)"/>
+          <t t-set="emptyText" t-value="view.stage ? 'No visible freight cases at this stage.' : 'No freight files in this scope.'"/>
+          <div class="etct-scroll etct-freight-scroll" t-att-tabindex="rows.length > 2 ? 0 : undefined" aria-label="Freight case references">
+            <t t-call="exim_trade_control_tower.Rows"/>
+          </div>
+          <small class="etct-footnote"><t t-if="rows.length > 2">Scroll for more cases. </t>Operator-recorded milestones, not live carrier or GPS tracking. Open a file for its route timeline.</small>
+        </section>
+
+        <section class="etct-panel" t-if="dashboard.ops">
+          <div class="etct-panel-heading"><div><small>03 / STOCK POSITION</small><h2>Goods by warehouse</h2></div><span class="etct-caption">Current stock snapshot</span></div>
+          <p t-if="dashboard.stock.status === 'unavailable'" class="etct-empty">Stock quantities unavailable for this role.</p>
+          <p t-elif="dashboard.stock.status === 'choose_warehouse'" class="etct-empty">Select a warehouse and refresh to see stock. Quantities are never summed across different products or units.</p>
+          <t t-else="">
+            <div t-if="dashboard.stock.rows.length" class="etct-table">
+              <table><thead><tr><th scope="col">Product / SKU</th><th scope="col">UoM</th><th scope="col">On hand</th><th scope="col">Reserved</th><th scope="col">Free</th></tr></thead>
+                <tbody><tr t-foreach="dashboard.stock.rows" t-as="r" t-key="r.id">
+                  <td><button type="button" class="etct-source" t-att-disabled="view.busy" t-on-click="() => this.towerOpen('stock', r.id)" t-esc="r.ref"/></td>
+                  <td t-esc="r.uom"/><td t-esc="this.towerNumber(r.on_hand)"/><td t-esc="this.towerNumber(r.reserved)"/>
+                  <td t-att-class="r.negative ? 'etct-negative' : ''" t-esc="this.towerNumber(r.free)"/>
+                </tr></tbody></table>
+            </div>
+            <p t-else="" class="etct-empty">No matching nonzero stock or reservations.</p>
+            <small t-if="dashboard.stock.truncated" class="etct-footnote">First 18 product rows; use product search to narrow the results.</small>
+            <small class="etct-footnote"><t t-esc="dashboard.stock.warehouse_name"/> · Free = on hand minus reserved. No totals across unlike units.</small>
+          </t>
+        </section>
+
+        <section class="etct-panel" t-if="dashboard.documents">
+          <div class="etct-panel-heading">
+            <div><small>04 / EVIDENCE READINESS</small><h2>Document control</h2></div>
+            <button class="etct-quiet" type="button" t-on-click="() => this.go('td_list')">Trade Documents <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="etct-mini">
+            <span><b t-esc="dashboard.documents.reviewed"/> Reviewed versions</span>
+            <span class="etct-mini-critical"><b t-esc="dashboard.documents.missing"/> Required files missing</span>
+            <span class="etct-mini-warning"><b t-esc="dashboard.documents.pending"/> Awaiting review</span>
+            <span><b t-esc="dashboard.documents.not_started"/> Checklists not started</span>
+          </div>
+          <t t-set="rows" t-value="this.towerDocs(dashboard)"/>
+          <t t-if="rows.length" t-call="exim_trade_control_tower.Rows"/>
+          <small class="etct-footnote"><t t-esc="dashboard.documents.sample"/> accessible outbound transfers assessed<t t-if="dashboard.documents.truncated"> (first 500)</t>. Missing due dates are not counted as overdue.</small>
+        </section>
+
+        <section class="etct-panel etct-span" t-if="dashboard.ops">
+          <div class="etct-panel-heading"><div><small>05 / NATIVE TRANSFERS</small><h2>Shipment situation board</h2></div><span class="etct-caption">Open shipments · earliest scheduled first</span></div>
+          <div class="etct-table etct-shipment-table" t-if="dashboard.transfer_rows.length">
+            <table><thead><tr>
+              <th scope="col">Transfer reference</th><th scope="col">Direction</th><th scope="col">Source order</th>
+              <th scope="col">Scheduled date (UTC)</th><th scope="col">Current status</th><th scope="col">Next action</th>
+            </tr></thead><tbody>
+              <tr t-foreach="dashboard.transfer_rows" t-as="r" t-key="r.id" t-att-data-tone="r.tone">
+                <td class="etct-ref" t-esc="r.ref"/><td t-esc="r.category"/><td t-esc="r.note || '—'"/>
+                <td t-esc="r.when || '—'"/><td><span class="etct-tag" t-esc="r.status"/></td>
+                <td><button type="button" class="etct-source" t-att-aria-label="'Open ' + r.ref" t-att-disabled="view.busy" t-on-click="() => this.towerOpen(r.target, r.id)">Open <span aria-hidden="true">→</span></button></td>
+              </tr>
+            </tbody></table>
+          </div>
+          <p t-else="" class="etct-empty" t-esc="dashboard.transfers ? 'No open native transfers in this scope.' : 'Transfers are unavailable for this role.'"/>
+        </section>
+
+        <section class="etct-panel etct-span">
+          <div class="etct-panel-heading"><div><small>06 / HANDOFFS</small><h2>Order bottlenecks</h2></div>
+            <span t-if="dashboard.orders.imports" class="etct-caption"><t t-esc="dashboard.orders.imports.count"/> supplier cases for your role<t t-if="dashboard.orders.imports.truncated"> (first 500)</t></span>
+          </div>
+          <t t-set="rows" t-value="dashboard.order_rows"/>
+          <t t-set="emptyText" t-value="dashboard.applied_warehouse ? 'Clear the warehouse filter to view order-level queues.' : 'No eligible supplier or buyer order is blocked in this scope.'"/>
+          <t t-call="exim_trade_control_tower.Rows"/>
+        </section>
+      </div>
+      <footer class="etct-footer">EXIM TRADE SUITE · BY AIRIV · No live carrier feeds or external submission. Date filters use transfer schedules, order dates or review-request dates as appropriate. Stock always shows current quantities.</footer>
+    </section>
+  </t>
+
+  <t t-name="exim_trade_control_tower.KPI">
+    <div class="etct-kpi" t-att-data-tone="tone">
+      <span t-esc="label"/>
+      <strong aria-hidden="true" t-att-data-kpi="kpi" t-esc="this.towerDigits(kpi, metrics[kpi])"/>
+      <span class="visually-hidden" t-esc="metrics[kpi]"/>
+      <small t-esc="caption"/>
+    </div>
+  </t>
+
+  <t t-name="exim_trade_control_tower.Rows">
+    <ul t-if="rows.length" class="etct-rows">
+      <li t-foreach="rows" t-as="r" t-key="r.target + '-' + r.id + '-' + r.status" t-att-data-tone="r.tone">
+        <div>
+          <button type="button" class="etct-source" t-att-disabled="this.towerView.busy" t-on-click="() => this.towerOpen(r.target, r.id)" t-esc="r.ref"/>
+          <small t-esc="r.category + (r.note ? ' · ' + r.note : '') + (r.when ? ' · ' + r.when + ' UTC' : '')"/>
+        </div>
+        <span class="etct-tag" t-esc="r.status"/>
+      </li>
+    </ul>
+    <p t-else="" class="etct-empty" t-esc="emptyText"/>
+  </t>
+</templates>

@@ -1,0 +1,16 @@
+<odoo>
+  <template id="buyer_tracking" inherit_id="exim_buyer_portal.buyer_home">
+    <xpath expr="//h3[normalize-space()='Shared documents']" position="before">
+      <div t-if="case.get('advanced_tracking')" class="box">
+        <h3>Reviewed freight milestones</h3>
+        <p>Recorded by Operations and reviewed internally; not live carrier tracking.</p>
+        <ul>
+          <li t-foreach="case['advanced_tracking']" t-as="track">
+            <strong t-out="track['mode']"/> · <t t-out="track['status']"/><br/>
+            Departed: <t t-out="track['departed']"/><br/>Arrived: <t t-out="track['arrived']"/>
+          </li>
+        </ul>
+      </div>
+    </xpath>
+  </template>
+</odoo>

@@ -1,0 +1,134 @@
+<odoo>
+  <record id="location_form" model="ir.ui.view">
+    <field name="name">exim.freight.location.form</field>
+    <field name="model">exim.freight.location</field>
+    <field name="arch" type="xml">
+      <form string="Sourced Transport Location">
+        <sheet>
+          <div class="alert alert-info" role="status">Use the official UNECE UN/LOCODE publication for the selected location. This form records your source and verification date; it does not certify or fetch the record.</div>
+          <group>
+            <field name="name"/>
+            <field name="code" placeholder="IDABC"/>
+            <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+            <field name="source_url" placeholder="https://unlocode.unece.org/publications/"/>
+            <field name="verified_on"/>
+            <field name="company_id" readonly="1"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="advanced_form" model="ir.ui.view">
+    <field name="name">exim.advanced.freight.form</field>
+    <field name="model">exim.advanced.freight</field>
+    <field name="arch" type="xml">
+      <form string="Advanced Freight File">
+        <header><field name="state" widget="statusbar" statusbar_visible="draft,booked,transit,arrived,delivered,review,closed"/></header>
+        <sheet>
+          <div class="alert alert-info" role="status">Record operations and costs internally. To reuse a Freight Desk booking, create that booking first; the file snapshots its reference and estimate when saved.</div>
+          <group>
+            <group string="Native Transfer &amp; Carrier">
+              <field name="picking_id" readonly="id or context.get('default_picking_id')" domain="[('state','!=','cancel'),('picking_type_code','in',['incoming','outgoing'])]" options="{'no_create':True,'no_open':True}"/>
+              <field name="company_id" invisible="1"/>
+              <field name="mode" readonly="state != 'draft'"/>
+              <field name="carrier_id" options="{'no_create':True,'no_open':True}"/>
+              <field name="booking_reference"/>
+              <field name="transport_document"/>
+              <field name="owner_id" readonly="1"/>
+            </group>
+            <group string="Carrier Rate">
+              <field name="cost_source" readonly="state != 'draft'"/>
+              <field name="currency_id" readonly="1"/>
+              <field name="desk_reference" invisible="not desk_reference"/>
+              <field name="rate_basis" readonly="state != 'draft'" invisible="cost_source == 'desk'"/>
+              <field name="rate_amount" readonly="state != 'draft'" invisible="cost_source == 'desk'"/>
+              <field name="rate_source" readonly="state != 'draft'" invisible="cost_source == 'desk'"/>
+              <field name="rate_valid_until" readonly="state != 'draft'" invisible="cost_source == 'desk'"/>
+              <field name="air_divisor" readonly="state != 'draft'" invisible="mode != 'air'"/>
+            </group>
+          </group>
+          <group string="Marine Details" invisible="mode not in ['fcl','lcl','bulk']">
+            <field name="vessel_name"/>
+            <field name="imo_number"/>
+            <field name="voyage"/>
+          </group>
+          <notebook>
+            <page string="Route">
+              <field name="leg_ids" readonly="state in ['review','closed']">
+                <list editable="bottom">
+                  <field name="sequence"/>
+                  <field name="from_id" options="{'no_create':True,'no_open':True}"/>
+                  <field name="to_id" options="{'no_create':True,'no_open':True}"/>
+                  <field name="service_reference"/>
+                  <field name="planned_departure"/>
+                  <field name="planned_arrival"/>
+                  <field name="actual_departure" optional="hide"/>
+                  <field name="actual_arrival" optional="hide"/>
+                </list>
+              </field>
+            </page>
+            <page string="Containers" invisible="mode not in ['fcl','lcl']">
+              <field name="container_ids" readonly="state in ['review','closed']">
+                <list editable="bottom">
+                  <field name="number"/>
+                  <field name="size"/>
+                  <field name="seal"/>
+                  <field name="capacity_cbm"/>
+                  <field name="payload_kg"/>
+                  <field name="discharge_on" optional="hide"/>
+                  <field name="gate_out_on" optional="hide"/>
+                  <field name="empty_return_on" optional="hide"/>
+                  <field name="demurrage_free_days" optional="hide"/>
+                  <field name="detention_free_days" optional="hide"/>
+                  <field name="demurrage_day_rate" optional="hide"/>
+                  <field name="detention_day_rate" optional="hide"/>
+                  <field name="currency_id" column_invisible="1"/>
+                </list>
+              </field>
+            </page>
+            <page string="Cargo Manifest">
+              <field name="cargo_ids" readonly="state in ['review','closed']">
+                <list editable="bottom">
+                  <field name="name"/>
+                  <field name="pieces"/>
+                  <field name="length_cm"/>
+                  <field name="width_cm"/>
+                  <field name="height_cm"/>
+                  <field name="gross_kg_piece"/>
+                  <field name="container_id" domain="[('freight_id','=',parent.id)]" options="{'no_create':True,'no_open':True}"/>
+                </list>
+              </field>
+            </page>
+            <page string="Costs" invisible="cost_source == 'desk'">
+              <field name="cost_ids" readonly="state in ['review','closed']">
+                <list editable="bottom">
+                  <field name="stage"/>
+                  <field name="kind"/>
+                  <field name="reference"/>
+                  <field name="charge_on"/>
+                  <field name="amount"/>
+                  <field name="currency_id" column_invisible="1"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="review_form" model="ir.ui.view">
+    <field name="name">exim.advanced.freight.review.form</field>
+    <field name="model">exim.advanced.freight.review</field>
+    <field name="arch" type="xml">
+      <form string="Finance Freight Decision">
+        <group><field name="freight_id" readonly="1"/><field name="reason" placeholder="Evidence checked and variance explanation."/></group>
+        <footer>
+          <button name="action_approve" type="object" string="Approve &amp; Close" class="btn-primary"/>
+          <button name="action_return" type="object" string="Return to Operations" class="btn-secondary"/>
+          <button special="cancel" string="Cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

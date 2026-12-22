@@ -6,40 +6,111 @@
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="robots" content="noindex,nofollow"/>
         <title>Buyer Portal | EXIM TRADE SUITE</title>
-        <style>
-          *{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#17322a;font:16px/1.5 system-ui,sans-serif}
-          header{background:#10382d;color:white;padding:1rem 1.25rem}header a{color:white}
-          header div,main{max-width:960px;margin:auto}header div{display:flex;justify-content:space-between;gap:1rem}
-          main{padding:2rem 1.25rem}h1{margin:0}p{margin:.5rem 0 1.25rem}
-          article{background:white;border:1px solid #cfddd6;border-radius:14px;padding:1.25rem;margin:1rem 0}
-          h2{margin:0;overflow-wrap:anywhere}h3{font-size:1rem;margin-bottom:.4rem}
-          .state{background:#e7f3eb;padding:.25rem .65rem;border-radius:2rem;display:inline-block;margin:.5rem 0}
-          li{margin:.5rem 0}main a{color:#115e43;overflow-wrap:anywhere}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-        </style>
+        <link rel="icon" type="image/png" href="/exim_buyer_portal/static/description/favicon.png"/>
+        <link rel="stylesheet" href="/exim_buyer_portal/static/src/buyer.css?v=4"/>
       </head>
-      <body>
-        <header><div><strong>EXIM TRADE SUITE</strong><a href="/web/session/logout">Sign out</a></div></header>
-        <main>
-          <h1>Buyer Portal</h1>
-          <p>Track the cases and documents shared with your account.</p>
-          <article t-if="not cases"><h2>No cases shared</h2><p>Your exporter has not shared a case with this account.</p></article>
-          <t t-foreach="cases" t-as="case">
-            <article>
-              <h2 t-out="case['reference']"/>
-              <span class="state" t-out="case['status']"/>
-              <h3>Shared documents</h3>
-              <p t-if="not case['files']">No documents shared for this case.</p>
-              <ul t-if="case['files']">
-                <li t-foreach="case['files']" t-as="doc">
-                  <a t-attf-href="/exim/buyer/case/#{case['id']}/file/#{doc['id']}">
-                    <t t-out="doc['kind']"/> · <t t-out="doc['filename']"/>
-                  </a>
-                </li>
-              </ul>
-            </article>
-          </t>
-        </main>
+      <body class="exim-buyer">
+        <a class="skip" href="#overview">Skip to content</a>
+        <header class="topbar">
+          <div class="top-inner">
+            <a class="brand" href="/exim/buyer">
+              <img src="/exim_buyer_portal/static/description/icon.png" width="42" height="42" alt=""/>
+              <span><strong>EXIM</strong><small>TRADE SUITE · BY AIRIV</small></span>
+            </a>
+            <span class="top-status"><i/> Buyer workspace</span>
+            <form action="/web/session/logout" method="post" class="logout">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="redirect" value="/web/login"/>
+              <button type="submit">Sign out <span aria-hidden="true">↗</span></button>
+            </form>
+          </div>
+        </header>
+        <div class="layout">
+          <aside class="sidebar">
+            <div class="sidebar-title">CUSTOMER WORKSPACE</div>
+            <nav aria-label="Buyer navigation">
+              <a href="#overview"><span aria-hidden="true" class="nav-icon">01</span> Overview</a>
+              <a href="#orders"><span aria-hidden="true" class="nav-icon">02</span> My orders <b t-out="summary['orders']"/></a>
+              <a href="#documents"><span aria-hidden="true" class="nav-icon">03</span> Documents <b t-out="summary['documents']"/></a>
+            </nav>
+            <div class="privacy-note"><span class="privacy-icon" aria-hidden="true">✓</span><strong>Private by design</strong><p>Only orders and reviewed documents explicitly shared with your account are shown.</p></div>
+            <div class="side-footer"><t t-call="exim_buyer_portal.developer_contact"/>EXIM TRADE SUITE · BY AIRIV<br/><small>Customer portal · Read-only access</small></div>
+          </aside>
+          <main id="overview">
+            <section class="hero" aria-labelledby="hero-title">
+              <div class="orbit" aria-hidden="true"><i/><i/><i/><i/></div>
+              <div class="hero-content"><span class="kicker"><i/> CUSTOMER EXPERIENCE</span>
+                <h1 id="hero-title">Buyer Portal</h1>
+                <p>Your orders. Your shipments. Your documents.<br class="desktop-br"/> One clear view of your trade journey.</p>
+                <a href="#orders" class="hero-cta">View my orders <span aria-hidden="true">↓</span></a>
+              </div>
+              <div class="hero-right" aria-hidden="true">
+                <div class="journey-mark"><span>01</span><i/><span>02</span><i/><span>03</span></div>
+                <strong>From order to delivery</strong><small>Updates from your trade partner</small>
+              </div>
+            </section>
+            <div class="metrics" aria-label="Shared case summary">
+              <a href="#orders" class="metric"><span class="metric-icon">ORD</span><small>Orders shared</small><strong t-out="summary['orders']"/><span>Accessible to you <b aria-hidden="true">↗</b></span></a>
+              <a href="#orders" class="metric"><span class="metric-icon amber">ACT</span><small>In progress</small><strong t-out="summary['active']"/><span>Open trade cases <b aria-hidden="true">↗</b></span></a>
+              <a href="#orders" class="metric"><span class="metric-icon green">DEL</span><small>Delivered</small><strong t-out="summary['delivered']"/><span>Completed journey <b aria-hidden="true">↗</b></span></a>
+              <a href="#documents" class="metric"><span class="metric-icon">PDF</span><small>Shared documents</small><strong t-out="summary['documents']"/><span>Available to download <b aria-hidden="true">↗</b></span></a>
+            </div>
+            <section id="orders" class="panel" aria-labelledby="orders-title">
+              <div class="section-heading"><div><span class="eyebrow">01 / ORDER TRACKING</span><h2 id="orders-title">My orders</h2><p>Follow the latest recorded progress for each shared order.</p></div><span class="badge neutral"><t t-out="summary['orders']"/> shared</span></div>
+              <div t-if="not cases" class="empty"><strong>No cases shared yet</strong><p>Orders will appear here when your exporter shares them with you.</p></div>
+              <t t-foreach="cases" t-as="case">
+                <article class="order-card">
+                  <div class="order-top">
+                    <div class="order-ident"><span class="order-icon" aria-hidden="true">↗</span><div><small>ORDER REFERENCE</small><h3 t-out="case['reference']"/></div></div>
+                    <span t-attf-class="badge #{'success' if case['status'] == 'Delivered' else ('cancelled' if case['status'] == 'Cancelled' else 'active')}"><i/><t t-out="case['status']"/></span>
+                  </div>
+                  <t t-if="case['status'] != 'Cancelled'">
+                    <div class="progress-label"><strong>Journey to delivery</strong><small>Recorded status</small></div>
+                    <ol class="journey">
+                      <t t-set="current" t-value="stages.index(case['status'])"/>
+                      <li t-foreach="stages" t-as="stage" t-attf-class="#{'completed' if stage_index &lt; current else ('current' if stage_index == current else 'pending')}" t-att-aria-current="'step' if stage_index == current else None">
+                        <span class="journey-dot"><t t-if="stage_index &lt; current">✓</t><t t-else="" t-out="stage_index + 1"/></span>
+                        <strong t-out="stage_labels[stage_index]"/>
+                        <small t-if="stage_index == current">Current status</small><small t-elif="stage_index &lt; current">Earlier stage</small><small t-else="">Upcoming</small>
+                      </li>
+                    </ol>
+                    <p class="journey-note">Journey illustrates the latest recorded status, not a history of individual events or live GPS tracking.</p>
+                  </t>
+                  <p t-else="" class="journey-note">This order has been cancelled. Contact your trade partner for details.</p>
+                  <div class="order-bottom"><h3>Shared documents</h3><span class="order-doc-count"><b t-out="len(case['files'])"/> available</span><a href="#documents">Open document center <span aria-hidden="true">→</span></a></div>
+                </article>
+              </t>
+            </section>
+            <section id="documents" class="panel" aria-labelledby="docs-title">
+              <div class="section-heading"><div><span class="eyebrow">02 / DOCUMENT CENTER</span><h2 id="docs-title">Shared documents</h2><p>Download the current reviewed PDFs released to your account.</p></div><span class="badge neutral"><t t-out="summary['documents']"/> available</span></div>
+              <div t-if="not summary['documents']" class="empty"><strong>No documents available</strong><p>Reviewed files appear when your exporter releases them.</p></div>
+              <div class="document-list" t-if="summary['documents']">
+                <t t-foreach="cases" t-as="case">
+                  <div class="document-row" t-foreach="case['files']" t-as="doc">
+                    <span class="pdf-icon" aria-hidden="true">PDF</span>
+                    <div class="doc-name"><strong t-out="doc['kind']"/><small t-out="doc['filename']"/><span class="doc-ref">Order <t t-out="case['reference']"/></span></div>
+                    <span class="badge success doc-reviewed"><i/> Reviewed</span>
+                    <a class="download" t-attf-href="/exim/buyer/case/#{case['id']}/file/#{doc['id']}" t-att-aria-label="'Download ' + doc['kind'] + ' · ' + doc['filename']">Download PDF <span aria-hidden="true">↓</span></a>
+                  </div>
+                </t>
+              </div>
+              <p class="panel-note"><span aria-hidden="true">✓</span> Documents are shared individually. Access can be withdrawn by your exporter.</p>
+            </section>
+            <div class="mobile-support"><t t-call="exim_buyer_portal.developer_contact"/></div>
+            <footer>Powered by <strong>AIRIV · EXIM TRADE SUITE</strong><span>Read-only customer view</span></footer>
+          </main>
+        </div>
       </body>
     </html>
+  </template>
+  <template id="developer_contact" name="Public EXIM developer contact">
+    <div t-if="support.get('email') or support.get('whatsapp')" class="buyer-developer-contact">
+      <strong>Custom Development &amp; Support</strong>
+      <a t-if="support.get('email')" t-att-href="'mailto:' + support['email']" t-out="support['email']"/>
+      <a t-if="support.get('whatsapp')" class="buyer-support-qr" t-att-href="support['whatsapp']" target="_blank" rel="noopener noreferrer" aria-label="Scan or open WhatsApp to chat with AIRIV">
+        <img t-att-src="support['qr']" width="88" height="88" loading="lazy" alt="QR code for AIRIV WhatsApp"/>
+        <span>Scan to chat with AIRIV</span>
+      </a>
+    </div>
   </template>
 </odoo>

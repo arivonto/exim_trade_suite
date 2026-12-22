@@ -1,0 +1,16 @@
+<odoo>
+  <record id="policy_form" model="ir.ui.view">
+    <field name="name">exim.credit.policy.form</field>
+    <field name="model">exim.credit.policy</field>
+    <field name="arch" type="xml">
+      <form string="Buyer Credit Policy">
+        <group>
+          <group><field name="company_id" readonly="1"/><field name="partner_id" readonly="id" domain="[('parent_id','=',False)]"/></group>
+          <group><field name="currency_id" invisible="1"/><field name="limit_amount"/><field name="block_overdue"/></group>
+        </group>
+        <group><field name="reason" placeholder="Document the limit and policy decision."/></group>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+</odoo>

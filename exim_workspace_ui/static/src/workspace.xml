@@ -3,17 +3,16 @@
     <div class="o_exim_design_workspace">
       <t t-if="this.state.data">
         <aside class="exim-sidebar">
-          <div class="exim-brand"><img src="/exim_workspace_ui/static/description/icon.png?v=2" width="48" height="48" alt=""/><div><strong>EXIM</strong><small>International Trade Desk</small></div></div>
-          <div class="exim-side-label">Workspace</div>
+          <div class="exim-brand"><img src="/exim_workspace_ui/static/description/icon.png?v=2" width="48" height="48" alt=""/><div><strong>EXIM</strong><small>TRADE SUITE · BY AIRIV</small></div></div>
+          <div class="exim-side-label"><t t-esc="this.state.data.role"/> Workspace</div>
           <nav aria-label="Exim workspace">
             <button t-foreach="this.state.data.nav" t-as="item" t-key="item.key" type="button" t-att-class="this.state.data.active === item.key ? 'selected' : ''" t-att-aria-current="this.state.data.active === item.key ? 'page' : undefined" t-on-click="() =&gt; this.go(item.key)">
-              <span t-esc="(item_index + 1)"/><t t-esc="item.label"/>
+              <span class="exim-nav-index" aria-hidden="true" t-esc="item_index &lt; 9 ? '0' + (item_index + 1) : (item_index + 1)"/><span class="exim-nav-text" t-esc="item.label"/>
             </button>
           </nav>
           <div class="exim-side-end">
-            <div>EXIM TRADE SUITE · BY AIRIV</div>
-            <div>Odoo 20 Community</div>
             <t t-call="exim_workspace_ui.DeveloperContact"/>
+            <div class="exim-side-caption">EXIM TRADE SUITE · BY AIRIV<br/>Odoo 20 Community</div>
           </div>
         </aside>
         <main class="exim-main" t-att-aria-busy="this.state.busy">

@@ -9,8 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 MODULES = ("exim_quote_review", "exim_buyer_intake", "exim_export_operations", "exim_structured_costing", "exim_export_order", "exim_workspace_ui", "exim_export_suite")
-SOURCE_DIRS = {"controllers", "data", "demo", "doc", "models", "security", "static", "tests", "views"}
-SOURCE_SUFFIXES = {".csv", ".html", ".js", ".md", ".png", ".py", ".rst", ".scss", ".xml"}
+SOURCE_DIRS = {"controllers", "data", "demo", "doc", "models", "security", "static", "tests", "views", "report"}
+SOURCE_SUFFIXES = {".csv", ".css", ".html", ".js", ".md", ".png", ".py", ".rst", ".scss", ".xml"}
 
 def main():
     parser = ArgumentParser(description=__doc__)
@@ -44,10 +44,26 @@ def main():
     modules += (("exim_import_resale_margin",) if args.include_import_resale else ())
     modules += (("exim_idr_exchange",) if args.include_idr_exchange else ())
     if args.full_suite:
-        modules = MODULES + ("exim_buyer_crm", "exim_trade_documents", "exim_freight_desk",
-            "exim_customs_readiness", "exim_import_desk", "exim_coretax_readiness", "exim_approver_coverage",
-            "exim_buyer_portal", "exim_export_margin", "exim_import_resale_margin", "exim_idr_exchange",
-            "exim_data_transfer", "exim_trade_suite_full")
+        addon_root = ROOT / "addons" if (ROOT / "addons").is_dir() else ROOT
+        manifests = {path.parent.name: literal_eval(path.read_text()) for path in addon_root.glob("exim_*/__manifest__.py")}
+        seen, visiting = set(), set()
+        def visit(name):
+            if name in visiting:
+                parser.error(f"Dependency cycle at {name}")
+            if name in seen:
+                return
+            if name not in manifests:
+                parser.error(f"Missing EXIM dependency: {name}")
+            visiting.add(name)
+            for dep in manifests[name]["depends"]:
+                if dep.startswith("exim_"):
+                    visit(dep)
+            visiting.remove(name)
+            seen.add(name)
+        visit("exim_trade_suite_full")
+        if seen != set(manifests):
+            parser.error(f"Unexpected add-ons outside the Pack: {sorted(set(manifests) - seen)}")
+        modules = tuple(sorted(seen))
     for module in modules:
         folder = (ROOT / "addons" if (ROOT / "addons").is_dir() else ROOT) / module
         if folder.is_symlink():

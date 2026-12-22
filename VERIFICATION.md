@@ -1,3 +1,18 @@
+# EXIM Trade Suite 20.0.0.1.20 verification
+
+**Final release technical checkpoint, 22 December 2026.** GitHub branch 20.0 release does not imply an Odoo Apps scan or approval.
+
+- Final release runtime archive: **111 tests, 0 failures and 0 errors** on clean Odoo 20 Community. The distributed archive differs only in the Pack README, built-in documentation and generated listing HTML (no changed runtime bytes, manifest or assets). Static revalidation confirms all 293 files, asset references and all 26 add-ons. Desktop and mobile listing checks loaded all 19 actual gallery images.
+- Baseline .19: isolated Odoo 20 Community fresh install 105 tests, 0 failures and 0 errors.
+- Corrected .20 R1: isolated fresh install 106 tests, 0 failures and 0 errors. R3 re-enabled five legacy workspace regressions (7 focused tests, 0 failures and 0 errors), hardened the target-price display and documented fixed assessment bases.
+- .13 to .20 R3: Pack-only upgrade failed due to a schema update in an existing dependency; explicit upgrade of all 20 previously installed add-ons passed with all 26 module versions matching. G16 focused regression tests on upgraded DB: 3 tests, 0 failures and 0 errors.
+- 720 deterministic independent costing scenarios, plus nine term-specific expected allocations. CIF, EXW, FCA and DDP corrected candidate browser, mandatory assessment-base checks, upward target rounding and mobile viewport passed.
+- Public demo earlier build: 36 role-specific menu entries, Operations mobile and Buyer desktop/mobile scoped PDF and logout checked using fictional data.
+- Final listing assets are actual Odoo screenshots and the approved brand icon. Root and Pack README and description images mirror each other. No demo-only guard, production data, demo login provisioning or external executable code in the Pack.
+- Installation scope: self-hosted Odoo 20 Community; modeled calculations require reviewed source assumptions. No automatic statutory filings, live FX or GPS tracking. Not an exhaustive guarantee of error-free operation. See README for supported customer upgrade path.
+
+## Historical QA records (previous candidates)
+
 # QA preflight candidate
 
 Odoo Apps Store is on hold. This branch is not the released 20.0 branch and must not be registered for scanning without separate approval.

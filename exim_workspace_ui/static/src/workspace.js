@@ -40,7 +40,7 @@ class EximWorkspace extends Component {
             const qp = new URLSearchParams(window.location.search);
             const page = qp.get("exim_page");
             const id = Number(qp.get("exim_id"));
-            const details = ["inquiry","quote","cost","approval","order","complete","shipment","actuals","invoice","payment"];
+            const details = ["inquiry","quote","cost","approval","order","complete","shipment","actuals","invoice","payment","credit_buyer","trade_finance_case","tariff_case","advanced_freight_case"];
             const validLink = details.includes(page) && Number.isSafeInteger(id) && id > 0;
             return this.load(this.props.action.params?.page || (validLink ? page : "desk"),
                              this.props.action.params?.ident || (validLink ? id : null));
@@ -78,7 +78,7 @@ class EximWorkspace extends Component {
             && (!this.state.since || row.date>=this.state.since));
     }
     tone(status) {
-        return /pending|requires|draft|await|booked|partial|planned|changes|not ready|no outbound/i.test(status) ? "warn" : "";
+        return /pending|requires|draft|await|booked|partial|planned|changes|not ready|no outbound|overdue hold|credit limit exceeded|review invoice allocation|review exchange rate|credit review|expired|expiring|submitted|amendment|review accounting evidence|expired|missing|late|delayed|over capacity|unverified|waiting|variance|finance review/i.test(status) ? "warn" : "";
     }
     async perform(key) {
         if (this.state.busy) return;

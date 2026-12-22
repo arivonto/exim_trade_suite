@@ -1,0 +1,66 @@
+<odoo>
+  <record id="rule_list" model="ir.ui.view">
+    <field name="name">exim.customs.tariff.rule.list</field><field name="model">exim.customs.tariff.rule</field>
+    <field name="arch" type="xml"><list delete="0"><field name="name" string="Reference"/><field name="hs_code" string="HS Code"/><field name="btki_version" string="BTKI Version"/>
+      <field name="regime"/><field name="valid_from"/><field name="valid_to"/><field name="state" string="Status"/><field name="is_fixture" string="Training fixture"/></list></field>
+  </record>
+  <record id="rule_form" model="ir.ui.view">
+    <field name="name">exim.customs.tariff.rule.form</field><field name="model">exim.customs.tariff.rule</field>
+    <field name="arch" type="xml"><form delete="0">
+      <header><button name="action_approve" type="object" string="Approve Reviewed Rule" class="btn-primary" invisible="state != 'draft'"/>
+        <field name="state" widget="statusbar"/></header>
+      <sheet><group string="Review source" readonly="state != 'draft'">
+        <field name="company_id" readonly="1"/><field name="name"/><field name="hs_code"/><field name="btki_version"/><field name="commodity_description"/>
+        <field name="regime"/><field name="origin_id" invisible="regime != 'preferential'"/><field name="agreement" invisible="regime != 'preferential'"/>
+        <field name="eligibility_note" invisible="regime != 'preferential'"/>
+        <field name="valid_from"/><field name="valid_to"/><field name="source_url" widget="url"/><field name="source_reference"/><field name="verified_note"/><field name="is_fixture"/>
+      </group>
+      <group string="Reviewed rates and bases" readonly="state != 'draft'"><field name="duty_rate"/>
+        <group string="PPN"><field name="vat_rate"/><field name="vat_basis"/><field name="vat_factor_mode"/><field name="vat_factor" invisible="vat_factor_mode != 'decimal'"/><field name="vat_recoverable"/></group>
+        <group string="PPnBM"><field name="luxury_rate"/><field name="luxury_basis"/><field name="luxury_factor"/><field name="luxury_recoverable"/></group>
+        <group string="PPh 22"><field name="withholding_rate"/><field name="withholding_basis"/><field name="withholding_factor"/><field name="withholding_recoverable"/></group>
+      </group><group><field name="approved_by"/><field name="approved_at"/></group></sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="fx_list" model="ir.ui.view">
+    <field name="name">exim.customs.fx.list</field><field name="model">exim.customs.fx</field>
+    <field name="arch" type="xml"><list delete="0"><field name="name" string="Reference"/><field name="currency_id"/><field name="idr_per_unit" string="IDR per unit" width="160px"/>
+      <field name="valid_from"/><field name="valid_to"/><field name="state" string="Status"/><field name="is_fixture" string="Training fixture"/></list></field>
+  </record>
+  <record id="fx_form" model="ir.ui.view">
+    <field name="name">exim.customs.fx.form</field><field name="model">exim.customs.fx</field>
+    <field name="arch" type="xml"><form delete="0">
+      <header><button name="action_approve" type="object" string="Approve Reviewed NDPBM" class="btn-primary" invisible="state != 'draft'"/>
+      <field name="state" widget="statusbar"/></header>
+      <sheet><group readonly="state != 'draft'"><field name="company_id" readonly="1"/><field name="name"/>
+      <field name="currency_id"/><field name="idr_per_unit"/><field name="valid_from"/><field name="valid_to"/>
+      <field name="source_url" widget="url"/><field name="source_reference"/><field name="verified_note"/><field name="is_fixture"/>
+      <field name="approved_by"/><field name="approved_at"/></group></sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="estimate_form" model="ir.ui.view">
+    <field name="name">exim.customs.tariff.estimate.form</field><field name="model">exim.customs.tariff.estimate</field>
+    <field name="arch" type="xml"><form delete="0">
+      <header><button name="action_approve" type="object" string="Approve and Freeze" class="btn-primary"
+        groups="exim_quote_review.group_exim_finance" invisible="state != 'draft'"/><field name="state" widget="statusbar"/></header>
+      <sheet><group string="Purchase &amp; scope" readonly="state != 'draft'"><field name="company_id" readonly="1"/><field name="name"/>
+        <field name="purchase_id" domain="[('company_id', '=', company_id), ('exim_tariff_import_case_ids', '!=', False)]"/>
+        <field name="purchase_line_id" domain="[('order_id', '=', purchase_id)]"/><field name="assessed_on"/>
+        <field name="origin_id"/><field name="quantity"/><field name="currency_id"/><field name="idr_currency_id" invisible="1"/>
+      </group><group string="Reviewed classification &amp; fiscal references" groups="exim_quote_review.group_exim_finance" readonly="state != 'draft'">
+        <field name="tariff_id" domain="[('company_id', '=', company_id), ('state', '=', 'approved')]"/>
+        <field name="fx_id" domain="[('company_id', '=', company_id), ('currency_id', '=', currency_id), ('state', '=', 'approved')]"/>
+        <field name="origin_reference"/><field name="origin_evidence_note"/>
+      </group><group string="CIF inputs (order currency)" readonly="state != 'draft'">
+        <field name="goods"/><field name="freight"/><field name="insurance"/><field name="customs_adjustment"/>
+        <field name="adjustment_reference"/>
+      </group><group string="Other verified inputs (IDR)" readonly="state != 'draft'">
+        <field name="additional_duty"/><field name="excise"/><field name="other_landed"/><field name="additional_reference"/>
+      </group><group string="Approved estimate (IDR)" invisible="state != 'approved'">
+        <field name="estimate_hs"/><field name="fictional"/><field name="cif_idr"/><field name="duty_idr"/>
+        <field name="ppn_idr"/><field name="ppnbm_idr"/><field name="pph22_idr"/><field name="recoverable_idr"/>
+        <field name="cash_idr"/><field name="landed_idr"/><field name="unit_idr"/><field name="approved_by"/><field name="approved_at"/>
+      </group></sheet><chatter/>
+    </form></field>
+  </record>
+</odoo>

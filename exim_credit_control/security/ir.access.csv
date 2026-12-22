@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+exim_credit_policy_finance,Exim Credit policy assigned Finance,exim.credit.policy,exim_quote_review.group_exim_finance,cru,"[('company_id','=',company_id),('company_id.exim_finance_user_id','=',user.id)] if user.has_group('account.group_account_invoice') else [('id','=',0)]"

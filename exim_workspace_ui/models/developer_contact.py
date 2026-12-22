@@ -14,9 +14,19 @@ class Company(models.Model):
     _inherit = "res.company"
 
     exim_developer_email = fields.Char(string="EXIM support email", groups="base.group_system",
-        help="Optional. This is displayed to signed-in users of this company's EXIM workspace, not in the Buyer Portal.")
+        help="Optional. Shown to internal EXIM users; buyers see it only when public buyer support is enabled.")
     exim_developer_whatsapp = fields.Char(string="EXIM support WhatsApp", groups="base.group_system", default=AIRIV_WHATSAPP,
         help="Optional. Add a public business number in international format, e.g. +62 followed by digits.")
+
+    exim_buyer_support_public = fields.Boolean(string="Show support to Buyer Portal users", groups="base.group_system",
+        default=False, help="Enable only when both configured support contacts are intended to be public to external buyers.")
+
+    def _exim_buyer_support_links(self):
+        self.ensure_one()
+        company = self.sudo()
+        if not company.exim_buyer_support_public:
+            return {"email": "", "whatsapp": "", "qr": ""}
+        return company._exim_support_links()
 
     @api.constrains("exim_developer_email", "exim_developer_whatsapp")
     def _check_exim_support_contacts(self):
